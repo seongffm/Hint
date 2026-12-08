@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wafer CNN Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <p class="eyebrow">WM811K WAFER MAP</p>
+        <h1>Donut 결함 이미지 판정</h1>
+        <p>웨이퍼 JPG 또는 PNG를 업로드하면 9개 결함 클래스의 확률과 Donut 여부를 표시합니다.</p>
+        <form action="/predict" method="post" enctype="multipart/form-data">
+          <label for="image_file">웨이퍼 이미지</label>
+          <input id="image_file" name="image_file" type="file" accept="image/jpeg,image/png" required>
+          <button type="submit">CNN으로 판정하기</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+        <section class="result {{ 'donut' if result.is_donut else 'other' }}">
+          <p>파일: {{ result.file_name }}</p>
+          <h2>{{ result.label }} · {{ result.probability }}%</h2>
+          <strong>{{ 'Donut 결함으로 판정되었습니다.' if result.is_donut else 'Donut 결함으로 판정되지 않았습니다.' }}</strong>
+        </section>
+        <section>
+          <h2>클래스별 확률</h2>
+          {% for prediction in result.predictions %}
+          <div class="score-row">
+            <span>{{ prediction.label }}</span>
+            <div class="bar"><i style="width: {{ prediction.probability }}%"></i></div>
+            <b>{{ prediction.probability }}%</b>
+          </div>
+          {% endfor %}
+        </section>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
