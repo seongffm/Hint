@@ -1,4 +1,8 @@
-node_modules
-.vercel
+node_modules/
+.vercel/
 .env*
 !.env.example
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
