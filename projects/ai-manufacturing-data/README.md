@@ -11,6 +11,10 @@
 
 총 33개의 학습용 노트북을 포함합니다. 정답 코드와 Jupyter 자동 체크포인트 파일은 제외했습니다.
 
+## 교재
+
+교육 교재 PDF 원문은 저장소에 포함하지 않습니다. 과정 1~5일차의 핵심 학습 노트는 [`docs/curriculum/ai-manufacturing-data/`](../../docs/curriculum/ai-manufacturing-data/)에 일차별로 정리했습니다.
+
 ## 실행
 
 각 노트북에 필요한 데이터 파일은 해당 노트북과 같은 폴더에 두고 Jupyter 또는 VS Code에서 실행합니다. 패키지와 데이터 준비 방법은 노트북별 안내를 따릅니다.

@@ -1,0 +1,7 @@
+# AI 기반 제조 데이터 분석 입문 · 1일차 핵심
+
+- Python의 자료형, 조건문·반복문·함수 등 분석 코드의 기본 문법을 익힌다.
+- 제조 데이터 파일을 불러와 구조와 결측·이상 여부를 먼저 확인한다.
+- 분석 결과를 재현할 수 있도록 데이터 확인, 처리, 결과 기록 순서를 습관화한다.
+
+관련 실습: `projects/ai-manufacturing-data/notebooks/day-01-python-basics/`, `day-01-ai-practice/`

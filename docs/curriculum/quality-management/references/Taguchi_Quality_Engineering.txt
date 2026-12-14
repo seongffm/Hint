@@ -1,0 +1,7 @@
+# Taguchi 품질공학 핵심
+
+- 제품·공정 성능의 변동을 줄이는 강건설계 관점을 적용한다.
+- 제어 인자와 잡음 인자를 구분해 실험과 개선 계획을 세운다.
+- 직교배열과 신호대잡음비를 활용해 적은 실험으로 조건을 비교한다.
+
+관련 실습: `projects/quality-management-reliability/notebooks/day-01-quality-control/`

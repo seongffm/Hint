@@ -1,0 +1,7 @@
+# 품질관리기법 및 신뢰성분석 기초 · 1일차 핵심
+
+- 손실함수와 강건설계로 목표값에서 벗어나는 변동의 비용을 이해한다.
+- 관리도의 중심선과 관리한계를 이용해 공정의 안정 상태를 판단한다.
+- Xbar-R-S 관리도와 검출 규칙으로 특수원인 신호를 찾아 대응한다.
+
+관련 실습: `projects/quality-management-reliability/notebooks/day-01-quality-control/`

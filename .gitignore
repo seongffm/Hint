@@ -6,3 +6,6 @@ node_modules/
 __pycache__/
 *.py[cod]
 .venv/
+
+# 개인 식별 정보가 포함될 수 있는 문서는 저장소에 두지 않습니다.
+private/

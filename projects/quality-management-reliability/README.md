@@ -26,3 +26,7 @@ quality-management-reliability/
 | --- | --- |
 | 1일차 | 손실함수와 강건설계, 강건설계 8단계, SPC 검출 규칙, Xbar-R-S 관리도, 특수 관리도 |
 | 3일차 | 수명자료 분석과 완전자료, 우측·임의 관측중단자료 |
+
+## 교재
+
+교육 교재와 참고 PDF 원문은 저장소에 포함하지 않습니다. 과정 핵심 노트는 [`docs/curriculum/quality-management/`](../../docs/curriculum/quality-management/)에 정리했습니다.
