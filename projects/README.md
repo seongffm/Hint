@@ -1,19 +1,10 @@
-# 프로젝트 모음
+# Projects
 
-새 프로젝트는 `projects/프로젝트명/` 아래에 독립된 폴더로 추가합니다. 각 프로젝트에는 소스 코드와 실행·배포 방법을 담은 README를 둡니다.
+독립적으로 관리되는 프로젝트를 모아 둡니다. 각 프로젝트 폴더에는 목적, 구성, 실행 또는 배포 방법을 설명하는 `README.md`가 있습니다.
 
-## 프로젝트 목록
-- [취준 루틴](./chwijun-routine/README.md) — Vercel 배포 웹 앱
+| 프로젝트 | 설명 |
+|---|---|
+| [ai-manufacturing-data](./ai-manufacturing-data/README.md) | 제조 데이터 분석 학습 노트북 |
+| [chwijun-routine](./chwijun-routine/README.md) | 취업 준비 기록 웹 대시보드 |
 
-## 권장 저장소 구조
-```text
-Hint/
-├── README.md                 # 전체 프로젝트 인덱스
-├── projects/                 # 프로젝트별 소스
-│   └── 프로젝트명/
-│       ├── README.md
-│       └── ...
-├── docs/                     # 공통 문서·설계 자료
-├── assets/                   # 공통 이미지·자료
-└── .gitignore
-```
+새 프로젝트는 `projects/<project-name>/`에 만들고, 프로젝트 전용 코드·문서·리소스를 함께 둡니다.
