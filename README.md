@@ -14,12 +14,10 @@
 
 ```text
 Hint/
-├── projects/                         # 독립적으로 실행하거나 학습하는 프로젝트
+└── projects/                         # 독립적으로 실행하거나 학습하는 프로젝트
 │   ├── ai-manufacturing-data/
 │   ├── quality-management-reliability/
 │   └── chwijun-routine/
-├── docs/                             # 여러 프로젝트에서 공유하는 문서
-└── assets/                           # 여러 프로젝트에서 공유하는 리소스
 ```
 
 각 프로젝트의 `README.md`에는 목적, 구성, 실행 또는 활용 방법을 기록합니다. 환경 변수와 인증 정보, 개인 정보가 포함된 파일은 커밋하지 않습니다.
