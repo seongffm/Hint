@@ -26,3 +26,7 @@ quality-management-reliability/
 | --- | --- |
 | 1일차 | 손실함수와 강건설계, 강건설계 8단계, SPC 검출 규칙, Xbar-R-S 관리도, 특수 관리도 |
 | 3일차 | 수명자료 분석과 완전자료, 우측·임의 관측중단자료 |
+
+## 교재
+
+품질경영·품질관리 교재와 품질관리기법·신뢰성분석 교재는 [`docs/curriculum/quality-management/`](../../docs/curriculum/quality-management/)에 과정 일차별로 정리했습니다. Taguchi 참고 자료도 함께 제공합니다.
