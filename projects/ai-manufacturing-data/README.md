@@ -13,7 +13,7 @@
 
 ## 교재
 
-과정 1~5일차 교재는 [`docs/curriculum/ai-manufacturing-data/`](../../docs/curriculum/ai-manufacturing-data/)에 일차별로 정리했습니다.
+교육 교재 PDF 원문은 저장소에 포함하지 않습니다. 과정 1~5일차의 핵심 학습 노트는 [`docs/curriculum/ai-manufacturing-data/`](../../docs/curriculum/ai-manufacturing-data/)에 일차별로 정리했습니다.
 
 ## 실행
 

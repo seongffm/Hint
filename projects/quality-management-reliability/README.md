@@ -29,4 +29,4 @@ quality-management-reliability/
 
 ## 교재
 
-품질경영·품질관리 교재와 품질관리기법·신뢰성분석 교재는 [`docs/curriculum/quality-management/`](../../docs/curriculum/quality-management/)에 과정 일차별로 정리했습니다. Taguchi 참고 자료도 함께 제공합니다.
+교육 교재와 참고 PDF 원문은 저장소에 포함하지 않습니다. 과정 핵심 노트는 [`docs/curriculum/quality-management/`](../../docs/curriculum/quality-management/)에 정리했습니다.

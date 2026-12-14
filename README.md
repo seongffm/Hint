@@ -12,7 +12,7 @@
 
 ## 학습 문서
 
-[학습 문서 색인](./docs/README.md)에는 현재 프로젝트와 직접 연결되는 교육 PDF 15개를 정리했습니다.
+[학습 핵심 노트](./docs/README.md)를 확인하세요. 교육 교재 PDF는 저장소에 포함하지 않고, 프로젝트에 필요한 핵심 학습 내용만 자체 작성한 텍스트 노트로 정리합니다.
 
 ## 저장소 구조
 
@@ -22,11 +22,8 @@ Hint/
 │   ├── ai-manufacturing-data/
 │   ├── quality-management-reliability/
 │   └── chwijun-routine/
-└── docs/                             # 프로젝트와 직접 연결되는 교육·참고 문서
-    └── curriculum/
-        ├── ai-manufacturing-data/
-        ├── quality-management/
-        └── smart-manufacturing/
+└── docs/                             # 공개 가능한 문서와 학습 핵심 노트
+    └── curriculum/                   # 원본 PDF 경로를 유지한 요약 텍스트
 ```
 
-각 프로젝트의 `README.md`에는 목적, 구성, 실행 또는 활용 방법을 기록합니다. 환경 변수와 인증 정보, 개인 정보가 포함된 파일은 커밋하지 않습니다. PDF는 수강·열람 권한이 확인된 자료만 추가하고, 개인 증명서·이력서·동의서 등은 `private/`에만 보관합니다.
+각 프로젝트의 `README.md`에는 목적, 구성, 실행 또는 활용 방법을 기록합니다. 환경 변수와 인증 정보, 개인 정보가 포함된 파일은 커밋하지 않습니다. 교육 PDF 원문은 저작권과 재배포 권한이 확인된 자료만 추가하며, 개인 증명서·이력서·동의서 등은 `private/`에만 보관합니다.

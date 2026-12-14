@@ -1,0 +1,7 @@
+# 품질관리기법 및 신뢰성분석 기초 · 3일차 핵심
+
+- 수명 데이터로 제품·부품의 고장 시점과 신뢰성을 추정한다.
+- 완전 관측 자료와 우측·임의 관측중단 자료의 차이를 구분한다.
+- 관측중단을 고려한 분석 결과를 보증 기간과 개선 판단에 활용한다.
+
+관련 실습: `projects/quality-management-reliability/notebooks/day-03-lifetime-analysis/수명자료분석.ipynb`
