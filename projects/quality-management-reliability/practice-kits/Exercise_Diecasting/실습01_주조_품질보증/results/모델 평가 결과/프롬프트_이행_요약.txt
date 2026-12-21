@@ -1,1 +1,0 @@
-Samples: 7535\nPositive ratio: 0.0392\nNoAug F1: 0.4902, Recall: 0.4237\nAug   F1: 0.4848, Recall: 0.4068\n

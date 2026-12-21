@@ -1,0 +1,81 @@
+{
+  "generated_at_utc": "2026-12-21T02:18:12.820413+00:00",
+  "source_csv": "Data/원본 데이터 (Cavity 단위)/DieCasting_Quality_Raw_Data.csv",
+  "source_csv_sha256": "50e61badd4375df1661d0ac12f594219daadf61cf0e3a319e44cbfaf0f4c849d",
+  "pipeline_sha256": "893f65c91647525a560643492ac408674ba9346b6ed19eefe60a580e14c65971",
+  "target_rule": "Exfoliation_1 또는 Exfoliation_2가 0이 아니면 1",
+  "feature_columns": [
+    "Velocity_1",
+    "Velocity_2",
+    "Velocity_3",
+    "High_Velocity",
+    "Cylinder_Pressure",
+    "Rapid_Rise_Time",
+    "Biscuit_Thickness",
+    "Clamping_Force",
+    "Cycle_Time",
+    "Pressure_Rise_Time",
+    "Casting_Pressure",
+    "Spray_Time",
+    "Spray_1_Time",
+    "Spray_2_Time",
+    "Melting_Furnace_Temp",
+    "Air_Pressure",
+    "Coolant_Temp",
+    "Coolant_Pressure",
+    "Factory_Temp",
+    "Factory_Humidity"
+  ],
+  "quality": {
+    "raw_rows": 7535,
+    "record_rows": 7535,
+    "unique_id_count": 7535,
+    "unique_shot_counter_count": 1271,
+    "unique_feature_profile_count": 4361,
+    "positive_count": 295,
+    "positive_rate": 0.039150630391506305,
+    "missing_by_feature": {
+      "Factory_Temp": 90,
+      "Factory_Humidity": 90
+    },
+    "exfoliation_1_codes": [
+      0,
+      1,
+      2
+    ],
+    "exfoliation_2_codes": [
+      0,
+      1,
+      2
+    ]
+  },
+  "split": {
+    "method": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "random_state": 42,
+    "group_definition": "20개 모델 입력값이 완전히 같은 레코드",
+    "train_rows": 6028,
+    "test_rows": 1507,
+    "train_positive_count": 236,
+    "test_positive_count": 59,
+    "train_positive_rate": 0.039150630391506305,
+    "test_positive_rate": 0.039150630391506305,
+    "profile_overlap_count": 0
+  },
+  "model_families": [
+    "로지스틱 회귀",
+    "의사결정나무",
+    "랜덤 포레스트",
+    "그래디언트 부스팅"
+  ],
+  "conditions": [
+    "미증강",
+    "무작위 과표집"
+  ],
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.9.1",
+  "joblib": "1.6.0"
+}
