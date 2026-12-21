@@ -5,7 +5,7 @@
 | 구분 | 노트 수 | 경로 |
 | --- | ---: | --- |
 | AI 기반 제조 데이터 분석 | 5 | [`curriculum/ai-manufacturing-data/`](./curriculum/ai-manufacturing-data/) |
-| 품질관리·신뢰성 | 6 | [`curriculum/quality-management/`](./curriculum/quality-management/) |
+| 품질관리·신뢰성 | 9 | [`curriculum/quality-management/`](./curriculum/quality-management/) |
 | 스마트 제조 | 4 | [`curriculum/smart-manufacturing/`](./curriculum/smart-manufacturing/) |
 
 ## 관리 원칙

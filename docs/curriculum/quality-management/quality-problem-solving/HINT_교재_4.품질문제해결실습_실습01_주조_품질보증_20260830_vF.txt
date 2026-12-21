@@ -1,0 +1,9 @@
+# 품질문제해결실습 — 실습 01. 주조 품질보증 참고 노트
+
+- 다이캐스팅 공정 데이터를 Shot 단위로 정리하고, Cavity별 품질 판정을 통합합니다.
+- 정상 Shot과 Exfoliation(박리) 불량 Shot의 기초통계량, 분포, 상관구조와 PCA·K-Means 탐색 결과를 비교합니다.
+- 원본 Shot을 Train/Test로 분리한 뒤, 학습 데이터 안에서만 SMOTE를 적용해 불균형 문제를 다룹니다.
+- Gradient Boosting 모델을 학습하고 독립 Test에서 불량 재현율과 Balanced Accuracy를 중심으로 평가합니다.
+- 탐색 결과는 인과관계나 즉시 적용할 공정 기준을 뜻하지 않으므로, 현장 검증과 함께 해석합니다.
+
+관련 실습: `projects/quality-management-reliability/practice-kits/01-die-casting-quality-assurance/`

@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+matplotlib
+openpyxl
+jupyter
+reliability>=0.9.0

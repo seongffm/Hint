@@ -1,0 +1,7 @@
+# Notebook 실행 중 생성되는 분석 산출물
+*/결과/
+*/모델/
+
+# 실습 01에서 생성되는 중간 데이터
+01-die-casting-quality-assurance/데이터/processed/
+01-die-casting-quality-assurance/데이터/metadata/

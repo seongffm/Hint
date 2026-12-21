@@ -47,3 +47,9 @@ quality-management-reliability/
 ## 교재
 
 교육 교재와 참고 PDF 원문은 저장소에 포함하지 않습니다. 과정 핵심 노트는 [`docs/curriculum/quality-management/`](../../docs/curriculum/quality-management/)에 정리했습니다.
+
+## 품질문제 해결 실습 패키지
+
+주조 품질보증, 모형자동차 가속수명시험, 가속수명모델링 실습은 [`practice-kits/`](./practice-kits/)
+에 독립 실행 가능한 패키지로 정리되어 있습니다. 입력 데이터와 Notebook은 각 패키지에 포함하고,
+교재 PDF는 저장소의 문서 관리 원칙에 따라 [텍스트 참고 노트](../../docs/curriculum/quality-management/quality-problem-solving/)로 제공합니다.
