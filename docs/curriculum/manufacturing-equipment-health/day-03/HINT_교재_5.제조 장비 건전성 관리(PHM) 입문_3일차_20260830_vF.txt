@@ -1,0 +1,8 @@
+# 제조 장비 건전성 관리(PHM) 입문 · 3일차 핵심
+
+- 이상탐지는 정상 기준과의 차이로 설비의 비정상 상태를 찾는다. 분위수 임계치, One-Class SVM, Isolation Forest, MSET는 각기 다른 정상 모델링 방식을 사용한다.
+- 상태진단은 정상·고장 라벨을 사용해 고장 유형을 분류하며, 학습·평가 분할과 전처리 범위를 분리해 데이터 누설을 막아야 한다.
+- 예지보전에서는 여러 특성을 Health Index(HI)로 만들고, 단조성·추세성·예후성으로 HI의 품질을 점검한다.
+- RUL은 물리 모델, 열화 궤적 외삽, 유사 사례, 시계열 모델 등으로 예측할 수 있으며 불확실성과 정비 리드타임을 함께 해석해야 한다.
+
+관련 실습: `projects/manufacturing-equipment-health/notebooks/day-03-condition-diagnosis/`, `day-03-prognostics/`

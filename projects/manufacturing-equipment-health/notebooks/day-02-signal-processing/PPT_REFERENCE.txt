@@ -1,0 +1,10 @@
+PowerPoint 연계 안내
+====================
+
+함께 사용할 파일: HINT_교재_제조 장비 건전성 관리(PHM) 입문_v1.5_통합본_1~14일차.pptx
+전체 슬라이드: 357 pages
+13일차 범위: 통합본 p117–260 = 13일차 p1–144
+
+Notebook의 `PPT 연동` 카드에서 통합본 물리 페이지, 13일차 페이지, 슬라이드 ID,
+제목, Cell ID를 확인합니다. 상세 연결은 maps/PPT_CELL_MAP.json과
+maps/PPT_CELL_MAP.csv를 사용합니다. 실행 위치는 Cell ID를 기준으로 찾습니다.

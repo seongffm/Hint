@@ -1,0 +1,50 @@
+# 제조 장비 건전성 관리(PHM) 입문
+
+제조 설비의 상태 신호를 분석하고, 이상을 탐지·진단하며, 잔여유효수명(RUL)을 예측하는 3일 과정의 실습 자료입니다. JupyterLab 또는 VS Code에서 실행할 수 있습니다.
+
+## 구성
+
+```text
+manufacturing-equipment-health/
+├── notebooks/
+│   ├── day-02-signal-processing/       # 신호처리 수강생 패키지
+│   │   ├── labs/student/                # FFT, Filtering, Envelope/STFT, Order, Feature 실습
+│   │   ├── data/                        # 공개 CWRU 데이터 사용 안내
+│   │   ├── maps/                        # PPT와 Notebook Cell 연결표
+│   │   └── assets/fonts/                # 실습 시각화용 OFL 글꼴
+│   ├── day-03-condition-diagnosis/      # CWRU 기반 이상탐지·상태진단
+│   │   └── cwru_features.npz            # 실습 2·3·5·6의 입력 특성
+│   └── day-03-prognostics/              # Health Index와 RUL 예지
+│       └── sim_hi.npz                   # 실습 3~6의 입력 HI 데이터
+├── requirements.txt
+└── .gitignore
+```
+
+1일차의 PHM 개념과 과정별 학습 연결은 [`docs/curriculum/manufacturing-equipment-health/`](../../docs/curriculum/manufacturing-equipment-health/)에서 확인합니다.
+
+## 실행 방법
+
+프로젝트 폴더에서 필요한 라이브러리를 설치한 후 JupyterLab을 실행합니다.
+
+```powershell
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+`day-02-signal-processing/requirements.txt`는 신호처리 수강생 패키지만 실행할 때 사용할 수 있는 축소된 의존성 목록입니다. 루트 `requirements.txt`에는 3일차의 UMAP·부스팅 모델·PyTorch 실습까지 포함되어 있습니다.
+
+## 권장 학습 순서
+
+1. 1일차 핵심 노트에서 PHM의 측정 → 신호 분석 → 상태 분류·예측 → 보수 흐름을 확인합니다.
+2. `notebooks/day-02-signal-processing/labs/student/00_PPT_Cell_Index_v2_student.ipynb`에서 실습과 Cell ID를 찾습니다.
+3. Sampling/FFT/Filtering → Envelope/STFT → 가변속 Order → Feature Table → 공개 데이터 통합 → 심화 Recipe 순으로 실행합니다.
+4. `notebooks/day-03-condition-diagnosis/`에서 P1부터 P6까지 실행해 특성 생성, 임계치·One-Class 모델·MSET 이상탐지, 지도학습 진단, 특성공간 시각화를 학습합니다.
+5. `notebooks/day-03-prognostics/`에서 Q1부터 Q6까지 실행해 물리 모델, Health Index 품질, 외삽·유사도·시계열 기반 RUL 예지를 비교합니다.
+
+`cwru_features.npz`와 `sim_hi.npz`는 후속 실습이 바로 실행되도록 제공됩니다. P1과 Q2는 각각 해당 파일을 다시 만들 수 있습니다. P1 및 2일차의 공개데이터 통합 실습은 외부 공개 데이터를 사용할 수 있으며, 2일차 패키지는 검증된 로컬 데이터·공식 URL·합성 데이터 순으로 동작합니다.
+
+## 자료 관리
+
+- 원본 교육 교재 PDF와 PPT는 저작권 및 재배포 조건에 따라 저장소에 포함하지 않습니다. 과정 제공 경로에서 원문을 확인합니다.
+- 노트북은 실행 출력과 실행 횟수를 제거한 상태로 관리합니다.
+- 외부 데이터를 내려받아 생성되는 `cwru_cache/`와 선택 실습의 산출물은 커밋하지 않습니다.

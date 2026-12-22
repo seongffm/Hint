@@ -1,0 +1,9 @@
+{
+  "course_day": 13,
+  "role": "student",
+  "notebook_dir": "labs/student",
+  "ppt_map": "maps/PPT_CELL_MAP.json",
+  "requirements": "requirements.txt",
+  "fonts_dir": "assets/fonts",
+  "cwru_guide": "data/CWRU_README.txt"
+}

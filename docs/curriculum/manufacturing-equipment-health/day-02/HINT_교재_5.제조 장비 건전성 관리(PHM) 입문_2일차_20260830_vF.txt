@@ -1,0 +1,8 @@
+# 제조 장비 건전성 관리(PHM) 입문 · 2일차 핵심
+
+- 시간 신호의 반복 성분은 FFT와 스펙트럼으로, 약한 충격은 공진대역 필터링과 포락선 스펙트럼으로 확인한다.
+- 신호가 시간에 따라 변하면 STFT로 변화 시점과 지속시간을, 회전 속도가 변하면 Order 분석으로 회전차수 성분을 비교한다.
+- 모델 입력용 Feature Table에는 구간별 특성뿐 아니라 원본 기록을 추적할 수 있는 `record_id`, `group_id`, 운전 조건과 라벨을 함께 보존한다.
+- 실습에서는 한 번에 많은 값을 바꾸기보다 Cell ID를 기준으로 선행 셀을 실행하고, 변수 한두 개의 변경 전후를 축·단위·피크와 함께 기록한다.
+
+관련 실습: `projects/manufacturing-equipment-health/notebooks/day-02-signal-processing/labs/student/`

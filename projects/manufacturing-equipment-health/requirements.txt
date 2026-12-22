@@ -1,0 +1,17 @@
+# 기본 실행 환경
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+scipy>=1.11
+scikit-learn>=1.4
+Pillow>=10.0
+jupyterlab>=4.0
+ipykernel>=6.0
+PyWavelets>=1.5
+
+# 3일차 선택 모델·시각화·시계열 예지 실습
+umap-learn>=0.5
+catboost>=1.2
+lightgbm>=4.0
+xgboost>=2.0
+torch>=2.2

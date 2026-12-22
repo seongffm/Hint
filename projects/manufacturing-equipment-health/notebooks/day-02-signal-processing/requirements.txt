@@ -1,0 +1,11 @@
+# 기본 실습 환경
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+scipy>=1.11
+Pillow>=10.0
+jupyterlab>=4.0
+ipykernel>=6.0
+
+# 선택 실습
+PyWavelets>=1.5
