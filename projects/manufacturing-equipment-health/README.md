@@ -9,6 +9,7 @@ manufacturing-equipment-health/
 ├── notebooks/
 │   ├── day-02-signal-processing/       # 신호처리 수강생 패키지
 │   │   ├── labs/student/                # FFT, Filtering, Envelope/STFT, Order, Feature 실습
+│   │   ├── supplementary/               # 제공받은 참고 원본 노트북 (핵심 실습과 분리)
 │   │   ├── data/                        # 공개 CWRU 데이터 사용 안내
 │   │   ├── maps/                        # PPT와 Notebook Cell 연결표
 │   │   └── assets/fonts/                # 실습 시각화용 OFL 글꼴
@@ -21,6 +22,16 @@ manufacturing-equipment-health/
 ```
 
 1일차의 PHM 개념과 과정별 학습 연결은 [`docs/curriculum/manufacturing-equipment-health/`](../../docs/curriculum/manufacturing-equipment-health/)에서 확인합니다.
+
+## 보조 참고 노트북
+
+`notebooks/day-02-signal-processing/supplementary/`에는 핵심 실습본을 대체하지 않는 제공 원본 노트북을 보관합니다. 학습 흐름과 실행 안정성을 위해 `labs/student/`의 정리된 실습본은 수정하지 않았습니다.
+
+- `period-04-05/`: Envelope/STFT와 Variable Speed/Order 참고 노트북
+- `period-05-06/`: 별도 버전의 Variable Speed/Order 및 Segmentation/Features 참고 노트북
+- `period-07/`: Feature Table 참고 노트북
+
+두 Period 5 노트북은 주제와 파일명은 같지만 내용이 다른 자료이므로, 출처 기간별 디렉터리에 분리해 보존합니다. 상세한 구분은 [`supplementary/README.md`](notebooks/day-02-signal-processing/supplementary/README.md)에서 확인할 수 있습니다.
 
 ## 실행 방법
 
@@ -38,8 +49,9 @@ jupyter lab
 1. 1일차 핵심 노트에서 PHM의 측정 → 신호 분석 → 상태 분류·예측 → 보수 흐름을 확인합니다.
 2. `notebooks/day-02-signal-processing/labs/student/00_PPT_Cell_Index_v2_student.ipynb`에서 실습과 Cell ID를 찾습니다.
 3. Sampling/FFT/Filtering → Envelope/STFT → 가변속 Order → Feature Table → 공개 데이터 통합 → 심화 Recipe 순으로 실행합니다.
-4. `notebooks/day-03-condition-diagnosis/`에서 P1부터 P6까지 실행해 특성 생성, 임계치·One-Class 모델·MSET 이상탐지, 지도학습 진단, 특성공간 시각화를 학습합니다.
-5. `notebooks/day-03-prognostics/`에서 Q1부터 Q6까지 실행해 물리 모델, Health Index 품질, 외삽·유사도·시계열 기반 RUL 예지를 비교합니다.
+4. 추가 예제 또는 원본 참고 자료가 필요하면 `notebooks/day-02-signal-processing/supplementary/`를 확인합니다.
+5. `notebooks/day-03-condition-diagnosis/`에서 P1부터 P6까지 실행해 특성 생성, 임계치·One-Class 모델·MSET 이상탐지, 지도학습 진단, 특성공간 시각화를 학습합니다.
+6. `notebooks/day-03-prognostics/`에서 Q1부터 Q6까지 실행해 물리 모델, Health Index 품질, 외삽·유사도·시계열 기반 RUL 예지를 비교합니다.
 
 `cwru_features.npz`와 `sim_hi.npz`는 후속 실습이 바로 실행되도록 제공됩니다. P1과 Q2는 각각 해당 파일을 다시 만들 수 있습니다. P1 및 2일차의 공개데이터 통합 실습은 외부 공개 데이터를 사용할 수 있으며, 2일차 패키지는 검증된 로컬 데이터·공식 URL·합성 데이터 순으로 동작합니다.
 
