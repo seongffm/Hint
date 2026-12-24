@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>칼만 필터와 파티클 필터 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">수명예지 · 강의노트 밖 심화 주제</p><h1>칼만 필터와 파티클 필터<small>Kalman Filter, Particle Filter</small></h1>
+<p class="one">모델로 다음 상태를 예측하고 새 관측값으로 고치는 일을 되풀이해, 잡음에 가려진 열화 상태를 추정하는 방법이다.</p><p class="analogy"><b>비유</b> 내비게이션은 속도로 다음 위치를 짐작한다. 위성 신호가 오면 그 위치를 조금 고친다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="모델로 다음 상태를 예측하는 그림"><path d="M14 98H190" stroke="#8a96a3"/><circle cx="50" cy="74" r="8" fill="#0072B2"/><path d="M60 69L122 42M114 41l9 1-5 8" stroke="#1d2733" stroke-width="2" fill="none"/><circle cx="136" cy="36" r="8" fill="#fff" stroke="#0072B2" stroke-width="3"/><path d="M136 10V26M136 46V66M129 10h14M129 66h14" stroke="#0072B2" stroke-width="2"/><g font-size="13"><text x="50" y="58" text-anchor="middle">현재 추정</text><text x="150" y="41">예측</text></g></svg><p><b class="n">1</b>예측 단계에서는 모델로 다음 상태를 계산한다. 모델 잡음이 있으면 불확실한 폭이 넓어진다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="예측과 관측 사이로 추정을 고치는 그림"><path d="M20 60H180" stroke="#8a96a3" stroke-width="2"/><circle cx="40" cy="60" r="9" fill="#fff" stroke="#0072B2" stroke-width="3"/><path d="M153 53l14 14M153 67l14-14" stroke="#1d2733" stroke-width="3"/><circle cx="88" cy="60" r="9" fill="#0072B2"/><path d="M50 82H86M80 77l7 5-7 5" stroke="#1d2733" stroke-width="2" fill="none"/><g font-size="13" text-anchor="middle"><text x="40" y="42">예측</text><text x="160" y="42">관측</text><text x="88" y="42" font-weight="700">갱신</text><text x="70" y="103">차이의 K배</text></g></svg><p><b class="n">2</b>갱신 단계에서는 관측 쪽으로 옮긴다. 옮기는 비율이 칼만 이득 K다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="K가 작을 때와 클 때의 갱신 위치"><g stroke="#8a96a3" stroke-width="2"><path d="M34 36H166M34 84H166"/></g><g fill="#fff" stroke="#0072B2" stroke-width="3"><circle cx="34" cy="36" r="7"/><circle cx="34" cy="84" r="7"/></g><path d="M160 30l12 12M160 42l12-12M160 78l12 12M160 90l12-12" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="58" cy="36" r="8"/><circle cx="140" cy="84" r="8"/></g><g font-size="13" text-anchor="middle"><text x="100" y="18">K = 0.2: 모델을 더 믿음</text><text x="100" y="68">K = 0.8: 센서를 더 믿음</text></g></svg><p><b class="n">3</b>K가 0에 가까우면 예측을 더 믿는다. 1에 가까우면 센서를 더 믿는다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="파티클 필터의 후보와 가중치"><path d="M12 88H190" stroke="#8a96a3"/><path d="M112 14V88" stroke="#1d2733" stroke-width="2" stroke-dasharray="5 4"/><g fill="#0072B2" fill-opacity=".75"><circle cx="28" cy="66" r="3"/><circle cx="54" cy="66" r="5"/><circle cx="80" cy="66" r="9"/><circle cx="106" cy="66" r="14"/><circle cx="136" cy="66" r="10"/><circle cx="164" cy="66" r="5"/></g><g font-size="13"><text x="118" y="24">관측</text><text x="100" y="105" text-anchor="middle">후보 상태</text></g></svg><p><b class="n">4</b>파티클 필터는 후보 상태를 여러 개 둔다. 관측과 가까운 후보에 큰 가중치를 준다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 모델과 센서 중 무엇을 더 믿을까</h2>
+<p>“다음 관측”을 눌러 추정이 이어지는 모습을 보자. 두 잡음을 바꾸면 파란 선이 관측을 따라가는 정도가 달라진다.</p><p>여기서 건전성 지수(HI)는 클수록 열화가 심하다. 1에 닿으면 수명이 끝난 것으로 본다.</p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>추정(원)과 필터가 계산한 95% 범위</span><span>× 표시: 관측값</span><span>회색 선: 실제 상태</span><span>주황 점선: 임계치</span></div></div>
+<div><div class="ctl"><button class="pri" id="nx">다음 관측</button><button id="all">끝까지</button><button id="reset">처음부터</button></div>
+<div class="ctl"><label>모델 잡음 <input type="range" id="q" min="0" max="0.1" step="0.01" value="0.01" style="width:150px"><output></output></label><label>센서 잡음 <input type="range" id="r" min="0.01" max="0.15" step="0.01" value="0.06" style="width:150px"><output></output></label></div>
+<p class="note">모델 잡음은 실제 열화가 모델의 예측에서 벗어나는 정도다. 센서 잡음은 측정값이 실제 상태에서 벗어나는 정도다. 둘 다 표준편차이며, 크게 정한 쪽을 덜 믿는다.</p>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th class="num">예측</th><th class="num">관측</th><th class="num">이득 K</th><th class="num">갱신</th><th class="num">RUL</th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
+<p class="note">모델은 HI가 시점마다 0.04씩 커진다고 본다. RUL(남은 수명)은 임계치 1까지 남은 양을 0.04로 나눈 값이다. 모의 자료는 모델 잡음 0.01, 센서 잡음 0.06으로 만들었다.</p>
+<details><summary>더 보기: 칼만 필터의 갱신을 손으로 계산하기</summary>
+<p>예측은 10이고 관측은 14다. 분산(표준편차의 제곱)을 바꾸며 갱신값이 어디로 가는지 보자.</p><p>예측의 분산은 이전 추정의 분산에 모델 잡음의 분산을 더한 값이다. 위 그래프의 띠 폭은 분산의 제곱근인 표준편차에 비례한다.</p>
+<div class="ctl"><label>예측의 분산 P <input type="range" id="vp" min="1" max="12" step="1" value="4"><output></output></label><label>관측의 분산 R <input type="range" id="vr" min="1" max="12" step="1" value="4"><output></output></label></div>
+<p class="say" id="say3" aria-live="polite"></p><div class="eq" id="eq"></div><div id="p3"></div>
+<div class="legend"><span><i style="background:#8a96a3"></i>예측(점선)</span><span><i style="background:#E69F00"></i>관측(파선)</span><span><i style="background:#0072B2"></i>갱신(실선)</span></div></details></section>
+
+<section class="card"><h2>작은 숫자 예제: 후보 10개로 하는 파티클 필터</h2>
+<p>“다음 단계”를 눌러 후보가 이동하고, 가중치를 받고, 다시 뽑히는 과정을 보자. 원이 클수록 가중치가 크다.</p><p>후보와 관측값이 같다면, 센서 잡음을 줄일수록 관측과 가까운 후보에 가중치가 더 몰린다. 이 화면은 앞 단계부터 다시 계산하므로 두 번째 관측부터는 후보도 달라질 수 있다.</p>
+<div class="ctl"><button class="pri" id="st">다음 단계</button><button id="reset2">처음부터</button><label>센서 잡음 <input type="range" id="pr" min="0.02" max="0.12" step="0.01" value="0.05"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="row"><div id="p2"></div><div><div class="stats"><div class="stat">추정 HI(가중평균)<b id="m1"></b></div><div class="stat">RUL(시점)<b id="m2"></b></div><div class="stat">남은 서로 다른 후보<b id="m3"></b></div></div>
+<p>가중치는 exp(−(관측 − 후보)² ÷ (2 × 잡음²))에 비례한다. exp(x)는 eˣ을 뜻한다(e는 약 2.718).</p><p>다시 뽑기는 가중치에 비례해 후보를 뽑는 단계다. 가중치가 클수록 평균적으로 더 많이 뽑힌다.</p>
+<p class="note">예측할 때 후보마다 0.04에 작은 무작위 값을 더한다. 후보 10개는 과정을 보기 위한 수다. 실제로는 더 많이 두는 경우가 많다.</p></div></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>칼만 필터</th><th>파티클 필터</th></tr></thead><tbody>
+<tr><th>상태를 나타내는 법</th><td>평균과 분산</td><td>여러 후보와 가중치</td></tr>
+<tr><th>갱신하는 법</th><td>칼만 이득만큼 관측 쪽으로 이동</td><td>가중치를 주고 다시 뽑기</td></tr>
+<tr><th>다루는 모델</th><td>선형 모델</td><td>비선형 모델, 정규분포가 아닌 잡음도 가능</td></tr>
+<tr><th>주의할 점</th><td>모델과 잡음의 값을 맞게 정해야 함</td><td>후보가 적으면 몇 개만 남기 쉬움</td></tr></tbody></table></div>
+<p>다음 조건을 모두 갖추면 칼만 필터의 추정은 평균제곱오차가 가장 작다고 보장된다.</p><ul><li>모델이 선형이다.</li><li>처음 상태와 각 시점의 잡음이 서로 독립이고 정규분포를 따른다.</li><li>필터에 넣은 모델과 잡음의 값이 실제와 맞다.</li></ul><p>조건을 벗어나도 오차가 가장 작을 때가 있지만, 보장되지는 않는다.</p><p class="note">선형 모델은 다음 상태와 관측값을 현재 상태의 일차식으로 나타낸다. 정규분포는 종 모양 분포다. 평균제곱오차는 추정 오차를 제곱해 평균한 값이다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>균열 길이나 HI처럼 잡음이 섞인 열화 지표를 매 시점 추정할 때 쓴다.</li><li>관측이 올 때마다 RUL도 새로 계산한다. 불확실한 폭을 함께 적는다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 칼만 필터를 쓰면 늘 가장 좋은 추정이 나온다.<br><span class="right">사실</span> 위의 조건이 맞을 때 보장되는 성질이다. 열화 속도를 잘못 넣으면 추정이 한쪽으로 치우칠 수 있다.</li><li><span class="wrong">오해</span> 후보를 많이 두면 모델이 틀려도 괜찮다.<br><span class="right">사실</span> 후보를 늘리면 계산의 무작위 오차가 줄어든다. 틀린 모델이 고쳐지지는 않는다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>다른 값은 그대로 두고 센서 잡음만 크게 정했다. 칼만 이득 K는 어떻게 될까?</p><button>커져서 관측을 더 따른다.</button><button>작아져서 예측을 더 따른다.</button><button>바뀌지 않는다.</button><p class="why say">정답은 2번이다. 센서가 많이 흔들린다고 보았으므로 관측을 덜 믿는다. 그래서 예측에서 조금만 움직인다.</p></div></section>
+
+<script>
+{ // 예제 1: 1차원 칼만 필터. 자료는 고정하고 필터에 넣는 잡음만 바꾼다
+const T=20,U=.04,K0=6,g=rng(12),tr=[.1],Z=[];for(let t=1;t<=T;t++){tr.push(tr[t-1]+U+.01*g.n());Z.push(tr[t]+.06*g.n())}
+const pl=new Plot('#p1',{w:600,h:400,x:[0,T+.5],y:[-.1,1.25],xlabel:'시점',ylabel:'건전성 지수 HI',label:'칼만 필터의 추정, 관측값, 실제 상태'});
+let k=K0,q=.01,r=.06;
+function go(){let x=.1,P=.05**2,a;const H=[[0,x,P]];for(let t=1;t<=k;t++){const xp=x+U,Pp=P+q*q,K=Pp/(Pp+r*r),z=Z[t-1];x=xp+K*(z-xp);P=(1-K)*Pp;a={xp,z,K,x};H.push([t,x,P])}
+ pl.clear().axes({xt:[0,5,10,15,20],yt:[0,.25,.5,.75,1]});pl.hline(1);
+ pl.poly([...H.map(h=>[h[0],h[1]+1.96*Math.sqrt(h[2])]),...H.slice().reverse().map(h=>[h[0],h[1]-1.96*Math.sqrt(h[2])])]);
+ pl.line(tr.slice(0,k+1).map((v,i)=>[i,v]),{stroke:C.gray,'stroke-width':5,'stroke-opacity':.55});
+ pl.line(H);H.forEach(h=>pl.dot(h[0],h[1],{r:5}));Z.slice(0,k).forEach((z,i)=>pl.mark(i+1,z,'x',{s:5,stroke:C.ink,'stroke-width':2.2}));
+ $('#tb').innerHTML=`<tr>${[a.xp,a.z,a.K,a.x].map(v=>`<td class="num">${fmt(v,3)}</td>`).join('')}<td class="num"><b>${fmt(Math.max(0,(1-a.x)/U),1)}</b></td></tr>`;
+ $('#say').textContent=`시점 ${k}의 K는 ${fmt(a.K,3)}이다. `+(Math.abs(a.K-.5)<.0005?'예측과 관측의 가운데로 고쳤다.':a.K<.5?'관측보다 모델의 예측을 더 믿는다. 추정이 관측의 흔들림을 덜 따라간다.':'모델의 예측보다 관측을 더 믿는다. 추정이 관측의 흔들림까지 따라간다.');
+ $('#nx').disabled=$('#all').disabled=k===T}
+const sq=slider('#q',v=>{q=v;go()},v=>fmt(v)),sr=slider('#r',v=>{r=v;go()},v=>fmt(v));
+$('#nx').onclick=()=>{k=Math.min(T,k+1);go()};$('#all').onclick=()=>{k=T;go()};
+$('#reset').onclick=()=>{k=K0;sq.value=.01;sr.value=.06;for(const s of[sq,sr])s.dispatchEvent(new Event('input'))}}
+{ // 예제 2: 후보 10개 파티클 필터. 매 시점 다시 뽑는다(계통 추출)
+const N=10,U=.04,Z=[.46,.49,.55],M=9,pl=new Plot('#p2',{w:600,h:400,x:[.25,.8],y:[.3,10.7],m:[36,16,48,58],xlabel:'건전성 지수 HI',ylabel:'후보 번호',label:'후보 상태의 위치와 가중치'});
+let n=0,r=.05;
+function sim(){const g=rng(21);let x=range(N,i=>.3+.02*i),w=x.map(()=>1/N),ph=0,src=null;
+ for(let s=1;s<=n;s++){ph=(s-1)%3+1;const z=Z[Math.floor((s-1)/3)];
+  if(ph===1){x=x.map(v=>v+U+.02*g.n());w=x.map(()=>1/N);src=null}
+  else if(ph===2){const l=x.map(v=>-((z-v)**2)/(2*r*r)),m=Math.max(...l),e=l.map(v=>Math.exp(v-m)),t=sum(e);w=e.map(v=>v/t)}
+  else{const u=g()/N,o=[];let c=w[0],i=0;for(let j=0;j<N;j++){while(u+j/N>c&&i<N-1)c+=w[++i];o.push(i)}src=o;x=o.map(i=>x[i]);w=x.map(()=>1/N)}}
+ return{x,w,ph,src}}
+function go(){const{x,w,ph,src}=sim(),c=Math.floor((n-1)/3),z=ph>1?Z[c]:null,m=sum(x.map((v,i)=>v*w[i])),mx=Math.max(...w),b=w.indexOf(mx),d=new Set(x).size,[w1,w2]=[...w].sort((p,q)=>q-p);let dg=3;while(ph===2&&dg<8&&fmt(w1,dg)===fmt(w2,dg))dg++;
+ pl.clear().axes({yt:range(N,i=>i+1)});if(z!=null){pl.vline(z,{stroke:C.ink});el('text',{x:pl.X(z),y:26,'text-anchor':'middle','font-size':15,fill:C.ink,text:'관측 '+fmt(z)},pl.svg)}
+ x.forEach((v,i)=>{pl.dot(v,i+1,{r:3+Math.sqrt(w[i])*22,'fill-opacity':.8});if(ph===2)pl.text(.8,i+1,fmt(w[i],dg),{dx:-6,dy:5,'text-anchor':'end','font-weight':i===b?700:400})});
+ if(ph===2)el('text',{x:pl.X(.8)-6,y:26,'text-anchor':'end','font-size':15,fill:C.ink,text:'가중치'},pl.svg);
+ $('#m1').textContent=fmt(m,3);$('#m2').textContent=fmt(Math.max(0,(1-m)/U),1);$('#m3').textContent=d+'개';
+ $('#say2').textContent=n===0?'후보 10개를 HI 0.30~0.48에 고르게 놓았다. 가중치는 모두 0.1이다.':ph===1?`${c+1}번째 예측이다. 모든 후보를 모델에 따라 옮겼다. 후보마다 이동한 폭이 조금씩 다르다.`:ph===2?`관측값과 비교해 가중치를 정했다. 관측에 가장 가까운 ${b+1}번 후보의 가중치가 가장 크다(${fmt(mx,dg)}).`:`가중치에 따라 다시 뽑았다. ${d===N?'이번에는 후보 10개가 모두 한 번씩 뽑혔다.':`후보 10개 가운데 ${d}개만 남고, 그 일부가 복사되었다.`} 가중치는 다시 모두 0.1이다.`;
+ $('#st').disabled=n>=M}
+slider('#pr',v=>{r=v;go()},v=>fmt(v));$('#st').onclick=()=>{n=Math.min(M,n+1);go()};
+$('#reset2').onclick=()=>{n=0;const s=$('#pr');s.value=.05;s.dispatchEvent(new Event('input'))}}
+{ // 예제 3: 한 번의 갱신
+const pl=new Plot('#p3',{w:760,h:260,x:[0,24],y:[0,.6],xlabel:'상태 값',ylabel:'확률밀도',label:'예측, 관측, 갱신의 정규분포'}),f=(x,m,v)=>Math.exp(-((x-m)**2)/(2*v))/Math.sqrt(2*Math.PI*v);let P=4,R=4;
+function go(){const K=P/(P+R),x=10+4*K,V=(1-K)*P,G=(m,v)=>range(241,i=>[i/10,f(i/10,m,v)]);
+ pl.clear().axes();pl.line(G(10,P),{stroke:C.gray,'stroke-dasharray':'2 4','stroke-width':3});pl.line(G(14,R),{stroke:C.yellow,'stroke-dasharray':'9 5','stroke-width':3});pl.line(G(x,V),{'stroke-width':3});pl.vline(x,{stroke:C.blue,'stroke-width':1.5});
+ $('#eq').innerHTML=`K = P ÷ (P + R) = ${P} ÷ ${P+R} ${P===R?'=':'≈'} <b>${fmt(K,3)}</b><br>갱신값 = 10 + K × (14 − 10) ${P===R?'=':'≈'} <b>${fmt(x)}</b><br>갱신 뒤 분산 = (1 − K) × P ${P===R?'=':'≈'} <b>${fmt(V)}</b>`;
+ $('#say3').textContent=(P===R?'두 분산이 같아 갱신값은 한가운데인 12다.':P<R?'예측의 분산이 더 작다. 갱신값이 예측 10에 더 가깝다.':'관측의 분산이 더 작다. 갱신값이 관측 14에 더 가깝다.')+' 갱신 뒤 분산은 P와 R보다 모두 작다.'}
+slider('#vp',v=>{P=v;go()});slider('#vr',v=>{R=v;go()})}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="29_RUL과_EOL.html">RUL과 EOL</a><a href="30_건전성지수_HI와_품질지표.html">건전성 지수(HI)와 품질지표</a><a href="32_외삽_예측.html">외삽 예측</a><a href="35_MC_Dropout과_RUL분위수.html">MC Dropout과 RUL 분위수</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

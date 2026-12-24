@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도메인 이동과 미지 고장 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">학습과 일반화 · 강의노트 p.57</p><h1>도메인 이동과 미지 고장<small>Domain Shift and Open-set Fault</small></h1>
+<p class="one">도메인 이동은 설비나 운전 조건이 바뀌어 자료의 분포가 달라지는 일이다. 미지 고장은 학습자료에 없던 고장이다.</p><p class="analogy"><b>비유</b> 우리 동네 과일만 배운 사람이 다른 나라 시장에 간다. 같은 사과도 달라 보이고, 처음 보는 과일도 아는 이름으로 부른다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상과 고장을 나눈 경계"><path d="M100 8V102" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="42" cy="38" r="7"/><circle cx="60" cy="60" r="7"/><circle cx="36" cy="76" r="7"/><circle cx="74" cy="34" r="7"/></g><path d="M134 28l8 14h-16zM160 48l8 14h-16zM136 68l8 14h-16zM174 76l8 14h-16z" fill="#D55E00"/></svg><p><b class="n">1</b>한 운전 조건의 자료로 학습한다. 정상과 고장을 나누는 경계가 생긴다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점들이 오른쪽으로 옮겨 가 정상 일부가 경계를 넘는 모습"><path d="M100 8V102" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="78" cy="38" r="7"/><circle cx="116" cy="60" r="7"/><circle cx="72" cy="76" r="7"/><circle cx="122" cy="32" r="7"/></g><path d="M152 28l8 14h-16zM178 48l8 14h-16zM154 68l8 14h-16z" fill="#D55E00"/><path d="M14 56H52M44 49l9 7l-9 7" fill="none" stroke="#8a96a3" stroke-width="3"/></svg><p><b class="n">2</b>회전수가 바뀌면 특성의 분포가 옮겨 갈 수 있다. 이 변화가 도메인 이동이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="학습에 없던 고장을 아는 고장으로 판정하는 모습"><path d="M100 8V102" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="38" cy="44" r="7"/><circle cx="58" cy="66" r="7"/></g><path d="M122 62l8 14h-16zM142 76l8 14h-16z" fill="#D55E00"/><rect x="164" y="14" width="22" height="22" fill="#1d2733"/><text x="175" y="31" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="154" y="54" font-size="13" text-anchor="middle">“아는 고장”</text></svg><p><b class="n">3</b>분류기는 배운 종류(클래스) 가운데 하나만 고른다. 미지 고장도 아는 이름으로 부른다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="학습자료 둘레의 원 밖에 있는 점을 모름으로 판정"><g fill="none" stroke="#00805c" stroke-width="2.5" stroke-dasharray="6 4"><circle cx="44" cy="58" r="32"/><circle cx="122" cy="72" r="30"/></g><g fill="#0072B2"><circle cx="38" cy="48" r="6"/><circle cx="52" cy="68" r="6"/></g><path d="M116 58l7 12h-14zM132 74l7 12h-14z" fill="#D55E00"/><rect x="160" y="10" width="22" height="22" fill="#1d2733"/><text x="171" y="27" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="171" y="48" font-size="13" text-anchor="middle">모름</text></svg><p><b class="n">4</b>학습자료에서 먼 점은 “모름”으로 남길 수 있다. 가까운 미지 고장은 놓칠 수 있다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 운전 조건이 바뀌면</h2>
+<p>특성이 옮겨 간 정도를 키워 보자. 바탕색 경계는 그대로인데 틀린 점(×)이 어떻게 바뀌는지 본다.</p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>고장 A(세모)</span><span><i style="background:#8a4f9e"></i>고장 B(네모)</span><span>흐린 점: 처음 운전 조건의 학습자료</span></div></div>
+<div><div class="ctl"><label>특성이 옮겨 간 정도 <input type="range" id="sh" min="0" max="3" step="0.1" value="1.5"><output></output></label><button class="pri" id="re">새 조건의 라벨로 다시 학습</button><button id="reset">처음부터</button></div>
+<p class="note" id="mean"></p>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="stats"><div class="stat">새 조건에서 틀린 점<b id="er"></b></div><div class="stat">정상을 고장으로<b id="fp"></b></div><div class="stat">고장을 정상으로<b id="fn"></b></div></div>
+<p class="note">바탕색은 분류기의 판정이다. 화면에서 실제로 학습한 결과다. 모든 점이 같은 방향으로 옮겨 간다고 단순화했다.</p><p class="note">반대 방향으로 옮겨 가면 고장을 정상으로 놓칠 수도 있다.</p><p class="note">라벨은 정상, 고장 A, 고장 B 가운데 무엇인지 적은 정답 표시다. 다시 학습할 때는 새 조건의 라벨 자료 60개를 따로 쓰며, 그림에는 표시하지 않는다.</p></div></div></section>
+
+<section class="card try"><h2>직접 해보기: 학습에 없던 고장 넣기</h2>
+<p>버튼을 누르거나 그림을 눌러 점(?)을 옮겨 보자. 분류기의 확률과 거리 기준의 판정을 비교한다.</p>
+<div class="row"><div><div id="p2"></div><div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>고장 A(세모)</span><span><i style="background:#8a4f9e"></i>고장 B(네모)</span><span><i style="background:#1d2733"></i>새 점(?)</span><span>초록 점선: 각 종류의 중심에서 임계치만큼 떨어진 곳</span></div></div>
+<div><div class="ctl" id="pre"><button>아는 고장 A</button><button>먼 미지 고장</button><button>가까운 미지 고장</button></div><div class="ctl"><label>거리 임계치 <input type="range" id="th" min="0.5" max="5" step="0.1" value="2"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>종류</th><th class="num">분류기 확률</th><th class="num">중심까지 거리</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p id="rej"></p></div></div></section>
+
+<section class="card"><details><summary>더 보기: 작은 숫자 예제로 확률과 거리 비교하기</summary>
+<p>특성 하나로 고장 A와 B를 나눈다. A의 중심은 2, B의 중심은 6이다. 두 고장은 같은 정도로 퍼져 있다고 둔다.</p>
+<div class="eq">고장 B의 확률 = 1 / (1 + e<sup>−(x − 4)</sup>)</div>
+<div class="ctl"><label>새 점의 특성값 x <input type="range" id="x" min="-6" max="14" step="1" value="12"><output></output></label></div>
+<p class="say" id="say3" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>종류</th><th>중심까지 거리</th><th class="num">확률</th></tr></thead><tbody id="tb3"></tbody></table></div>
+<p class="note">두 고장이 표준편차 2인 정규분포이고 개수가 같다고 두면 이 식이 나온다. e는 약 2.718인 수다. 거리 임계치는 3으로 정했다.</p></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>도메인 이동</th><th>미지 고장</th></tr></thead><tbody>
+<tr><th>달라진 것</th><td>아는 상태의 특성 분포</td><td>고장의 종류</td></tr>
+<tr><th>예</th><td>회전수, 부하, 설비가 바뀜</td><td>학습자료에 없던 부품의 고장</td></tr>
+<tr><th>생길 수 있는 문제</th><td>기존 경계가 맞지 않는다</td><td>아는 고장의 이름을 붙인다</td></tr>
+<tr><th>먼저 할 일</th><td>새 조건의 라벨 자료로 검증</td><td>“모름” 판정을 두고 사람이 확인</td></tr></tbody></table></div>
+<p class="note">시간이 지나며 분포가 바뀌는 경우는 52번 “모델 드리프트와 재학습”에서 다룬다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>학습에 쓰지 않은 설비와 운전 조건으로 성능을 따로 확인한다.</li><li>“모름”으로 나온 신호는 모아서 점검한다. 확인된 고장은 새 종류로 추가할 수 있다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 확률이 99%면 그 고장이 맞다.<br><span class="right">사실</span> 배운 종류끼리 비교한 값이다. 배우지 않은 고장일 가능성은 들어 있지 않다.</li><li><span class="wrong">오해</span> 거리 기준을 쓰면 미지 고장을 모두 찾는다.<br><span class="right">사실</span> 아는 상태와 특성이 비슷하면 놓친다. 새 운전 조건의 정상도 “모름”이 될 수 있다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>고장 A와 B만 배운 분류기가 새 신호를 “고장 A, 99%”로 판정했다. 알맞은 해석은 무엇일까?</p><button>고장 A일 가능성이 99%로 확인됐다.</button><button>배운 종류 가운데 A에 가깝다는 뜻이다. 미지 고장인지는 따로 확인한다.</button><button>미지 고장이 아니라는 증명이다.</button><p class="why say">정답은 2번이다. 분류기의 확률은 배운 종류끼리만 비교한다. 학습자료와의 거리나 현장 점검으로 따로 확인한다.</p></div></section>
+
+<script>
+{ // 예제 1·2: 특성 2개, 3종류 소프트맥스 회귀. 두 그림은 가로세로 단위 길이가 같다
+const r=rng(43),M=[[2.5,2.5],[6,2.6],[3.4,6]],NM=['정상','고장 A','고장 B'],COL=[C.blue,C.orange,C.purple],DIR=[1,.6];
+const make=()=>range(60,i=>{const k=i%3;return[M[k][0]+.7*r.n(),M[k][1]+.7*r.n(),k]}),T=make(),V=make(),U=make(),mv=(D,s)=>D.map(p=>[p[0]+s*DIR[0],p[1]+s*DIR[1],p[2]]);
+const prob=(W,x,y)=>{const z=W.map(w=>w[0]*(x-5)/2.5+w[1]*(y-5)/2.5+w[2]),m=Math.max(...z),e=z.map(v=>Math.exp(v-m)),s=sum(e);return e.map(v=>v/s)},top=q=>q.indexOf(Math.max(...q));
+function fit(D){let W=range(3,()=>[0,0,0]);for(let t=0;t<600;t++){const g=range(3,()=>[0,0,0]);for(const p of D){const q=prob(W,p[0],p[1]);for(let k=0;k<3;k++){const e=(q[k]-(p[2]===k))/D.length;g[k][0]+=e*(p[0]-5)/2.5;g[k][1]+=e*(p[1]-5)/2.5;g[k][2]+=e}}W=W.map((w,k)=>w.map((v,j)=>v-.5*g[k][j]))}return W}
+const W0=fit(T),o={w:600,h:502,x:[0,12],y:[0,10],xlabel:'특성 1(진동 크기)',ylabel:'특성 2(충격 정도)'},a=new Plot('#p1',{...o,label:'새 운전 조건의 점과 분류 경계'}),b=new Plot('#p2',{...o,label:'새로 넣은 점과 거리 임계치'});
+const pt=(p,q,s,op={})=>q[2]===0?p.dot(q[0],q[1],{r:s,...op}):p.mark(q[0],q[1],q[2]===1?'tri':'sq',{s:q[2]===1?s*1.1:s*.85,fill:COL[q[2]],...op});
+// 두 종류의 점수가 같은 직선으로 전체 사각형을 잘라 각 종류의 판정 영역을 정확히 구한다
+const zone=(W,k)=>{let P=[[0,0],[12,0],[12,10],[0,10]];for(let j=0;j<3;j++)if(j!==k){const f=p=>(W[k][0]-W[j][0])*(p[0]-5)/2.5+(W[k][1]-W[j][1])*(p[1]-5)/2.5+W[k][2]-W[j][2],Q=[];P.forEach((p,i)=>{const n=P[(i+1)%P.length],u=f(p),v=f(n);if(u>=0)Q.push(p);if(u*v<0){const t=u/(u-v);Q.push([p[0]+t*(n[0]-p[0]),p[1]+t*(n[1]-p[1])])}});P=Q}return P};
+const bg=(p,W)=>{for(let k=0;k<3;k++){const P=zone(W,k);if(P.length)p.poly(P,{fill:COL[k],'fill-opacity':.14})}};
+const count=(W,D)=>{const q=D.map(p=>top(prob(W,p[0],p[1])));return{q,er:D.filter((p,i)=>q[i]!==p[2]).length,fp:D.filter((p,i)=>!p[2]&&q[i]).length,fn:D.filter((p,i)=>p[2]&&!q[i]).length}};
+let s=1.5,re=false;
+function draw(){const D=mv(V,s),W=re?fit(mv(U,s)):W0,c=count(W,D),c0=count(W0,D),b0=count(W0,V);a.clear().axes();bg(a,W);T.forEach(p=>pt(a,p,4,{opacity:.28}));D.forEach((p,i)=>{pt(a,p,7);if(c.q[i]!==p[2])a.mark(p[0],p[1],'x',{s:7,stroke:C.ink})});
+ $('#mean').textContent=s?`모든 점이 눈금 값으로 가로 ${s.toFixed(1)}, 세로 ${(.6*s).toFixed(2)}만큼 옮겨 갔다는 뜻이다.`:'점이 옮겨 가지 않았다는 뜻이다.';
+ $('#er').textContent=c.er+'/60';$('#fp').textContent=c.fp+'개';$('#fn').textContent=c.fn+'개';$('#re').disabled=re;
+ $('#say').textContent=re?`새 조건의 라벨 자료로 경계를 다시 정했다. 틀린 점이 ${c0.er}개에서 ${c.er}개로 ${c.er<c0.er?'줄었다':c.er>c0.er?'늘었다':'그대로다'}.`:s===0?`학습할 때와 운전 조건이 같다. 새 점 60개 중 ${c.er}개를 틀렸다.`:`기존 경계로는 60개 중 ${c.er}개를 틀린다. 옮겨 가지 않았을 때는 ${b0.er}개였다.`+(c.fp?` 정상 20개 중 ${c.fp}개를 고장으로 잘못 판정했다.`:'')}
+const sl=slider('#sh',v=>{s=v;re=false;draw()},v=>v.toFixed(1));$('#re').onclick=()=>{re=true;draw()};$('#reset').onclick=()=>{sl.value=1.5;sl.dispatchEvent(new Event('input'))};
+// 예제 2: 분류기 확률과 가장 가까운 종류 중심까지의 거리
+const CT=range(3,k=>[0,1].map(j=>mean(T.filter(p=>p[2]===k).map(p=>p[j])))),PRE=[[6.3,2.9,0],[10.8,2.4,1],[6.9,3.5,1]],bs=$$('#pre button');let q=PRE[1],R=2,sel=1;
+const pc=v=>v>.9995?'99.9% 넘음':v<.0005?'0.1% 미만':fmt(v*100,1)+'%',dist=p=>CT.map(c=>Math.hypot(p[0]-c[0],p[1]-c[1]));
+function go(){const P=prob(W0,q[0],q[1]),k=top(P),d=dist(q),n=Math.min(...d),un=n>R;let dg=2;while(dg<6&&+n.toFixed(dg)===R)dg++;
+ b.clear().axes();bg(b,W0);T.forEach(p=>pt(b,p,5,{opacity:.6}));CT.forEach(c=>b.line(range(73,i=>[c[0]+R*Math.cos(i*Math.PI/36),c[1]+R*Math.sin(i*Math.PI/36)]),{stroke:C.green,'stroke-dasharray':'7 5'}));
+ b.mark(q[0],q[1],'sq',{s:12,fill:C.ink});b.text(q[0],q[1],'?',{dy:6,'text-anchor':'middle',fill:'#fff','font-weight':700,'font-size':18});
+ bs.forEach((x,i)=>x.setAttribute('aria-pressed',i===sel));
+ $('#tb').innerHTML=NM.map((m,i)=>`<tr><td>${m}</td><td class="num">${i===k?`<b>${pc(P[i])}</b>`:pc(P[i])}</td><td class="num">${d[i]===n?`<b>${fmt(d[i],dg)}</b>`:fmt(d[i])}</td></tr>`).join('');
+ const f=T.filter(p=>Math.min(...dist(p))>R).length;$('#rej').textContent=f?`이 임계치에서는 학습자료 60개 중 ${f}개도 “모름”이 된다.`:'이 임계치에서는 학습자료 60개가 모두 임계치 안에 있다.';
+ $('#say2').textContent=`분류기는 “${NM[k]}”${k?'로':'으로'} 판정한다. 가장 가까운 거리(${fmt(n,dg)})는 임계치(${fmt(R,1)})${un?'보다 커서 거리 기준은 “모름”으로 판정한다.':'를 넘지 않아 거리 기준도 “모름”으로 판정하지 않는다.'}`+(sel===0&&un?' 아는 고장인데도 “모름”이 됐다.':sel>0?(un?' 미지 고장을 걸러 냈다.':' 미지 고장을 놓쳤다.'):'')}
+bs.forEach((x,i)=>x.onclick=()=>{sel=i;q=PRE[i];go()});b.click((x,y)=>{sel=-1;q=[x,y];go()});slider('#th',v=>{R=v;go()},v=>v.toFixed(1))}
+{ // 예제 3: 중심 2와 6, 표준편차 2
+const m=v=>(v<0?'−':'')+Math.abs(v),pc=v=>v>.9995?'99.9% 넘음':v<.0005?'0.1% 미만':fmt(v*100,1)+'%';
+slider('#x',x=>{const p=1/(1+Math.exp(4-x)),A=Math.abs(x-2),B=Math.abs(x-6),n=Math.min(A,B),z=m(x),w=x<0?`(${z})`:z;
+ $('#tb3').innerHTML=`<tr><td>고장 A</td><td>|${w} − 2| = ${A}</td><td class="num">${pc(1-p)}</td></tr><tr><td>고장 B</td><td>|${w} − 6| = ${B}</td><td class="num">${pc(p)}</td></tr>`;
+ $('#say3').textContent=(x===4?'두 고장의 확률이 50%로 같다.':`분류기는 고장 ${x>4?'B':'A'}의 확률을 더 높게 본다.`)+` 가까운 중심까지의 거리는 ${n}${[2,4,5,9].includes(n)?'다':'이다'}. `+(n>3?'임계치 3보다 커서 거리 기준은 “모름”으로 판정한다.':'임계치 3을 넘지 않아 “모름”으로 판정하지 않는다.')},m)}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="52_모델_드리프트와_재학습.html">모델 드리프트와 재학습</a><a href="44_사전학습과_미세조정.html">사전학습과 미세조정</a><a href="08_마할라노비스_거리.html">마할라노비스 거리</a><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

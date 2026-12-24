@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배깅과 랜덤포레스트 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">트리와 앙상블 · 강의노트 p.47</p><h1>배깅과 랜덤포레스트<small>Bagging &amp; Random Forest</small></h1>
+<p class="one">조금씩 다른 자료로 트리를 여러 개 만들고, 다수결로 정상과 고장을 판정하는 방법이다.</p><p class="analogy"><b>비유</b> 검사원마다 다른 기록을 보고 판단하게 한다. 마지막에는 가장 많이 나온 의견을 따른다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><p>트리는 예, 아니요 질문으로 자료를 나누는 결정트리다. 배깅은 표본을 무작위로 다시 뽑아 트리를 여러 개 만들고 다수결로 판정하는 방법이다.</p><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="번호표 다섯 개에서 중복을 허용해 다섯 번 뽑는 그림"><g fill="#e8f1f8" stroke="#0072B2"><rect x="12" y="14" width="30" height="26" rx="5"/><rect x="48" y="14" width="30" height="26" rx="5"/><rect x="84" y="14" width="30" height="26" rx="5"/><rect x="120" y="14" width="30" height="26" rx="5"/><rect x="156" y="14" width="30" height="26" rx="5"/></g><path d="M100 44V62M94 56l6 8 6-8" fill="none" stroke="#1d2733" stroke-width="2"/><g fill="#fff" stroke="#1d2733"><rect x="12" y="70" width="30" height="26" rx="5"/><rect x="48" y="70" width="30" height="26" rx="5"/><rect x="84" y="70" width="30" height="26" rx="5"/><rect x="120" y="70" width="30" height="26" rx="5"/><rect x="156" y="70" width="30" height="26" rx="5"/></g><g font-size="14" text-anchor="middle"><text x="27" y="32">1</text><text x="63" y="32">2</text><text x="99" y="32">3</text><text x="135" y="32">4</text><text x="171" y="32">5</text><text x="27" y="88">1</text><text x="63" y="88">2</text><text x="99" y="88">2</text><text x="135" y="88">4</text><text x="171" y="88">4</text></g></svg><p><b class="n">1</b>뽑은 표본을 다시 넣고 또 뽑는다. 이를 복원추출이라고 한다. 3번과 5번은 빠졌다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="서로 다른 경계를 가진 세 트리"><g fill="#f4f6f9" stroke="#8a96a3"><rect x="8" y="25" width="56" height="56"/><rect x="72" y="25" width="56" height="56"/><rect x="136" y="25" width="56" height="56"/></g><g stroke="#1d2733" stroke-width="3" fill="none"><path d="M34 25V81M34 58H64"/><path d="M92 25V81M72 45H92"/><path d="M136 50H192M170 50V81"/></g><g font-size="13" text-anchor="middle"><text x="36" y="99">트리 1</text><text x="100" y="99">트리 2</text><text x="164" y="99">트리 3</text></g></svg><p><b class="n">2</b>뽑힌 표본이 다르면 트리의 경계도 달라질 수 있다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="질문마다 특성 후보 일부만 고르는 그림"><rect x="55" y="8" width="90" height="28" rx="6" fill="#e8f1f8" stroke="#0072B2"/><text x="100" y="27" font-size="13" text-anchor="middle">이번 질문은?</text><g font-size="13" text-anchor="middle"><rect x="10" y="62" width="54" height="30" rx="5" fill="#0072B2"/><text x="37" y="82" style="fill:#fff">진동</text><rect x="73" y="62" width="54" height="30" rx="5" fill="#fff" stroke="#8a96a3" stroke-dasharray="4 3"/><text x="100" y="82">온도</text><rect x="136" y="62" width="54" height="30" rx="5" fill="#0072B2"/><text x="163" y="82" style="fill:#fff">전류</text></g><path d="M80 36L42 60M120 36L158 60" stroke="#1d2733" stroke-width="2"/></svg><p><b class="n">3</b>랜덤포레스트는 질문마다 비교할 특성도 무작위로 고른다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="세 트리의 다수결"><g font-size="13"><text x="10" y="28">트리 1</text><text x="10" y="60">트리 2</text><text x="10" y="92">트리 3</text><text x="146" y="86" font-weight="700">고장 2표</text></g><path d="M75 13l9 16h-18zM75 77l9 16h-18z" fill="#D55E00"/><circle cx="75" cy="55" r="9" fill="#0072B2"/><g stroke="#8a96a3" stroke-width="2"><path d="M92 23L145 48M92 55H145M92 87L145 62"/></g><path d="M170 36l16 28h-32z" fill="#D55E00"/></svg><p><b class="n">4</b>새 자료를 모든 트리에 넣는다. 표가 많은 쪽으로 판정한다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 트리를 늘려 다수결하기</h2>
+<p>“트리 1개 더하기”를 눌러 보자. 왼쪽은 새 트리이고 오른쪽은 지금까지의 다수결이다.</p>
+<div class="ctl"><button class="pri" id="add">트리 1개 더하기</button><label>트리 수 <input type="range" id="n" min="1" max="25" value="3"><output></output></label><label>방법 <select id="mode"><option value="rf">랜덤포레스트(질문마다 특성 1개)</option><option value="bag">배깅(질문마다 특성 2개 모두)</option></select></label><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"><div><h3 id="h1"></h3><div id="p1"></div></div><div><h3 id="h2"></h3><div id="p2"></div></div></div>
+<div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>고장(세모)</span><span>숫자: 두 번 이상 뽑힌 횟수</span><span>속이 빈 점: 뽑히지 않은 점</span><span>진한 바탕: 표가 한쪽에 많이 몰린 곳</span><span>회색 바탕: 동점</span></div>
+<details><summary>더 보기: 트리마다 다른 경계와 질문</summary>
+<div class="row"><div><h3>처음 트리 5개의 경계</h3><div id="mini" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"></div><p class="note">굵은 선이 첫 질문이다. 두 방법은 같은 표본을 쓴다. 다른 점은 특성 후보뿐이다.</p></div>
+<div><h3 id="h3"></h3><div class="tw"><table><thead><tr><th>질문</th><th>비교한 특성</th><th>고른 조건</th></tr></thead><tbody id="tb"></tbody></table></div></div></div></details>
+<p class="note">보기 쉽도록 특성은 2개, 트리 깊이는 2로 줄였다. 표본 추출과 트리 학습은 화면에서 실제로 계산한다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 트리 5개의 투표</h2>
+<p>트리 5개가 같은 베어링을 판정했다. 트리를 눌러 표를 바꿔 보자.</p>
+<div class="ctl" id="v"></div><p class="say" id="say2" aria-live="polite"></p><div id="p3"></div>
+<details><summary>더 보기: 한 번도 뽑히지 않는 표본</summary>
+<p>표본 10개에서 10번 복원추출할 때 특정 표본이 한 번도 안 뽑힐 확률은 다음과 같다.</p>
+<div class="eq" style="font-family:inherit;font-size:19px">(9/10)¹⁰ ≈ 0.349</div>
+<p class="note">매번 안 뽑힐 확률이 9/10이고, 이를 10번 곱한 값이다. 트리마다 평균 3~4개는 빠진다는 뜻이다.</p></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>트리 하나</th><th>배깅</th><th>랜덤포레스트</th></tr></thead><tbody>
+<tr><th>학습 표본</th><td>전체 자료</td><td>트리마다 복원추출</td><td>트리마다 복원추출</td></tr>
+<tr><th>질문마다 비교하는 특성</th><td>모든 특성</td><td>모든 특성</td><td>무작위로 고른 일부</td></tr>
+<tr><th>분류 결과</th><td>잎의 판정</td><td>다수결</td><td>다수결</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>진동, 온도, 전류 같은 여러 특성을 함께 써서 정상과 고장을 나눌 때 쓴다.</li><li>같은 설비의 자료가 학습과 평가에 함께 들어가지 않게 나눈다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 랜덤포레스트는 표본만 무작위로 뽑는다.<br><span class="right">사실</span> 질문마다 비교할 특성도 무작위로 고른다. 이 점이 일반 배깅과 다르다.</li><li><span class="wrong">오해</span> 중요도가 큰 특성은 고장의 원인이다.<br><span class="right">사실</span> 중요도는 트리가 그 특성을 얼마나 활용했는지 보여 준다. 원인은 따로 확인해야 한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>랜덤포레스트가 일반 배깅에 더한 것은 무엇일까?</p><button>틀린 표본의 비중을 키운다.</button><button>질문마다 특성 후보를 무작위로 고른다.</button><button>트리의 결과를 다수결로 모은다.</button><p class="why say">정답은 2번이다. 1번은 AdaBoost의 방법이다. 3번은 배깅과 랜덤포레스트가 모두 쓰는 방법이다.</p></div></section>
+
+<script>
+{ // 예제 1: 깊이 2 분류트리를 복원추출 표본으로 학습. [진동, 온도, 고장 여부]
+const D=[[1,3,0],[1.6,7.9,0],[2.2,1.8,0],[2.8,4.6,0],[3.3,7.4,0],[3.8,2.6,0],[4.3,5.4,0],[5.6,2.2,0],[6.4,3.6,0],[4.9,3.9,0],[3.5,8.8,1],[5.1,7.6,1],[5.3,6.3,1],[5.9,8.4,1],[6.6,4.4,1],[7.2,7.2,1],[7.7,3,1],[8.3,5,1],[8.8,8.2,1],[9.3,6.4,1]],NM=['진동','온도'],MAX=25,N=D.length;
+const gini=(a,b)=>a+b?2*a*b/(a+b)**2:0;
+function grow(S,box,depth,r,rf,Q,name){const f=sum(S.map(i=>D[i][2])),leaf={box,c:f*2>S.length?1:0};if(!f||f===S.length||depth===2)return[leaf];
+ const cand=rf?[r()<.5?0:1]:[0,1];let b={g:1e-9};
+ for(const ax of cand){const v=[...new Set(S.map(i=>D[i][ax]))].sort((a,c)=>a-c);for(let k=0;k+1<v.length;k++){const t=(v[k]+v[k+1])/2,L=S.filter(i=>D[i][ax]<t),l=sum(L.map(i=>D[i][2])),m=L.length,n=S.length,g=gini(f,n-f)-m/n*gini(l,m-l)-(n-m)/n*gini(f-l,n-m-f+l);if(g>b.g+1e-12)b={g,ax,t}}}
+ Q.push({name,cand,ax:b.ax,t:b.t,box,depth});if(b.ax==null)return[leaf];
+ const A=box.slice(),B=box.slice();A[b.ax*2+1]=b.t;B[b.ax*2]=b.t;
+ return[...grow(S.filter(i=>D[i][b.ax]<b.t),A,depth+1,r,rf,Q,'첫 질문이 “예”일 때'),...grow(S.filter(i=>D[i][b.ax]>=b.t),B,depth+1,r,rf,Q,'첫 질문이 “아니요”일 때')]}
+const make=rf=>range(MAX,k=>{const r=rng(101+k),S=range(N,()=>Math.floor(r()*N)),Q=[],L=grow(S,[0,10,0,10],0,rng(501+k),rf,Q,'첫 질문');return{S,L,Q}});
+const F={rf:make(true),bag:make(false)};let n=3,mode='rf';
+const o={w:480,h:350,x:[0,10],y:[0,10],xlabel:'진동',ylabel:'온도'};
+const p=new Plot('#p1',{...o,label:'새 트리가 배운 표본과 경계'}),q=new Plot('#p2',{...o,label:'트리들의 다수결 결과'});
+const mini=range(5,i=>{const d=document.createElement('div');$('#mini').append(d);const c=document.createElement('p');c.className='note';c.style.cssText='margin:2px 0;text-align:center;font-size:14px';const m=new Plot(d,{w:120,h:120,x:[0,10],y:[0,10],m:[2,2,2,2],label:`트리 ${i+1}의 경계`});d.append(c);return[m,c]});
+const vote=(L,x,y)=>L.find(l=>x>=l.box[0]&&x<l.box[1]&&y>=l.box[2]&&y<l.box[3]).c;
+function tree(pl,t,w=3){t.L.forEach(l=>pl.rect(l.box[0],l.box[2],l.box[1],l.box[3],{fill:l.c?C.orange:C.blue,'fill-opacity':.17}));t.Q.forEach(s=>s.ax!=null&&pl.line(s.ax?[[s.box[0],s.t],[s.box[1],s.t]]:[[s.t,s.box[2]],[s.t,s.box[3]]],{stroke:C.ink,'stroke-width':s.depth?w/2:w*1.3}))}
+function draw(){const T=F[mode].slice(0,n),t=T[n-1],cnt=range(N,i=>t.S.filter(s=>s===i).length);
+ p.clear().axes();tree(p,t);D.forEach(([x,y,c],i)=>{const k=cnt[i],a=k?{}:{fill:'#fff',stroke:c?C.orange:C.blue,'stroke-width':2};c?p.mark(x,y,'tri',{s:8,...a}):p.dot(x,y,{r:8,...a});if(k>1)p.text(x,y,k,{dx:11,dy:-5,'font-weight':700,'font-size':16})});
+ q.clear().axes();const cut=ax=>[...new Set([0,10,...T.flatMap(z=>z.Q.filter(s=>s.ax===ax).map(s=>s.t))])].sort((a,b)=>a-b),xs=cut(0),ys=cut(1),M=xs.length-1; // 실제 임계값으로 나눈 칸마다 한 번 투표한다
+ for(let j=0;j+1<ys.length;j++){let s=0,pv=null;for(let i=0;i<=M;i++){const v=i<M?sum(T.map(z=>vote(z.L,(xs[i]+xs[i+1])/2,(ys[j]+ys[j+1])/2))):-1;if(v!==pv){if(pv!=null){const f=pv/n;q.rect(xs[s],ys[j],xs[i],ys[j+1],{fill:f===.5?C.gray:f>.5?C.orange:C.blue,'fill-opacity':f===.5?.3:.08+.5*Math.abs(f-.5),'shape-rendering':'crispEdges'})}s=i;pv=v}}}
+ D.forEach(([x,y,c])=>c?q.mark(x,y,'tri',{s:8}):q.dot(x,y,{r:8}));
+ mini.forEach(([m,c],i)=>{const z=F[mode][i];m.clear();tree(m,z,3);el('rect',{x:2,y:2,width:116,height:116,fill:'none',stroke:C.gray},m.svg);c.textContent=`${i+1}: ${z.Q[0].ax==null?'없음':NM[z.Q[0].ax]}`});
+ $('#h1').textContent=`${n}번째 트리`;$('#h2').textContent=`트리 ${n}개의 다수결`;$('#h3').textContent=`${n}번째 트리의 질문`;
+ $('#tb').innerHTML=t.Q.map(s=>`<tr><td>${s.name}</td><td>${s.cand.map(c=>NM[c]).join(', ')}</td><td>${s.ax==null?'나누지 않음':`${NM[s.ax]} &lt; ${fmt(s.t)}`}</td></tr>`).join('');
+ const out=cnt.filter(k=>!k).length,v=T.filter(z=>z.Q[0].ax===0).length;
+ $('#say').textContent=`${n}번째 트리에서는 점 ${N}개 중 ${out}개가 뽑히지 않았다. `+(n===1?'아직 트리가 하나뿐이라 두 그림의 경계가 같다.':`트리 ${n}개 중 첫 질문이 진동인 것은 ${v}개, 온도인 것은 ${n-v}개다.`);
+ $('#add').disabled=n>=MAX}
+const s=slider('#n',v=>{n=v;draw()},v=>v+'개');const set=v=>{s.value=v;s.dispatchEvent(new Event('input'))};
+$('#add').onclick=()=>set(Math.min(MAX,n+1));$('#mode').onchange=e=>{mode=e.target.value;draw()};
+$('#reset').onclick=()=>{mode='rf';$('#mode').value='rf';set(3)}}
+{ // 예제 2: 다수결
+const v=[1,1,0,1,0],p=new Plot('#p3',{w:700,h:150,x:[0,5],y:[0,2],m:[10,16,34,70],label:'정상과 고장의 득표수'});
+const bs=v.map((_,i)=>{const b=document.createElement('button');b.onclick=()=>{v[i]=1-v[i];go()};$('#v').append(b);return b});
+function go(){const f=sum(v),n=5-f;bs.forEach((b,i)=>{b.textContent=`트리 ${i+1}: ${v[i]?'고장 ▲':'정상 ●'}`;b.setAttribute('aria-pressed',!!v[i])});
+ p.clear().axes({xt:range(6,i=>[i,i+'표']),yt:[[1.5,'정상'],[.5,'고장']],grid:false});range(n,i=>p.dot(i+.5,1.5,{r:15}));range(f,i=>p.mark(i+.5,.5,'tri',{s:15}));
+ $('#say2').textContent=`고장 ${f}표, 정상 ${n}표다. 다수결 결과는 “${f>n?'고장':'정상'}”이다. `+(f===0||f===5?'트리 5개의 판정이 모두 같다.':Math.abs(f-n)===1?'이긴 쪽에서 트리 하나만 판정을 바꿔도 결과가 뒤집힌다.':'트리 하나가 판정을 바꿔도 결과는 그대로다.')}
+go()}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="13_결정트리.html">결정트리</a><a href="15_AdaBoost.html">AdaBoost</a><a href="11_Isolation_Forest.html">Isolation Forest</a><a href="45_과적합과_자료_나누기.html">과적합과 자료 나누기</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

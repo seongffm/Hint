@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MC Dropout과 RUL 분위수 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">수명예지 · 강의노트 p.101~104, p.111, Q26, Q27, Q30</p><h1>MC Dropout과 RUL 분위수<small>Monte Carlo Dropout, RUL Quantiles</small></h1>
+<p class="one">신경망의 일부를 무작위로 끄고 여러 번 예측해, 남은 수명(RUL)의 퍼짐을 보는 방법이다.</p><p class="analogy"><b>비유</b> 같은 질문을 구성원이 조금씩 다른 여러 팀에 묻는다. 답이 많이 갈리면 조심해서 계획을 세운다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="일부 뉴런을 끈 신경망"><g stroke="#8a96a3" stroke-width="1.5"><path d="M34 55L92 18M34 55L92 92M108 18L160 55M108 92L160 55"/><path d="M34 55H92M108 55H160" stroke-dasharray="3 4" stroke-opacity=".5"/></g><circle cx="26" cy="55" r="11" fill="#0072B2"/><circle cx="100" cy="18" r="11" fill="#0072B2"/><circle cx="100" cy="92" r="11" fill="#0072B2"/><circle cx="100" cy="55" r="11" fill="#fff" stroke="#8a96a3" stroke-width="2"/><path d="M94 49l12 12M94 61l12-12" stroke="#D55E00" stroke-width="3"/><circle cx="172" cy="55" r="11" fill="#0072B2"/><g font-size="13" text-anchor="middle"><text x="26" y="84">입력</text><text x="172" y="84">RUL</text></g></svg><p><b class="n">1</b>드롭아웃은 신경망의 뉴런 일부를 무작위로 끄는 방법이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="같은 입력을 여러 번 예측"><rect x="8" y="40" width="50" height="30" rx="5" fill="#e8f1f8" stroke="#0072B2"/><g stroke="#1d2733" stroke-width="2"><path d="M60 50L108 22M60 55H108M60 60L108 88"/></g><g font-size="13"><text x="33" y="60" text-anchor="middle">입력</text><text x="114" y="27">1회: 38 h</text><text x="114" y="60">2회: 43 h</text><text x="114" y="93">3회: 41 h</text></g></svg><p><b class="n">2</b>예측할 때도 끄기를 계속한다. 어떤 뉴런을 끄느냐에 따라 예측값이 달라질 수 있다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="예측값 분포와 세 분위수"><path d="M10 88H192" stroke="#8a96a3"/><g fill="#0072B2" fill-opacity=".55"><rect x="26" y="74" width="20" height="14"/><rect x="48" y="58" width="20" height="30"/><rect x="70" y="36" width="20" height="52"/><rect x="92" y="28" width="20" height="60"/><rect x="114" y="44" width="20" height="44"/><rect x="136" y="64" width="20" height="24"/><rect x="158" y="78" width="20" height="10"/></g><path d="M50 22V88M102 22V88M154 22V88" stroke="#1d2733" stroke-width="2"/><g font-size="13" text-anchor="middle"><text x="50" y="16">P10</text><text x="102" y="16">P50</text><text x="154" y="16">P90</text><text x="100" y="105">RUL</text></g></svg><p><b class="n">3</b>예측값을 작은 순서로 세운다. 10%, 50%, 90% 위치의 값이 P10, P50, P90이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="P10에서 리드타임을 뺀 여유"><rect x="12" y="22" width="150" height="22" fill="#0072B2"/><rect x="12" y="60" width="112" height="22" fill="#8a4f9e"/><path d="M124 46V96M162 46V96M126 90H160" stroke="#1d2733" stroke-width="2"/><g font-size="13"><text x="18" y="38" fill="#fff">P10(짧게 본 RUL)</text><text x="18" y="76" fill="#fff">리드타임 L</text><text x="143" y="106" text-anchor="middle">여유 M</text></g></svg><p><b class="n">4</b>P10에서 정비 준비 시간(리드타임) L을 뺀다. 남은 값이 여유 M이다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 여러 번 예측해 퍼짐 보기</h2>
+<p>현재 건전성 지수(HI)를 신경망에 넣어 RUL을 예측한다. “10번 더 예측”을 눌러 보자.</p>
+<div class="row"><div><div id="p1"></div><div id="p1b"></div><div class="legend"><span><i style="background:#8a96a3"></i>학습자료</span><span><i style="background:#0072B2"></i>예측(옅은 선: 1회마다의 모델)</span></div></div>
+<div><div class="ctl"><button class="pri" id="nx">10번 더 예측</button><button id="all">200번까지</button><button id="reset">처음부터</button></div>
+<div class="ctl"><label>드롭아웃 비율 <input type="range" id="p" min="0" max="0.5" step="0.1" value="0.2"><output></output></label><label>현재 HI <input type="range" id="h" min="0.2" max="0.9" step="0.1" value="0.6"><output></output></label></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="stats"><div class="stat">반복<b id="n"></b></div><div class="stat">P10<b id="q1"></b></div><div class="stat">P50<b id="q5"></b></div><div class="stat">P90<b id="q9"></b></div></div>
+<p class="note">은닉 뉴런이 30개인 작은 신경망이다. 계산을 줄이려고 마지막 층의 가중치만 학습했다. 드롭아웃 비율을 바꾸면 다시 학습한다. 0보다 작은 예측은 0으로 바꿨다.</p></div></div></section>
+
+<section class="card"><h2>작은 숫자 예제: 정비 여유 계산하기</h2>
+<p>현재는 100 h이고 P10, P50, P90은 30, 40, 50 h다. 여유 M은 고른 RUL에서 리드타임 L을 뺀 값이다.</p><p>L은 부품 조달, 정지 준비(8 h), 안전 완충(5 h) 시간을 더한 값이다.</p>
+<div class="ctl" id="rs"><label>부품 조달 <input type="range" id="lp" min="0" max="40" step="1" value="12"><output></output></label></div>
+<p class="say" id="say3" aria-live="polite"></p>
+<div id="p3"></div>
+<div class="stats"><div class="stat">고른 RUL<b id="R"></b></div><div class="stat">리드타임 L<b id="L"></b></div><div class="stat">여유 M<b id="M"></b></div></div>
+<details><summary>더 보기: 표본 5개로 분위수 계산하기</summary><p>RUL 표본은 8, 9, 10, 11, 12 h다. 위치가 두 표본 사이면 직선으로 이어 값을 구한다.</p>
+<div class="ctl"><label>분위수 확률 q <input type="range" id="q" min="0" max="1" step="0.1" value="0.1"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p><div id="p2"></div></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>값</th><th>뜻</th><th>정비 계획에서 읽는 법</th></tr></thead><tbody>
+<tr><th>P10</th><td>작은 쪽에서 10% 위치의 값</td><td>수명을 짧게 보는 신중한 값</td></tr>
+<tr><th>P50</th><td>가운데 값(중앙값)</td><td>예측의 중심</td></tr>
+<tr><th>P90</th><td>작은 쪽에서 90% 위치의 값</td><td>수명을 길게 보는 값</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>여유 M</th><th>상태</th><th>뜻</th></tr></thead><tbody>
+<tr><td>0보다 큼</td><td>여유 있음(START_WITHIN_MARGIN)</td><td>여유 시간 안에 준비를 시작함</td></tr><tr><td>0</td><td>지금 시작(START_NOW)</td><td>지금 준비를 시작함</td></tr><tr><td>0보다 작음</td><td>시간 부족(LEAD_TIME_SHORTFALL)</td><td>준비 시간이 부족함</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>RUL을 숫자 하나로만 말하지 않고 P10, P50, P90을 함께 적는다.</li><li>어느 분위수를 쓸지는 현장의 비용과 안전 규정에 따라 승인받아 정한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> P10~P90은 실제 수명이 들어올 확률이 80%인 구간이다.<br><span class="right">사실</span> 모델 예측이 퍼진 범위다. 실제로 얼마나 맞는지는 학습에 쓰지 않은 자료로 확인한다.</li><li><span class="wrong">오해</span> 반복 횟수를 늘리면 예측이 정확해진다.<br><span class="right">사실</span> 분위수 계산이 안정될 뿐이다. 모델의 치우친 오차는 그대로 남는다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>P10이 30 h이고 정비 리드타임이 35 h다. 여유 M은 얼마일까?</p><button>65 h</button><button>0 h</button><button>−5 h</button><p class="why say">정답은 3번이다. 30 − 35 = −5다. 0으로 바꾸면 부족한 시간이 보이지 않으므로 음수로 적는다.</p></div></section>
+
+<script>
+// 선형 보간 분위수: 노트 Q26, Q30과 같은 규칙
+function quant(a,q){const x=[...a].sort((u,v)=>u-v),h=(x.length-1)*q,j=Math.min(Math.floor(h+1e-12),x.length-1),g=Math.max(0,h-j);return j+1<x.length?(1-g)*x[j]+g*x[j+1]:x[j]}
+{ // 예제 1: 은닉 뉴런 30개 신경망과 MC Dropout
+const M=30,NM=200,r=rng(3);
+const W=range(M,()=>{const a=(r()<.5?-1:1)*(2+4*r()),c=r();return[a,-a*c]}),phi=x=>W.map(([a,b])=>Math.tanh(a*x+b));
+const D=range(40,i=>{const x=.05+.9*i/39;return[x,Math.max(0,80*(1-x**1.5)+3*r.n())]}),X=D.map(d=>phi(d[0])),y0=mean(D.map(d=>d[1]));
+const u=rng(9),U=range(NM,()=>range(M,()=>u())),gx=range(37,i=>.05+.9*i/36),GP=gx.map(phi);
+function solve(A,b){const n=b.length;A=A.map((v,i)=>[...v,b[i]]);for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;[A[i],A[p]]=[A[p],A[i]];for(let j=i+1;j<n;j++){const f=A[j][i]/A[i][i];for(let c=i;c<=n;c++)A[j][c]-=f*A[i][c]}}const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=A[i][n];for(let j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i]}return x}
+// 드롭아웃을 켠 제곱오차의 기댓값을 최소로 하는 출력 가중치
+const fit=p=>solve(range(M,i=>range(M,j=>sum(X.map(v=>i===j?v[i]*v[i]/(1-p):v[i]*v[j]))+(i===j?.05:0))),range(M,j=>sum(X.map((v,n)=>v[j]*(D[n][1]-y0)))));
+const pl=new Plot('#p1',{w:600,h:330,x:[0,1],y:[0,95],xlabel:'건전성 지수 HI(클수록 나쁨)',ylabel:'RUL(h)',label:'HI와 RUL의 관계, 드롭아웃마다 달라지는 예측선'}),pb=new Plot('#p1b',{w:600,h:220,x:[0,95],y:[0,1],m:[44,16,48,58],xlabel:'예측한 RUL(h)',ylabel:'횟수',label:'예측한 RUL의 히스토그램'});
+let n=10,p=.2,h=.6,w=fit(p);
+const pred=(f,m)=>{let s=y0;for(let j=0;j<M;j++)if(U[m][j]>=p)s+=f[j]*w[j]/(1-p);return Math.max(0,s)};
+function go(){const f=phi(h),S=range(n,m=>pred(f,m)),[a,b,c]=[.1,.5,.9].map(q=>quant(S,q));
+ pl.clear().axes();range(Math.min(n,40),m=>pl.line(gx.map((x,i)=>[x,pred(GP[i],m)]),{'stroke-width':1.2,'stroke-opacity':.28}));
+ D.forEach(d=>pl.dot(d[0],d[1],{r:4,fill:C.gray}));pl.vline(h,{stroke:C.ink});pl.text(h,88,'현재',{dx:6});S.forEach(v=>pl.dot(h,v,{r:4,'fill-opacity':.6}));
+ const B=2,cnt={};S.forEach(v=>{const k=Math.floor(v/B);cnt[k]=(cnt[k]||0)+1});const mx=Math.max(...Object.values(cnt));pb.y=[0,mx*1.1];
+ const st=[1,2,5,10,20,50].find(s=>mx/s<=5);pb.clear().axes({yt:range(Math.floor(mx/st)+1,i=>i*st)});for(const k in cnt)pb.rect(k*B+.1,0,k*B+B-.1,cnt[k],{'fill-opacity':.6});
+ const same=c-a<1e-6;for(const[v,t,o]of same?[[b,'P10 = P50 = P90',0]]:[[a,'P10',-1],[b,'P50',0],[c,'P90',1]]){pb.vline(v,{stroke:C.ink,'stroke-dasharray':t==='P50'?null:'5 4'});el('text',{x:pb.X(v),y:o===0?18:36,'text-anchor':same?'middle':['end','middle','start'][o+1],'font-size':15,'font-weight':700,fill:C.ink,text:t},pb.svg)}
+ $('#n').textContent=n+'번';$('#q1').textContent=fmt(a,1)+' h';$('#q5').textContent=fmt(b,1)+' h';$('#q9').textContent=fmt(c,1)+' h';
+ $('#say').textContent=p===0?'드롭아웃을 끄면 매번 같은 값이 나온다. 퍼짐이 0이라도 예측이 정확하다는 뜻은 아니다.':`${n}번의 예측이 P10~P90 기준으로 ${fmt(c-a,1)} h만큼 퍼졌다. `+(n<50?'아직 횟수가 적다. 10번을 더하면 P10과 P90이 달라질 수 있다.':n<NM?'반복을 늘리며 P10과 P90이 얼마나 움직이는지 보자.':'드롭아웃 비율을 바꾸면 퍼짐도 달라진다.');
+ $('#nx').disabled=$('#all').disabled=n>=NM}
+const sp=slider('#p',v=>{p=v;w=fit(p);go()},v=>fmt(v,1)),sh=slider('#h',v=>{h=v;go()},v=>fmt(v,1));
+$('#nx').onclick=()=>{n=Math.min(NM,n+10);go()};$('#all').onclick=()=>{n=NM;go()};
+$('#reset').onclick=()=>{n=10;sp.value=.2;sh.value=.6;for(const s of[sp,sh])s.dispatchEvent(new Event('input'))}}
+{ // 예제 2: 노트 Q26
+const x=[8,9,10,11,12],pl=new Plot('#p2',{w:760,h:130,x:[7.5,12.5],y:[0,1],m:[34,16,34,16],label:'표본 다섯 개와 분위수 위치'});
+slider('#q',q=>{const v=quant(x,q),h=4*q,near=Math.abs(h-Math.round(h))<1e-9,j=Math.floor(h+1e-9);
+ pl.clear().axes({xt:x.map(v=>[v,v+' h']),yt:[]});x.forEach((v,i)=>{pl.dot(v,.4,{r:9});pl.text(v,.4,i+'번',{dy:-15,'text-anchor':'middle',fill:C.gray})});
+ pl.line([[v,0],[v,1]],{stroke:C.ink,'stroke-width':3});el('text',{x:pl.X(v),y:24,'text-anchor':'middle','font-size':17,'font-weight':700,fill:C.ink,text:`P${fmt(q*100,0)} = ${fmt(v,1)} h`},pl.svg);
+ $('#say2').textContent=`위치는 (5 − 1) × ${fmt(q,1)} = ${fmt(h,1)}이다. `+(near?`${Math.round(h)}번 표본의 값 ${fmt(v,1)} h가 그대로 분위수다.`:`${x[j]} + ${fmt(h-j,1)} × (${x[j+1]} − ${x[j]}) = ${fmt(v,1)} h다.`)},v=>fmt(v,1))}
+{ // 예제 3: 노트 Q27
+const Q=[['P10',30],['P50',40],['P90',50]],pl=new Plot('#p3',{w:760,h:210,x:[98,160],y:[0,2],m:[30,16,48,16],xlabel:'운전 시간(h)',label:'리드타임과 고른 RUL을 나란히 그린 시간표'});let k=0,lp=12;
+const bs=Q.map(([n],i)=>{const e=document.createElement('button');e.textContent=n+' 쓰기';e.onclick=()=>{k=i;go()};$('#rs').append(e);return e});
+const rs=document.createElement('button');rs.textContent='처음부터';$('#rs').append(rs);
+function go(){const R=Q[k][1],L=lp+8+5,M=R-L;bs.forEach((e,i)=>e.setAttribute('aria-pressed',i===k));
+ pl.clear().axes({xt:range(7,i=>100+10*i),yt:[]});pl.rect(100,1.15,100+R,1.75,{fill:C.blue});pl.text(100,1.45,`고른 RUL ${R} h`,{dx:8,dy:5,fill:'#fff'});
+ let t=100;for(const[n,v,c]of[['부품',lp,C.purple],['정지',8,C.green],['완충',5,'#5d6975']]){if(v>0){pl.rect(t,.35,t+v,.95,{fill:c,stroke:'#fff'});if(v>=4)pl.text(t+v/2,.65,n,{dy:5,'text-anchor':'middle',fill:'#fff'})}t+=v}
+ const e=100+R;pl.line([[e,0],[e,2]],{stroke:C.orange,'stroke-width':3});el('text',{x:pl.X(e),y:20,'text-anchor':'middle','font-size':15,fill:C.ink,text:`예상 도달 ${e} h`},pl.svg);
+ if(M!==0){pl.rect(Math.min(e,t),.35,Math.max(e,t),.95,{fill:M>0?C.yellow:C.orange,'fill-opacity':.3,stroke:C.ink,'stroke-dasharray':'4 3'});pl.text((e+t)/2,.1,M>0?`여유 ${M} h`:`부족 ${-M} h`,{'text-anchor':'middle','font-weight':700})}
+ $('#R').textContent=R+' h';$('#L').textContent=L+' h';$('#M').textContent=(M<0?'−':'')+Math.abs(M)+' h';
+ $('#say3').textContent=M>0?`여유가 ${M} h 있다. ${M} h 안에 준비를 시작한다(START_WITHIN_MARGIN).`:M===0?'여유가 0이다. 지금 준비를 시작한다(START_NOW).':`준비 시간이 ${-M} h 부족하다(LEAD_TIME_SHORTFALL).`}
+const sl=slider('#lp',v=>{lp=v;go()},v=>v+' h');rs.onclick=()=>{k=0;sl.value=12;sl.dispatchEvent(new Event('input'))}}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="20_신경망_기초_MLP.html">신경망 기초(MLP)</a><a href="29_RUL과_EOL.html">RUL과 EOL</a><a href="34_Direct와_Recursive_예측.html">Direct와 Recursive 예측</a><a href="36_RA와_PH.html">RA와 PH</a><a href="50_칼만_필터와_파티클_필터.html">칼만 필터와 파티클 필터</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

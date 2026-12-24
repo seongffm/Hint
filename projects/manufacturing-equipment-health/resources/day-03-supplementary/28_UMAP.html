@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMAP | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">차원축소 · 강의노트 p.66, p.68, p.76, Q13</p><h1>UMAP<small>Uniform Manifold Approximation and Projection</small></h1>
+<p class="one">가까운 점끼리 선으로 이은 그래프를 만든다. 그 연결이 2차원 그림에도 남도록 점을 옮기는 방법이다.</p><p class="analogy"><b>비유</b> 친구끼리 고무줄로 묶고 운동장에 선다. 고무줄은 친구를 당기고, 사람들은 한곳에 몰리지 않도록 조금씩 떨어진다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="한 점에서 가까운 두 점으로 이은 선"><path d="M60 58L36 34M60 58L92 40" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="60" cy="58" r="9"/><circle cx="36" cy="34" r="7"/><circle cx="92" cy="40" r="7"/><circle cx="66" cy="96" r="7"/></g><path d="M160 40l9 15h-18zM172 70l9 15h-18z" fill="#D55E00"/></svg><p><b class="n">1</b>점마다 원래 자료에서 가까운 이웃을 정해진 수만큼 찾는다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="굵기가 다른 선으로 이은 그래프"><g stroke="#1d2733"><path d="M60 58L36 34" stroke-width="6"/><path d="M60 58L92 40" stroke-width="4"/><path d="M60 58L66 96" stroke-width="2"/><path d="M36 34L92 40" stroke-width="1.5"/><path d="M160 48L172 78" stroke-width="6"/></g><g fill="#0072B2"><circle cx="60" cy="58" r="7"/><circle cx="36" cy="34" r="7"/><circle cx="92" cy="40" r="7"/><circle cx="66" cy="96" r="7"/></g><path d="M160 38l9 15h-18zM172 68l9 15h-18z" fill="#D55E00"/></svg><p><b class="n">2</b>이웃을 선으로 잇는다. 가까울수록 연결 강도를 크게 준다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="연결된 점은 당기고 무작위로 뽑은 점에게서는 멀어진다"><path d="M16 40H80" stroke="#8a96a3" stroke-width="2" stroke-dasharray="3 3"/><g fill="#0072B2"><circle cx="16" cy="40" r="7"/><circle cx="80" cy="40" r="7"/><circle cx="136" cy="40" r="7"/></g><path d="M160 32l8 14h-16z" fill="#D55E00"/><path d="M27 40H42M36 35l6 5-6 5M69 40H54M60 35l-6 5 6 5M125 40H110M116 35l-6 5 6 5" fill="none" stroke="#1d2733" stroke-width="2.5"/><g font-size="13" text-anchor="middle"><text x="48" y="80">연결된 점: 당김</text><text x="149" y="80">뽑힌 점: 멀어짐</text></g></svg><p><b class="n">3</b>강하게 연결된 점일수록 자주 당긴다. 한곳에 몰리지 않도록 무작위로 뽑은 점에게서는 멀어지게 옮긴다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="연결된 점끼리 모인 결과"><g stroke="#8a96a3" stroke-width="2"><path d="M42 44L58 56L40 66ZM60 36L42 44M60 36L58 56M142 46L160 56L144 70Z" fill="none"/></g><g fill="#0072B2"><circle cx="42" cy="44" r="6"/><circle cx="58" cy="56" r="6"/><circle cx="40" cy="66" r="6"/><circle cx="60" cy="36" r="6"/></g><path d="M142 38l8 14h-16zM160 48l8 14h-16zM144 62l8 14h-16z" fill="#D55E00"/></svg><p><b class="n">4</b>되풀이하면 연결된 점끼리 모인 그림이 된다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 연결된 점 당기기</h2>
+<p>회색 선은 원래 자료에서 이웃인 점을 잇는다. “끝까지 재생”을 눌러 이어진 점끼리 모이는지 보자. 그다음 “새 점 넣기”를 누른다.</p>
+<div class="ctl"><button class="pri" id="go">20단계 진행</button><button id="play">끝까지 재생</button><button id="new">새 점 넣기</button><button id="reset">처음부터</button>
+<label>n_neighbors <select id="nn"><option>5</option><option selected>18</option><option>40</option></select></label>
+<label>min_dist <select id="md"><option>0.0</option><option selected>0.1</option><option>0.5</option><option>0.99</option></select></label></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>고장 A(세모)</span><span><i style="background:#8a4f9e;border-radius:0"></i>고장 B(네모)</span><span>× 표시: 새 점</span></div></div>
+<div><div class="stats"><div class="stat">진행 단계<b id="it"></b></div><div class="stat">연결선 수<b id="ed"></b></div><div class="stat">가장 가까운 점까지 거리의 중앙값<b id="gap"></b></div></div>
+<ul><li><b>n_neighbors</b>는 점 하나가 이웃으로 보는 점의 수다. 자기 자신도 센다.</li><li><b>min_dist</b>는 화면에서 점이 모이는 정도를 조절한다. 실제 거리의 최솟값은 아니다.</li><li>중앙값은 크기순으로 늘어놓았을 때 가운데 오는 값이다.</li></ul></div></div>
+<p class="note">자료는 측정 구간 75개와 특성 4개이며, 강의노트 Q13과 다른 별도의 모의 예제다. 계산은 UMAP을 단순화했다. 시작 위치를 무작위로 정했고, 새 점은 이웃 위치의 가중평균에 놓기만 한다. 실제 라이브러리는 기본적으로 그래프에서 시작 위치를 계산하고, 새 점도 조금 더 옮긴다. 색은 결과를 볼 때만 쓰며 계산에는 넣지 않는다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 두 방향의 연결 합치기</h2>
+<p>점 P에서 잰 연결 강도와 점 Q에서 잰 연결 강도는 다를 수 있다. UMAP은 둘을 하나로 합친다.</p>
+<div class="eq">합친 강도 = a + b − a × b</div>
+<p class="note">a는 P에서, b는 Q에서 잰 연결 강도다. 둘 다 0과 1 사이의 값이다.</p>
+<div class="ctl"><label>a <input type="range" id="a" min="0" max="1" step="0.1" value="0.8"><output></output></label><label>b <input type="range" id="b" min="0" max="1" step="0.1" value="0.5"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p><div id="p2"></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>PCA</th><th>t-SNE</th><th>UMAP</th></tr></thead><tbody>
+<tr><th>찾는 것</th><td>분산이 큰 방향</td><td>비슷한 이웃 확률</td><td>비슷한 이웃 그래프</td></tr>
+<tr><th>축 해석</th><td>가능(loading)</td><td>불가</td><td>불가</td></tr>
+<tr><th>전역 구조</th><td>보존</td><td>미보존</td><td>부분 보존</td></tr>
+<tr><th>새 표본 투영</th><td>가능</td><td>불가(표준 scikit-learn)</td><td>가능</td></tr>
+<tr><th>주요 설정</th><td>남길 축의 수</td><td>perplexity</td><td>n_neighbors, min_dist</td></tr></tbody></table></div>
+<p class="note">전역 구조는 멀리 떨어진 무리까지 포함한 전체 배치다. 이 행은 강의노트 p.76의 요약을 옮긴 것이다. 모든 자료에서 보존을 보장한다는 뜻이 아니다. PCA도 일부 축만 남기면 모든 거리를 정확히 보존하지 않는다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>고장 종류나 운전 조건에 따라 점이 모이는지 살펴볼 때 쓴다.</li><li>n_neighbors, min_dist, 거리 계산법, 난수 시드, 버전을 함께 기록한다.</li><li>새 설비 자료는 학습자료로 만든 그림에 투영해 위치를 살펴볼 수 있다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> min_dist를 줄여 점이 빽빽해지면 모델 성능도 좋아진다.<br><span class="right">사실</span> 그림의 모양만 바뀐다. 성능은 따로 떼어 둔 시험자료로 계산한다.</li><li><span class="wrong">오해</span> UMAP에서는 무리 사이의 거리를 그대로 읽어도 된다.<br><span class="right">사실</span> UMAP의 화면 거리도 원래 거리의 비율과 다를 수 있다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>UMAP에서 n_neighbors를 5에서 18로 늘리면 무엇이 달라질까?</p><button>원래 자료의 특성 수가 늘어난다.</button><button>점마다 더 많은 이웃과 연결된다.</button><button>분류 정확도가 높아진다.</button><p class="why say">정답은 2번이다. n_neighbors는 이웃으로 볼 점의 수다. 연결이 달라지므로 그림도 달라질 수 있다.</p></div></section>
+
+<script>
+{ // 예제 1: 이웃 그래프 → 확률적 당김·밀어냄(UMAP의 최적화 식). 시작 위치와 새 점 처리를 단순화했다.
+const N=75,D=4,G=i=>Math.floor(i/25),r0=rng(5),cen=[[0,0,0,0],[3,2,2,1],[-7,8,-5,7]],sp=[1,.5,1.8];
+const X=range(N,i=>range(D,j=>cen[G(i)][j]+sp[G(i)]*r0.n()));
+const dist=(a,b)=>Math.sqrt(sum(a.map((v,k)=>(v-b[k])**2)));
+// 화면 거리 곡선 1/(1+a·d^(2b))의 계수. min_dist마다 최소제곱으로 미리 맞춘 값이다(spread=1).
+const AB={'0.0':[1.9328,.7905],'0.1':[1.5769,.8951],'0.5':[.5830,1.3342],'0.99':[.1193,1.9164]},END=200;
+const pl=new Plot('#p1',{w:560,h:520,x:[-1,1],y:[-1,1],m:[14,14,34,34],xlabel:'화면 좌표 1(단위 없음)',ylabel:'화면 좌표 2(단위 없음)',label:'이웃 그래프와 점의 위치'});
+let E,mx,Y,it,rnd,timer=0,nw=null;
+// 한 점의 이웃과 연결 강도. 학습점은 자기 자신을 포함해 k개, 새 점은 학습점 k개를 쓴다. 가장 가까운 이웃의 강도는 1, 합은 log2(k)가 되게 σ를 찾는다.
+function near(x,k,self){const o=range(N).filter(j=>j!==self).map(j=>[j,dist(x,X[j])]).sort((p,q)=>p[1]-q[1]).slice(0,self<0?k:k-1),rho=o[0][1],T=Math.log2(k);let lo=0,hi=Infinity,s=1;for(let t=0;t<64;t++){const v=sum(o.map(q=>Math.exp(-(q[1]-rho)/s)));if(Math.abs(v-T)<1e-5)break;if(v>T){hi=s;s=(lo+hi)/2}else{lo=s;s=hi===Infinity?s*2:(lo+hi)/2}}return o.map(q=>[q[0],Math.exp(-(q[1]-rho)/s)])}
+function graph(){const k=+$('#nn').value,W=range(N,()=>Array(N).fill(0));X.forEach((x,i)=>near(x,k,i).forEach(([j,w])=>W[i][j]=w));E=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=W[i][j],b=W[j][i],w=a+b-a*b;if(w>0)E.push([i,j,w])}mx=Math.max(...E.map(e=>e[2]))}
+const clip=v=>clamp(v,-4,4);
+function step(){const[a,b]=AB[$('#md').value],al=1-it/END;
+ for(const[p,q,w]of E)for(const[i,j]of[[p,q],[q,p]]){if(rnd()>w/mx)continue;let dx=Y[i][0]-Y[j][0],dy=Y[i][1]-Y[j][1],d=dx*dx+dy*dy;
+  if(d>0){const g=-2*a*b*d**(b-1)/(1+a*d**b),gx=al*clip(g*dx),gy=al*clip(g*dy);Y[i][0]+=gx;Y[i][1]+=gy;Y[j][0]-=gx;Y[j][1]-=gy}
+  for(let t=0;t<5;t++){const m=Math.floor(rnd()*N);if(m===i)continue;dx=Y[i][0]-Y[m][0];dy=Y[i][1]-Y[m][1];d=dx*dx+dy*dy;const g=2*b/((.001+d)*(1+a*d**b));Y[i][0]+=al*clip(g*dx);Y[i][1]+=al*clip(g*dy)}}it++}
+const gap=()=>{const v=Y.map((p,i)=>Math.min(...Y.map((q,j)=>i===j?1e9:Math.hypot(p[0]-q[0],p[1]-q[1])))).sort((p,q)=>p-q);return v[37]};
+function draw(){const c=[0,1].map(k=>(Math.max(...Y.map(p=>p[k]))+Math.min(...Y.map(p=>p[k])))/2),L=1.12*Math.max(...Y.map(p=>Math.max(Math.abs(p[0]-c[0]),Math.abs(p[1]-c[1]))));pl.x=[c[0]-L,c[0]+L];pl.y=[c[1]-L,c[1]+L];pl.clear().axes({xt:[],yt:[]});
+ el('path',{d:E.map(([i,j])=>`M${pl.X(Y[i][0]).toFixed(1)},${pl.Y(Y[i][1]).toFixed(1)}L${pl.X(Y[j][0]).toFixed(1)},${pl.Y(Y[j][1]).toFixed(1)}`).join(''),stroke:C.gray,'stroke-width':1,'stroke-opacity':.4,fill:'none'},pl.g);
+ Y.forEach((p,i)=>G(i)===0?pl.dot(p[0],p[1],{r:7}):pl.mark(p[0],p[1],G(i)===1?'tri':'sq',{s:G(i)===1?7:6,fill:G(i)===1?C.orange:C.purple}));
+ if(nw){pl.mark(nw[0],nw[1],'x',{s:11,stroke:'#fff','stroke-width':8});pl.mark(nw[0],nw[1],'x',{s:10,stroke:C.ink,'stroke-width':4})}
+ $('#it').textContent=it+' / '+END;$('#ed').textContent=E.length+'개';$('#gap').textContent=it<END?'–':fmt(gap(),2);
+ const cut=E.filter(e=>G(e[0])!==G(e[1])).length;
+ $('#say').textContent=it===0?`시작 위치는 무작위다. 원래 이웃인데 화면에서는 멀리 떨어져 연결선 ${E.length}개가 엉켜 있다.`:it<END?`${it}단계까지 옮겼다. 강하게 연결된 점일수록 자주 당기고, 무작위로 뽑은 점에게서는 멀어지게 한다.`:`계산을 마쳤다. 연결선 ${E.length}개 중 ${cut}개가 서로 다른 종류를 잇는다. 화면의 거리와 축 값에는 센서 단위가 없다.`;
+ $('#go').disabled=it>=END||!!timer;$('#play').disabled=it>=END;$('#new').disabled=it<END;$('#play').textContent=timer?'멈추기':'끝까지 재생'}
+function stop(){cancelAnimationFrame(timer);timer=0}
+function init(){stop();nw=null;rnd=rng(42);graph();Y=range(N,()=>[rnd()*20-10,rnd()*20-10]);it=0;draw()}
+const run=n=>{for(let k=0;k<n&&it<END;k++)step()};
+$('#go').onclick=()=>{run(20);draw()};
+$('#play').onclick=()=>{if(timer){stop();draw();return}const f=()=>{run(1);if(it>=END)timer=0;else timer=requestAnimationFrame(f);draw()};timer=requestAnimationFrame(f);draw()};
+$('#new').onclick=()=>{const k=+$('#nn').value,x=[2.8,2.2,1.7,1.2],o=near(x,k,-1),s=sum(o.map(q=>q[1]));nw=[0,1].map(c=>sum(o.map(q=>q[1]*Y[q[0]][c]))/s);draw();const m=o.filter(q=>G(q[0])===1).length;$('#say').textContent=`새 점의 원래 이웃 ${o.length}개 중 ${m}개가 고장 A다. 연결 강도로 가중평균한 × 자리에 놓았다. 기존 점은 움직이지 않았다.`};
+$('#reset').onclick=()=>{$('#nn').value='18';$('#md').value='0.1';init()};
+for(const id of['#nn','#md'])$(id).onchange=()=>{const done=it>=END,e0=E.length,g0=done?gap():0;init();if(done){run(END);draw()}
+ $('#say').textContent=id==='#nn'?`n_neighbors를 ${$(id).value}로 바꿨다. 연결선이 ${e0}개에서 ${E.length}개가 됐다.`+(done?' 같은 자료인데 그림 모양이 달라졌다.':''):`min_dist를 ${$(id).value}로 바꿨다. `+(done?`가장 가까운 점까지 거리의 중앙값이 ${fmt(g0,2)}에서 ${fmt(gap(),2)}로 바뀌었다.`:'연결선은 그대로다. 끝까지 진행한 뒤 점 사이 간격을 비교해 보자.')};
+init()}
+{ // 예제 2: 합친 강도
+const pl=new Plot('#p2',{w:700,h:240,x:[0,3],y:[0,1.12],m:[12,16,34,58],ylabel:'연결 강도',label:'연결 강도 막대그래프'});
+const go=()=>{const a=+$('#a').value,b=+$('#b').value,w=a+b-a*b;pl.clear().axes({xt:[[.5,'a (P에서 잼)'],[1.5,'b (Q에서 잼)'],[2.5,'합친 강도']],yt:[0,.2,.4,.6,.8,1]});[a,b,w].forEach((v,i)=>{pl.rect(i+.3,0,i+.7,v,{fill:i<2?C.gray:C.blue});pl.text(i+.5,v,fmt(v),{dy:-5,'text-anchor':'middle','font-weight':700})});
+ $('#say2').textContent=`${fmt(a,1)} + ${fmt(b,1)} − ${fmt(a,1)} × ${fmt(b,1)} = ${fmt(w)}이다. `+(w===0?'두 방향 모두 연결이 없어 선을 긋지 않는다.':a===0||b===0?'한쪽만 이웃으로 보아도 연결이 남는다.':a===1||b===1?'한쪽이 1이면 합친 강도도 1이다.':'합친 강도는 a와 b 가운데 큰 값보다 크다.')};
+slider('#a',go,v=>fmt(v,1));slider('#b',go,v=>fmt(v,1))}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="27_t-SNE.html">t-SNE</a><a href="26_PCA.html">PCA</a><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

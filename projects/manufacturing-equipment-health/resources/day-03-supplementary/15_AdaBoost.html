@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdaBoost | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">트리와 앙상블 · 강의노트 p.48~49, Q12</p><h1>AdaBoost<small>Adaptive Boosting</small></h1>
+<p class="one">앞 모델이 틀린 점에 더 큰 비중을 주며, 간단한 모델을 차례로 이어 붙이는 방법이다.</p><p class="analogy"><b>비유</b> 시험을 본 뒤 틀린 문제에 별표를 친다. 다음 공부에서는 별표 문제를 더 집중해서 본다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="같은 크기의 점과 세로 경계선"><path d="M70 8V102" stroke="#1d2733" stroke-width="3"/><circle cx="35" cy="35" r="8" fill="#0072B2"/><circle cx="45" cy="78" r="8" fill="#0072B2"/><circle cx="120" cy="30" r="8" fill="#0072B2"/><path d="M110 70l9 16h-18zM155 52l9 16h-18z" fill="#D55E00"/></svg><p><b class="n">1</b>모든 점의 비중을 같게 둔다. 선 하나로 나눈다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="틀린 점이 커진 그림"><path d="M70 8V102" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><circle cx="35" cy="35" r="5" fill="#0072B2"/><circle cx="45" cy="78" r="5" fill="#0072B2"/><circle cx="120" cy="30" r="17" fill="#0072B2"/><path d="M110 74l6 11h-12zM155 56l6 11h-12z" fill="#D55E00"/></svg><p><b class="n">2</b>틀린 점의 비중을 키운다. 맞힌 점의 비중은 줄인다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="커진 점을 맞히는 새 경계선"><path d="M8 54H192" stroke="#1d2733" stroke-width="3"/><circle cx="35" cy="35" r="5" fill="#0072B2"/><circle cx="45" cy="78" r="5" fill="#0072B2"/><circle cx="120" cy="30" r="17" fill="#0072B2"/><path d="M110 74l6 11h-12zM155 60l6 11h-12z" fill="#D55E00"/></svg><p><b class="n">3</b>다음 모델은 비중이 큰 점을 먼저 맞히려 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="세 모델의 가중 투표"><g fill="#e8f1f8" stroke="#0072B2"><rect x="12" y="10" width="70" height="24" rx="5"/><rect x="12" y="43" width="70" height="24" rx="5"/><rect x="12" y="76" width="70" height="24" rx="5"/></g><g font-size="13" text-anchor="middle"><text x="47" y="27">모델 1</text><text x="47" y="60">모델 2</text><text x="47" y="93">모델 3</text><text x="160" y="60" font-weight="700">최종 판정</text></g><g stroke="#1d2733" fill="none"><path d="M84 22L122 50" stroke-width="2"/><path d="M84 55H122" stroke-width="4"/><path d="M84 88L122 60" stroke-width="6"/></g></svg><p><b class="n">4</b>비중이 큰 점까지 잘 맞힌 모델일수록 큰 투표권을 준다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 틀린 점이 커진다</h2>
+<p>“다음 단계”를 눌러 보자. 점의 크기가 비중이다.</p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>고장(세모)</span><span>× 표시: 이번 모델이 틀린 점</span><span>바탕색: 합친 모델의 판정</span></div></div>
+<div><div class="ctl"><button class="pri" id="next">다음 단계</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th style="white-space:nowrap">모델</th><th>나누는 규칙</th><th class="num">가중 오류율 e</th><th class="num">투표권 α</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">가중 오류율 e는 틀린 점들의 비중을 더한 값이다. e가 작을수록 투표권 α가 크다.</p></div></div></section>
+
+<section class="card"><h2>작은 숫자 예제: 비중을 직접 바꿔 보기</h2>
+<p>점 4개의 처음 비중은 모두 0.25다. 점을 눌러 “맞음”과 “틀림”을 바꿔 보자.</p>
+<div class="ctl" id="q12"></div>
+<div class="stats"><div class="stat">가중 오류율 e<b id="e"></b></div><div class="stat">투표권 α = ½ ln((1−e)/e)<b id="al"></b></div></div>
+<p class="say" id="say2" aria-live="polite"></p><div id="p2"></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>랜덤포레스트</th><th>AdaBoost</th><th>Gradient Boosting</th></tr></thead><tbody>
+<tr><th>학습 순서</th><td>따로따로</td><td>차례로</td><td>차례로</td></tr>
+<tr><th>다음 모델이 보는 것</th><td>무작위로 뽑은 자료</td><td>비중이 커진 틀린 점</td><td>남은 오차</td></tr>
+<tr><th>결과 합치기</th><td>다수결</td><td>투표권을 반영한 투표</td><td>조금씩 더하기</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>RMS, 첨도 같은 특성으로 정상과 고장을 나눌 때 쓴다.</li><li>간단한 기준 하나로는 놓치는 고장을 다음 모델이 보완한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 비중이 커진 점은 꼭 중요한 고장이다.<br><span class="right">사실</span> 라벨이 잘못 붙은 점도 비중이 커진다. 라벨이 맞는지 먼저 확인한다.</li><li><span class="wrong">오해</span> 모델을 많이 붙일수록 항상 좋다.<br><span class="right">사실</span> 학습자료에만 맞는 모델이 될 수 있다. 검증자료(설정을 고를 때 쓰는 자료)로 개수를 정한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>AdaBoost가 가중 오류율 0.3인 모델을 채택했다. 이 모델이 틀린 점은 다음 단계에서 어떻게 될까?</p><button>자료에서 빠진다.</button><button>비중이 커진다.</button><button>라벨이 반대로 바뀐다.</button><p class="why say">정답은 2번이다. 점은 그대로 남고 비중만 커진다. 그래서 다음 모델이 그 점을 더 신경 쓴다.</p></div></section>
+
+<script>
+{ // 예제 1: 점 10개와 직선 규칙(그루터기)
+const P=[[1,4.5,1],[1.5,3,1],[4,8.5,1],[6,9,1],[7.5,7.5,1],[4,3.5,-1],[5.5,5,-1],[7,2,-1],[9,8.2,-1],[9.2,6.5,-1]];
+const pl=new Plot('#p1',{w:600,h:440,x:[0,10],y:[0,10],xlabel:'특성 1(진동 크기)',ylabel:'특성 2(충격 정도)',label:'점의 비중이 단계마다 바뀌는 산점도'});
+let w,H,phase;
+const pred=(h,p)=>(p[h.ax]<h.t?1:-1)*h.s;
+function best(){let b={e:9};for(const ax of[0,1]){const v=[...new Set(P.map(p=>p[ax]))].sort((a,c)=>a-c);for(let i=0;i+1<v.length;i++)for(const s of[1,-1]){const h={ax,t:(v[i]+v[i+1])/2,s};h.e=sum(P.map((p,k)=>pred(h,p)!==p[2]?w[k]:0));if(h.e<b.e-1e-9)b=h}}b.a=.5*Math.log((1-b.e)/b.e);return b}
+const F=p=>sum(H.map(h=>h.a*pred(h,p)));
+function draw(){pl.clear().axes();const last=H.at(-1);
+ if(phase==='done'){const cut=ax=>[...new Set([0,10,...H.filter(h=>h.ax===ax).map(h=>h.t)])].sort((a,b)=>a-b),xs=cut(0),ys=cut(1); // 실제 임계값으로 나눈 칸마다 판정한다
+  for(let i=0;i+1<xs.length;i++)for(let j=0;j+1<ys.length;j++)pl.rect(xs[i],ys[j],xs[i+1],ys[j+1],{fill:F([(xs[i]+xs[i+1])/2,(ys[j]+ys[j+1])/2])>0?C.blue:C.orange,'fill-opacity':.16,'shape-rendering':'crispEdges'})}
+ else if(last){const o=last.ax?[[0,last.t],[10,last.t]]:[[last.t,0],[last.t,10]];pl.line(o,{stroke:C.ink,'stroke-width':4})}
+ P.forEach((p,i)=>{const r=5+30*Math.sqrt(w[i])*.8;p[2]>0?pl.dot(p[0],p[1],{r}):pl.mark(p[0],p[1],'tri',{s:r});if(phase==='fit'&&pred(last,p)!==p[2])pl.mark(p[0],p[1],'x',{s:7,stroke:C.ink})});
+ $('#tb').innerHTML=H.map((h,i)=>`<tr><td>${i+1}</td><td>${h.ax?'특성 2':'특성 1'} ${h.s>0?'&lt;':'≥'} ${fmt(h.t)}이면 정상</td><td class="num">${fmt(h.e,3)}</td><td class="num">${fmt(h.a,3)}</td></tr>`).join('')||'<tr><td colspan="4">아직 모델이 없다.</td></tr>';
+ const miss=H.length?P.filter(p=>F(p)*p[2]<=0).length:0;
+ $('#say').textContent=!H.length?'점 10개의 비중이 모두 0.1로 같다.':phase==='fit'?`${H.length}번째 모델이 × 표시된 ${P.filter(p=>pred(last,p)!==p[2]).length}개를 틀렸다. 이 점들의 비중을 더한 가중 오류율은 ${fmt(last.e,3)}${/[2459]$/.test(fmt(last.e,3))?'다':'이다'}.`:phase==='up'?'틀린 점이 커지고 맞힌 점이 작아졌다. 다음 모델은 큰 점을 더 신경 쓴다.':`모델 3개의 투표를 합쳤다. 틀린 점은 ${miss}개다. 직선 하나로는 못 만드는 경계가 생겼다.`;
+ $('#next').disabled=phase==='done'}
+function reset(){w=P.map(()=>.1);H=[];phase='start';draw()}
+$('#next').onclick=()=>{if(phase==='fit'){if(H.length===3)phase='done';else{const h=H.at(-1);w=w.map((v,i)=>v*Math.exp(-h.a*P[i][2]*pred(h,P[i])));const s=sum(w);w=w.map(v=>v/s);phase='up'}}else{H.push(best());phase='fit'}draw()};
+$('#reset').onclick=reset;reset()}
+{ // 예제 2: 강의노트 Q12와 같은 숫자
+const ok=[false,true,true,true],pl=new Plot('#p2',{w:700,h:250,x:[0,4],y:[0,1],m:[16,16,34,58],ylabel:'비중',label:'갱신 전후 비중 막대그래프'});
+const bs=ok.map((_,i)=>{const b=document.createElement('button');b.onclick=()=>{ok[i]=!ok[i];go()};$('#q12').append(b);return b});
+function go(){const e=ok.filter(v=>!v).length*.25,can=e>0&&e<.5,a=can?.5*Math.log((1-e)/e):0;let w=ok.map(v=>.25*Math.exp(v?-a:a));const s=sum(w);w=w.map(v=>v/s);
+ bs.forEach((b,i)=>{b.textContent=`점 ${i+1}: ${ok[i]?'맞음':'틀림'}`;b.setAttribute('aria-pressed',!ok[i])});
+ $('#e').textContent=fmt(e);$('#al').textContent=can?fmt(a,4):'–';
+ pl.clear().axes({xt:range(4,i=>[i+.5,'점 '+(i+1)])});w.forEach((v,i)=>{pl.rect(i+.18,0,i+.45,.25,{fill:C.gray});pl.rect(i+.5,0,i+.77,v,{fill:ok[i]?C.blue:C.orange});pl.text(i+.315,.25,'0.25',{dy:-5,'text-anchor':'middle'});pl.text(i+.635,v,fmt(v,3),{dy:-5,'text-anchor':'middle','font-weight':700})});
+ $('#say2').textContent=can?'회색은 처음 비중, 색 막대는 바뀐 비중이다. 틀린 점들의 비중을 모두 합하면 항상 0.5가 된다.':e===0?'틀린 점이 없다. 비중을 바꿀 필요가 없어 여기서 멈춘다.':'가중 오류율이 0.5 이상이다. 찍는 것보다 낫지 않으므로 이 모델은 쓰지 않는다.'}
+go()}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="13_결정트리.html">결정트리</a><a href="14_배깅과_랜덤포레스트.html">배깅과 랜덤포레스트</a><a href="16_Gradient_Boosting.html">Gradient Boosting</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

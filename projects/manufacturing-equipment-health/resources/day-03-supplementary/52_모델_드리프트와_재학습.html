@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모델 드리프트와 재학습 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">학습과 일반화 · 강의노트 밖 심화 주제</p><h1>모델 드리프트와 재학습<small>Model Drift, Retraining</small></h1>
+<p class="one">모델 드리프트는 시간이 지나 현장 자료가 달라지면서 모델이 잘 맞지 않게 되는 현상이다. 재학습은 새 자료로 모델을 다시 만드는 일이다.</p><p class="analogy"><b>비유</b> 작년 지도를 올해도 쓰는 상황과 같다. 길이 바뀌었는지 먼저 확인하고 지도를 고친다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 분포와 오른쪽의 임계치"><path d="M10 92H190" stroke="#8a96a3" stroke-width="2"/><path d="M16 92C46 90 52 24 74 24S102 90 132 92Z" fill="#0072B2" fill-opacity=".3" stroke="#0072B2" stroke-width="2"/><path d="M140 22V98" stroke="#1d2733" stroke-width="3"/><g font-size="13" text-anchor="middle"><text x="74" y="76">정상</text><text x="140" y="15">임계치</text></g></svg><p><b class="n">1</b>모델은 처음 모은 자료로 임계치를 정한다. 임계치는 경보를 울리는 기준이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 분포가 오른쪽으로 이동해 임계치를 넘은 그림"><path d="M10 92H190" stroke="#8a96a3" stroke-width="2"/><path d="M16 92C46 90 52 24 74 24S102 90 132 92" fill="none" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><path d="M58 92C88 90 94 24 116 24S144 90 176 92Z" fill="#0072B2" fill-opacity=".3" stroke="#0072B2" stroke-width="2"/><path d="M140 22V98" stroke="#1d2733" stroke-width="3"/><g font-size="13"><text x="140" y="15" text-anchor="middle">임계치</text><text x="148" y="60">오경보</text></g></svg><p><b class="n">2</b><b>데이터 드리프트</b>는 입력값의 분포가 바뀌는 것이다. 정상도 경보를 울릴 수 있다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="분포는 같지만 고장이 시작되는 경계가 왼쪽으로 옮겨 간 그림"><path d="M10 92H190" stroke="#8a96a3" stroke-width="2"/><path d="M16 92C46 90 52 24 74 24S102 90 132 92Z" fill="#0072B2" fill-opacity=".3" stroke="#0072B2" stroke-width="2"/><path d="M94 41C101 62 108 90 132 92H94Z" fill="#D55E00" fill-opacity=".75"/><path d="M94 24V98" stroke="#D55E00" stroke-width="3" stroke-dasharray="5 3"/><path d="M140 22V98" stroke="#1d2733" stroke-width="3"/><g font-size="13" text-anchor="middle"><text x="84" y="15">고장 시작</text><text x="152" y="15">임계치</text></g></svg><p><b class="n">3</b><b>개념 드리프트</b>는 입력과 정답의 관계가 바뀌는 것이다. 같은 진동값이 이제는 고장일 수 있다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="원인을 확인한 뒤 재학습하는 순서"><g fill="#e8f1f8" stroke="#0072B2"><rect x="8" y="38" width="52" height="34" rx="5"/><rect x="74" y="38" width="52" height="34" rx="5"/><rect x="140" y="38" width="52" height="34" rx="5"/></g><path d="M61 55H72M127 55H138" stroke="#1d2733" stroke-width="3"/><g font-size="13" text-anchor="middle"><text x="34" y="60">변화</text><text x="100" y="60" font-weight="700">원인</text><text x="166" y="60">재학습</text><text x="100" y="90">센서, 정비, 열화</text></g></svg><p><b class="n">4</b>변화가 보이면 원인부터 확인한다. 재학습은 그다음에 정한다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기 1: 무엇이 바뀌었을까</h2>
+<p>“다음 달”을 눌러 PSI와 오경보를 보자. 그다음 개념 드리프트로 바꿔 PSI와 놓친 고장을 비교하자.</p>
+<p>PSI는 처음 자료와 최근 자료의 분포 차이를 재는 값이다. 같으면 0이고, 흔히 0.25 이상이면 크게 달라졌다고 본다.</p>
+<div class="ctl"><label>변화의 종류 <select id="kind"><option value="0">데이터 드리프트: 회전속도를 조금씩 올림</option><option value="1">개념 드리프트: 약한 부품으로 바뀜</option></select></label><label>지난 달 수 <input type="range" id="mon" min="0" max="12" value="6"><output></output></label><button class="pri" id="next">다음 달</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>실제 정상</span><span><i style="background:#D55E00"></i>실제 고장(빗금)</span><span>회색 선: 처음 분포</span><span>검은 실선: 모델의 임계치</span><span>주황 점선: 실제 고장이 시작되는 값</span></div></div>
+<div><div class="stats"><div class="stat">PSI<b id="psi"></b></div><div class="stat">오경보<b id="fa"></b></div><div class="stat">놓친 고장<b id="ms"></b></div></div><div id="p2"></div><div class="legend"><span>파란 선: 지금 고른 변화</span><span>회색 선: 다른 종류의 변화</span></div></div></div>
+<p class="note">처음 정상 1,000건으로 임계치(평균 + 3 × 표준편차)를 정하고 고정했다. 달마다 300건을 새로 뽑는다. PSI는 처음 자료를 10구간으로 나누어 계산했다. 빈 구간은 0.5건으로 두고, 보정한 전체 건수로 나누어 비율을 구했다.</p></section>
+
+<section class="card try"><h2>직접 해보기 2: 열화 중인 자료로 재학습하면</h2>
+<p>20주 뒤부터 베어링이 서서히 나빠진다. 시간을 진행하며 두 임계치가 경보를 울리는지 보자.</p>
+<div class="ctl"><button class="pri" id="go2">8주 더 지나기</button><button id="r2">처음부터</button></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div id="p3"></div>
+<div class="legend"><span><i style="background:#0072B2"></i>정상인 주(원)</span><span><i style="background:#D55E00"></i>열화 중인 주(세모)</span><span>검은 실선: 처음 20주로 정한 임계치</span><span>초록 점선: 매주 최근 12주로 다시 정한 임계치</span></div>
+<p class="note">재학습하는 쪽은 최근 12주를 모두 정상이라고 가정했다. 임계치는 둘 다 평균 + 3 × 표준편차다.</p></section>
+
+<section class="card"><details><summary>더 보기: PSI를 직접 계산하는 작은 숫자 예제</summary>
+<p>처음 자료는 세 구간에 50%, 30%, 20%씩 있었다. 낮은 구간에서 높은 구간으로 옮겨 간 비율을 바꿔 보자.</p>
+<div class="ctl"><label>옮겨 간 비율 <input type="range" id="s" min="0" max="40" step="5" value="20"><output></output></label></div>
+<p class="say" id="say3" aria-live="polite"></p>
+<div class="eq">PSI = (최근 비율 − 처음 비율) × ln(최근 비율 ÷ 처음 비율)의 합</div>
+<div class="tw"><table><thead><tr><th>진동 구간</th><th class="num">처음</th><th class="num">최근</th><th class="num">구간의 값</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">PSI는 Population Stability Index(모집단 안정성 지수)의 약자다. ln은 자연로그다. 0.1과 0.25는 관행으로 쓰는 기준이다. 표본 수와 구간 수에 따라 알맞은 기준이 달라진다.</p></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>데이터 드리프트</th><th>개념 드리프트</th></tr></thead><tbody>
+<tr><th>바뀌는 것</th><td>입력값의 분포</td><td>입력과 정답의 관계</td></tr>
+<tr><th>예</th><td>회전속도를 올려 진동이 커짐</td><td>부품이 바뀌어 낮은 진동에서도 고장</td></tr>
+<tr><th>입력 분포만 볼 때</th><td>찾을 수 있음</td><td>놓칠 수 있음</td></tr>
+<tr><th>더 필요한 자료</th><td>운전 조건 기록</td><td>점검으로 확인한 정답</td></tr></tbody></table></div>
+<p class="note">두 변화는 함께 일어날 수 있다. 용어의 범위는 문헌마다 조금 다르다.</p>
+<h3>재학습 전에 확인할 원인</h3><div class="tw"><table><thead><tr><th>원인</th><th>확인할 것</th><th>먼저 할 일</th></tr></thead><tbody>
+<tr><th>센서 이상</th><td>부착 상태, 교정 기록</td><td>센서를 고치고 다시 측정</td></tr>
+<tr><th>정비, 부품 교체</th><td>정비 기록</td><td>정비 뒤 정상 자료를 새로 수집</td></tr>
+<tr><th>운전 조건 변화</th><td>회전속도, 하중</td><td>그 조건의 정상 자료를 추가</td></tr>
+<tr><th>실제 열화</th><td>추세, 현장 점검</td><td>정상으로 재학습하지 않고 점검</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>분포의 변화, 오경보 수, 점검 결과를 함께 기록한다.</li><li>새 모델은 따로 둔 자료로 이전 모델과 비교한 뒤 바꾼다. 이전 모델도 보관한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> PSI가 커지면 바로 재학습한다.<br><span class="right">사실</span> PSI는 분포가 달라졌다는 것만 알려 준다. 원인은 따로 확인한다.</li><li><span class="wrong">오해</span> 최근 자료로 자주 재학습할수록 안전하다.<br><span class="right">사실</span> 열화 자료가 정상으로 섞이면 임계치도 함께 올라가 고장을 놓칠 수 있다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>진동 분포가 처음보다 커졌고 경보도 늘었다. 가장 먼저 할 일은 무엇일까?</p><button>최근 자료를 모두 정상으로 놓고 재학습한다.</button><button>경보가 줄도록 임계치를 올린다.</button><button>센서, 정비 기록, 운전 조건, 열화 여부를 확인한다.</button><p class="why say">정답은 3번이다. 실제 열화라면 재학습이나 임계치 조정이 고장을 가릴 수 있다. 원인을 먼저 확인한다.</p></div></section>
+
+<script>
+{ // 예제 1: 입력 분포 이동과 고장 경계 이동
+const r0=rng(5),B=range(1000,()=>2+.33*r0.n()).sort((a,b)=>a-b),mu=mean(B),sd=Math.sqrt(mean(B.map(v=>(v-mu)**2))),T=mu+3*sd,cut=range(9,i=>(B[100*(i+1)-1]+B[100*(i+1)])/2);
+const share=a=>{const c=Array(10).fill(0);a.forEach(v=>c[cut.filter(q=>v>=q).length]++);const z=c.map(v=>Math.max(v,.5)),s=sum(z);return z.map(v=>v/s)},e=share(B);
+const psi=a=>sum(share(a).map((p,i)=>(p-e[i])*Math.log(p/e[i])));
+const data=(k,t)=>{const r=rng(200+t);return range(300,()=>2+(k?0:.06*t)+.33*r.n())},edge=(k,t)=>4.2-(k?1.8*Math.min(1,t/6):0);
+const all=[0,1].map(k=>range(13,t=>psi(data(k,t)))),w=.15,hist=a=>{const c=Array(26).fill(0);a.forEach(v=>c[clamp(Math.floor((v-.6)/w),0,25)]++);return c.map(v=>v/a.length*100)},hb=hist(B);
+const p1=new Plot('#p1',{w:600,h:350,x:[.6,4.5],y:[0,26],xlabel:'진동 크기',ylabel:'비율(%)',label:'처음 분포와 최근 분포, 임계치'}),p2=new Plot('#p2',{w:380,h:290,x:[-.4,12.4],y:[-.2,4],m:[16,16,46,46],xlabel:'지난 달 수',ylabel:'PSI',label:'달에 따른 PSI'});
+let k=0,t=6;
+function go(){const D=data(k,t),E=edge(k,t),fa=D.filter(v=>v>T&&v<=E).length,ms=D.filter(v=>v<=T&&v>E).length,P=all[k][t];
+ p1.clear().axes();const pt=el('pattern',{id:'hx',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},p1.svg.querySelector('defs'));el('rect',{width:6,height:6,fill:C.orange},pt);el('line',{x1:0,x2:0,y1:0,y2:6,stroke:'#fff','stroke-width':2},pt);
+ const hn=hist(D),bad=Array(26).fill(0);D.filter(v=>v>E).forEach(v=>bad[clamp(Math.floor((v-.6)/w),0,25)]+=100/300);
+ hn.forEach((h,i)=>{const x=.6+i*w;if(h-bad[i]>1e-9)p1.rect(x+.01,bad[i],x+w-.01,h,{fill:C.blue,'fill-opacity':.75});if(bad[i]>1e-9)p1.rect(x+.01,0,x+w-.01,bad[i],{fill:'url(#hx)'})});
+ p1.line(hb.flatMap((h,i)=>[[.6+i*w,h],[.6+(i+1)*w,h]]),{stroke:C.gray,'stroke-width':2.5});
+ p1.vline(T,{stroke:C.ink,'stroke-width':4,'stroke-dasharray':null});p1.vline(E,{'stroke-width':3.5});p1.text(T,24.4,'임계치',{dx:6,'font-weight':700});
+ p2.clear().axes({xt:range(7,i=>2*i),yt:range(5)});p2.hline(.25,{stroke:C.gray});p2.text(12.4,.25,'흔히 쓰는 기준 0.25',{dy:-7,'font-size':14,'text-anchor':'end'});
+ p2.line(all[1-k].map((v,i)=>[i,v]),{stroke:'#b9c3cd','stroke-width':2});p2.line(all[k].map((v,i)=>[i,v]).slice(0,t+1));p2.dot(t,P,{r:8,fill:C.ink});
+ $('#psi').textContent=fmt(P,3);$('#fa').textContent=fa+'건';$('#ms').textContent=ms+'건';
+ $('#say').textContent=t===0?'아직 변화가 없다. PSI가 0에 가깝다.':k===0?`${t}개월 뒤 정상 300건 중 ${fa}건이 경보를 울렸다. 고장은 없다. PSI는 ${fmt(P,3)}이다. ${P>=.25?'분포가 크게 달라졌다.':'아직 0.25보다 작다.'}`:`PSI는 ${fmt(P,3)}${P<.1?'이고 거의 그대로다':'이다'}. `+(ms?`그러나 고장 ${ms}건을 놓쳤다. 입력 분포만 보면 이 변화를 알기 어렵다.`:'고장이 시작되는 값이 내려오고 있지만 아직 놓친 고장은 없다.');
+ $('#next').disabled=t>=12}
+const s=slider('#mon',v=>{t=v;go()},v=>v+'개월'),set=v=>{s.value=v;s.dispatchEvent(new Event('input'))};
+$('#kind').addEventListener('change',ev=>{k=+ev.target.value;go()});$('#next').onclick=()=>set(t+1);$('#reset').onclick=()=>{$('#kind').value='0';k=0;set(6)}}
+{ // 예제 2: 고정 임계치와 이동 재학습 임계치
+const r=rng(12),X=range(60,i=>2+.15*r.n()+(i<20?0:.035*(i-19))),lim=a=>{const m=mean(a);return m+3*Math.sqrt(mean(a.map(v=>(v-m)**2)))},A=lim(X.slice(0,20)),R=range(60,i=>i<20?A:lim(X.slice(i-12,i)));
+const pl=new Plot('#p3',{w:900,h:330,x:[0,61],y:[1.4,4.4],xlabel:'지난 주',ylabel:'진동 크기',label:'주별 진동과 두 임계치'});let n;
+function draw(){pl.clear().axes({nx:12});pl.vline(20.5,{stroke:C.gray});pl.text(20.5,4.15,'열화 시작',{dx:6});if(n===60)pl.text(60,4.15,'60주: 고장',{dx:4,'text-anchor':'end','font-weight':700});
+ pl.line([[1,A],[n,A]],{stroke:C.ink,'stroke-width':3.5});if(n>20)pl.line(range(n-20,i=>[i+21,R[i+20]]),{stroke:C.green,'stroke-width':3.5,'stroke-dasharray':'7 5'});
+ X.slice(0,n).forEach((v,i)=>i<20?pl.dot(i+1,v,{r:6}):pl.mark(i+1,v,'tri',{s:7}));
+ const W=range(n-20,i=>i+20),a=W.filter(i=>X[i]>A),b=W.filter(i=>X[i]>R[i]);
+ $('#say2').textContent=n===20?'처음 20주는 정상이다. 두 임계치가 같은 값에서 시작한다.':`${n}주까지 처음 임계치는 ${a.length?`${a[0]+1}주부터 경보를 ${a.length}번 울렸다`:'아직 경보를 울리지 않았다'}. 매주 다시 정한 임계치는 ${b.length?`${b.length}번 울렸다`:'한 번도 울리지 않았다'}.`+(a.length>b.length?' 나빠진 자료를 따라 임계치도 올라가 경보가 적다.':'');
+ $('#go2').disabled=n>=60}
+$('#go2').onclick=()=>{n=Math.min(60,n+8);draw()};$('#r2').onclick=()=>{n=28;draw()};n=28;draw()}
+{ // 더 보기: 세 구간 PSI
+const q=[.5,.3,.2];slider('#s',v=>{const p=[(50-v)/100,.3,(20+v)/100],c=p.map((x,i)=>(x-q[i])*Math.log(x/q[i])),S=sum(c);
+ $('#tb').innerHTML=['낮음','중간','높음'].map((n,i)=>`<tr><td>${n}</td><td class="num">${fmt(q[i]*100,0)}%</td><td class="num">${fmt(p[i]*100,0)}%</td><td class="num">${fmt(c[i],4)}</td></tr>`).join('')+`<tr><th>합(PSI)</th><td></td><td></td><td class="num"><b>${fmt(S,4)}</b></td></tr>`;
+ $('#say3').textContent=v===0?'두 분포가 같으므로 PSI는 0이다.':`PSI는 ${fmt(S,4)}이다. 관행 기준으로는 ${S<.1?'큰 변화가 없는 쪽이다(0.1 미만).':S<.25?'작은 변화가 있는 쪽이다(0.1 이상 0.25 미만).':'큰 변화가 있는 쪽이다(0.25 이상).'}`},v=>v+'%p')}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="03_3시그마와_중심극한정리.html">3시그마와 중심극한정리</a><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a><a href="43_도메인_이동과_미지고장.html">도메인 이동과 미지 고장</a><a href="45_과적합과_자료_나누기.html">과적합과 자료 나누기</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

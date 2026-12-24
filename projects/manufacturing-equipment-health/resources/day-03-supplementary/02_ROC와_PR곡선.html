@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROC와 PR 곡선 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">이상탐지 기초 · 강의노트 p.62 부근, Q13</p><h1>ROC와 PR 곡선<small>ROC Curve, Precision-Recall Curve</small></h1>
+<p class="one">임계치를 끝까지 움직이면서 얻은 성능을 모두 이어 그린 두 가지 곡선이다.</p><p class="analogy"><b>비유</b> 콩에 섞인 돌을 체로 거른다. 구멍 크기마다 걸러 낸 돌과 잘못 걸린 콩의 비율을 적는다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점수 순서로 놓인 점과 움직이는 임계치"><path d="M10 78H190" stroke="#1d2733" stroke-width="2"/><g fill="#0072B2"><circle cx="25" cy="66" r="8"/><circle cx="50" cy="66" r="8"/><circle cx="75" cy="66" r="8"/><circle cx="125" cy="66" r="8"/></g><path d="M100 57l9 16h-18zM150 57l9 16h-18zM175 57l9 16h-18z" fill="#D55E00"/><path d="M112 22V90" stroke="#1d2733" stroke-width="3"/><path d="M104 28H72M80 22l-9 6 9 6M120 28h32M144 22l9 6-9 6" stroke="#1d2733" stroke-width="2" fill="none"/><text x="100" y="105" font-size="13" text-anchor="middle">임계치를 옮긴다</text></svg><p><b class="n">1</b>임계치를 옮기면 이상으로 판정하는 점이 달라진다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="ROC 곡선"><path d="M45 8V88H185" stroke="#8a96a3" stroke-width="2" fill="none"/><path d="M45 88L185 10" stroke="#8a96a3" stroke-dasharray="5 4"/><path d="M45 88V34H80V10H185" stroke="#0072B2" stroke-width="4" fill="none"/><circle cx="80" cy="34" r="7" fill="#1d2733"/><g font-size="13"><text x="115" y="105" text-anchor="middle">거짓 양성률</text><text x="28" y="50" text-anchor="middle" transform="rotate(-90 28 50)">참 양성률</text></g></svg><p><b class="n">2</b>ROC 곡선은 찾은 이상의 비율과 잘못 알린 정상의 비율을 그린다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="PR 곡선"><path d="M45 8V88H185" stroke="#8a96a3" stroke-width="2" fill="none"/><path d="M45 12H140L150 34L185 52" stroke="#8a4f9e" stroke-width="4" fill="none"/><circle cx="150" cy="34" r="7" fill="#1d2733"/><g font-size="13"><text x="115" y="105" text-anchor="middle">재현율</text><text x="28" y="50" text-anchor="middle" transform="rotate(-90 28 50)">정밀도</text></g></svg><p><b class="n">3</b>PR 곡선은 찾은 이상의 비율과 알림 중 진짜 이상의 비율을 그린다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="곡선 아래 면적"><path d="M45 88V34H80V10H185V88Z" fill="#0072B2" opacity=".2"/><path d="M45 8V88H185" stroke="#8a96a3" stroke-width="2" fill="none"/><path d="M45 88V34H80V10H185" stroke="#0072B2" stroke-width="4" fill="none"/><text x="122" y="62" font-size="18" font-weight="700" text-anchor="middle">면적 = AUC</text></svg><p><b class="n">4</b>곡선 아래 면적으로 전체 임계치의 결과를 한 숫자로 요약한다.</p></div>
+</div>
+<ul><li><b>ROC</b>는 Receiver Operating Characteristic의 약자다. <b>AUC</b>(Area Under the Curve)는 곡선 아래 면적이다.</li><li><b>참 양성률</b>(TPR)은 실제 이상 중 찾은 비율이다. 재현율과 같다.</li><li><b>거짓 양성률</b>(FPR)은 실제 정상 중 이상으로 잘못 알린 비율이다.</li><li><b>PR</b>은 Precision-Recall의 약자다. 정밀도와 재현율을 뜻한다.</li></ul></section>
+
+<section class="card try"><h2>직접 해보기: 임계치 하나가 두 곡선의 점 하나다</h2>
+<p>강의노트 Q13의 표본 8개다. 임계치를 옮긴 뒤 정상 표본 수도 늘려 보자.</p>
+<div class="ctl"><label>임계치 <input type="range" id="th" min="0.05" max="0.95" step="0.05" value="0.5"><output></output></label>
+<label>정상 표본 수 <select id="k"><option value="1">4개 (이상 50%)</option><option value="5">20개 (이상 17%)</option><option value="25">100개 (이상 4%)</option></select></label><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div id="p0"></div>
+<div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>이상(세모) 4개</span><span>검은 네모: 지금 임계치의 위치</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px"><div><h3>ROC 곡선</h3><div id="p1"></div></div><div><h3>PR 곡선</h3><div id="p2"></div></div></div>
+<div class="stats"><div class="stat">참 양성률 = 재현율<b id="tpr"></b></div><div class="stat">거짓 양성률<b id="fpr"></b></div><div class="stat">정밀도<b id="pre"></b></div><div class="stat">ROC AUC<b id="auc"></b></div><div class="stat">AP(평균 정밀도, 계단식 면적)<b id="ap"></b></div></div>
+<p class="note">정상 표본은 같은 점수를 같은 비율로 복사해 늘렸다. 그래서 ROC 곡선이 그대로다. 정상 점수의 분포가 달라지면 ROC도 달라질 수 있다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: AUC는 순서를 맞힌 비율이다</h2>
+<p>이상 하나와 정상 하나를 짝짓는다. 이상의 점수가 더 높으면 맞힌 짝이다.</p>
+<div class="ctl"><label>점수가 가장 낮은 이상의 점수 <input type="range" id="lo" min="0.1" max="0.7" step="0.1" value="0.4"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="row"><div class="tw"><table><thead id="hd"></thead><tbody id="tb"></tbody></table></div><div><div class="stats"><div class="stat">맞힌 짝<b id="ok"></b></div><div class="stat">ROC AUC<b id="auc2"></b></div></div></div></div>
+<details><summary>더 보기: PR 곡선의 면적을 재는 두 가지 방법</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px"><div><div id="p3"></div><p><b>AP</b>(Average Precision)는 계단 모양으로 더한다. Q13의 값은 <b id="v3"></b>이다.</p></div><div><div id="p4"></div><p><b>사다리꼴 PR AUC</b>는 점 사이를 직선으로 잇는다. Q13의 값은 <b id="v4"></b>이다.</p></div></div>
+<p class="note">두 그림은 차이가 보이도록 재현율 0.5부터, 정밀도 0.5부터 그렸다. 면적은 전체 구간에서 계산했다.</p></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>ROC 곡선</th><th>PR 곡선</th></tr></thead><tbody>
+<tr><th>가로축</th><td>거짓 양성률</td><td>재현율</td></tr><tr><th>세로축</th><td>참 양성률(재현율)</td><td>정밀도</td></tr>
+<tr><th>좋은 방향</th><td>왼쪽 위</td><td>오른쪽 위</td></tr><tr><th>무작위 점수일 때</th><td>대각선 근처, AUC 약 0.5</td><td>이상 비율 높이의 수평선 근처</td></tr>
+<tr><th>같은 분포의 정상이 늘면</th><td>거의 그대로</td><td>찾은 이상과 오경보가 모두 있던 임계치에서 정밀도가 내려간다</td></tr><tr><th>면적 이름</th><td>ROC AUC</td><td>AP 또는 사다리꼴 PR AUC</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>고장이 드문 설비에서는 PR 곡선으로 알림의 신뢰도를 함께 본다.</li><li>실제 운전에는 임계치 하나를 정해야 한다. 곡선으로 후보를 살피고 검증자료(설정을 고를 때 쓰는 자료)로 정한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> ROC AUC가 0.94이면 정확도도 94%다.<br><span class="right">사실</span> Q13의 ROC AUC는 0.9375지만 임계치 0.5의 정확도는 0.75다. 두 값은 다른 질문에 답한다.</li><li><span class="wrong">오해</span> AP와 사다리꼴 PR AUC는 같은 값이다.<br><span class="right">사실</span> 계산 방식이 달라 값이 다를 수 있다. 보고할 때 이름을 정확히 적는다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>모델과 점수 분포는 그대로인데 정상 자료만 25배로 늘었다. 같은 임계치에서 크게 달라질 수 있는 값은?</p><button>재현율</button><button>정밀도</button><button>거짓 양성률</button><p class="why say">정답은 2번이다. 찾은 이상과 오경보가 모두 있던 임계치라면, 정상이 늘 때 오경보도 늘어 정밀도가 내려간다. 재현율과 거짓 양성률은 각 집단 안에서 계산한 비율이다.</p></div></section>
+
+<script>
+{const S=[.1,.2,.3,.4,.6,.7,.8,.9],Y=[0,0,0,1,0,1,1,1],E=1e-9;
+// 정상 표본을 k배로 복사했을 때 임계치 t의 결과
+const at=(t,k)=>{let tp=0,fp=0;S.forEach((s,i)=>{if(s>=t-E)Y[i]?tp++:fp+=k});return{tp,fp,r:tp/4,f:fp/(4*k),p:tp+fp?tp/(tp+fp):1}};
+const curve=k=>[{r:0,f:0,p:1},...[...S].reverse().map(s=>at(s,k))];
+const trap=(c,x,y)=>sum(c.slice(1).map((q,i)=>(q[x]-c[i][x])*(q[y]+c[i][y])/2)),AP=c=>sum(c.slice(1).map((q,i)=>(q.r-c[i].r)*q.p));
+{ // 예제 1
+const p0=new Plot('#p0',{w:900,h:130,x:[0,1],y:[0,1],m:[10,16,46,16],xlabel:'이상 점수',label:'표본 8개의 점수와 임계치'});
+const o={w:440,h:340,x:[0,1.03],y:[0,1.05],m:[12,12,48,58]},p1=new Plot('#p1',{...o,xlabel:'거짓 양성률',ylabel:'참 양성률',label:'ROC 곡선'}),p2=new Plot('#p2',{...o,xlabel:'재현율',ylabel:'정밀도',label:'PR 곡선'});
+const T=[0,.2,.4,.6,.8,1];
+function go(){const t=+$('#th').value,k=+$('#k').value,c=curve(k),c1=curve(1),q=at(t,k),none=q.tp+q.fp===0;
+ p0.clear().axes({nx:10,yt:[]});p0.rect(t,0,1,1,{fill:C.orange,'fill-opacity':.12});S.forEach((s,i)=>{if(Y[i])p0.mark(s,.4,'tri',{s:11});else{p0.dot(s,.4,{r:11});if(k>1)p0.text(s,.4,'×'+k,{dy:-17,'text-anchor':'middle','font-size':14})}});p0.vline(t,{stroke:C.ink,'stroke-width':3,'stroke-dasharray':null});
+ p1.clear().axes({xt:T,yt:T});p1.area(c.map(v=>[v.f,v.r]));p1.line([[0,0],[1,1]],{stroke:C.gray,'stroke-dasharray':'5 5','stroke-width':1.5});p1.line(c.map(v=>[v.f,v.r]),{'stroke-width':4});p1.mark(q.f,q.r,'sq',{s:8,fill:C.ink});
+ p2.clear().axes({xt:T,yt:T});if(k>1){p2.line(c1.map(v=>[v.r,v.p]),{stroke:C.gray,'stroke-dasharray':'5 5','stroke-width':2});p2.text(.05,.9,'점선: 정상 4개일 때',{fill:'#556270'})}
+ p2.hline(4/(4+4*k),{stroke:C.gray,'stroke-width':1.5,'stroke-dasharray':'2 4'});p2.text(.03,4/(4+4*k),'이상 비율',{dy:-5,'font-size':14,fill:'#556270'});
+ p2.line(c.map(v=>[v.r,v.p]),{stroke:C.purple,'stroke-width':4});if(!none)p2.mark(q.r,q.p,'sq',{s:8,fill:C.ink});
+ $('#tpr').textContent=`${q.tp}/4 = ${fmt(q.r)}`;$('#fpr').textContent=`${q.fp}/${4*k} = ${fmt(q.f)}`;$('#pre').textContent=none?'정의 안 됨':`${q.tp}/${q.tp+q.fp} = ${fmt(q.p)}`;$('#auc').textContent=fmt(trap(c,'f','r'),4);$('#ap').textContent=fmt(AP(c),4);
+ const b=at(t,1);
+ $('#say').textContent=none?'이상으로 알린 표본이 없다. 재현율이 0이고 정밀도는 분모가 0이라 계산할 수 없다. PR 곡선에는 현재 점을 표시하지 않았다.':k===1?`이상 4개 중 ${q.tp}개를 찾았고 정상 4개 중 ${q.fp}개를 잘못 알렸다. 이 결과가 두 곡선 위의 점 하나가 된다.`:q.fp===0?'이 임계치에서는 오경보가 없다. 정상이 늘어도 정밀도는 1.00 그대로다. 임계치를 0.6 이하로 내려 보자.':`정상이 ${k}배가 되어 오경보가 ${b.fp}건에서 ${q.fp}건으로 늘었다. 정밀도는 ${fmt(b.p)}에서 ${fmt(q.p)}로 내려갔지만 ROC의 점은 그대로다.`}
+$('#k').addEventListener('change',go);slider('#th',go,v=>v.toFixed(2));
+$('#reset').onclick=()=>{$('#k').value='1';$('#th').value=.5;$('#th').dispatchEvent(new Event('input'))}}
+{ // 예제 2: 짝 비교. 기본값은 Q13과 같다.
+const N=[.1,.2,.3,.6];
+slider('#lo',v=>{const s=v,A=[s,.7,.8,.9],w=(a,n)=>a>n+E?1:Math.abs(a-n)<E?.5:0;
+ $('#hd').innerHTML='<tr><th>이상＼정상</th>'+N.map(n=>`<th class="num">${n}</th>`).join('')+'</tr>';
+ $('#tb').innerHTML=A.map(a=>`<tr><th>${fmt(a,1)}</th>${N.map(n=>{const z=w(a,n);return`<td class="num" style="background:${z===1?'#e6f4ef':'#fdeee5'}">${z===1?'○ 맞힘':z?'△ 동점':'× 틀림'}</td>`}).join('')}</tr>`).join('');
+ const g=sum(A.flatMap(a=>N.map(n=>w(a,n))));$('#ok').textContent=`${g}/16`;$('#auc2').textContent=fmt(g/16,4);
+ $('#say2').textContent=(Math.abs(s-.4)<E?'Q13의 숫자다. 이상 0.4가 정상 0.6보다 낮아 한 짝을 틀렸다. ':g===16?'모든 짝을 맞혔다. ':`이상의 점수를 ${fmt(s,1)}로 바꿨다. `)+`16짝 중 ${g}짝이므로 AUC는 ${fmt(g/16,4)}다.${A.some(a=>N.some(n=>w(a,n)===.5))?' 동점은 반 짝으로 센다.':''}`},v=>v.toFixed(1))}
+{ // 예제 3: AP와 사다리꼴 면적
+const c=curve(1),o={w:440,h:280,x:[.5,1.02],y:[.5,1.05],m:[12,12,48,58],xlabel:'재현율',ylabel:'정밀도'},a=new Plot('#p3',{...o,label:'AP 계단 면적'}),b=new Plot('#p4',{...o,label:'사다리꼴 면적'}),t={xt:[.5,.75,1],yt:[.5,.6,.7,.8,.9,1]};
+a.axes(t);c.slice(1).forEach((q,i)=>{if(q.r>c[i].r)a.rect(c[i].r,0,q.r,q.p,{fill:C.purple,'fill-opacity':.25,stroke:C.purple,'stroke-width':2})});a.text(.875,.8,'높이 0.80',{dy:22,'text-anchor':'middle'});
+b.axes(t);b.area(c.map(q=>[q.r,q.p]),{fill:C.purple,'fill-opacity':.25,base:0});b.line(c.map(q=>[q.r,q.p]),{stroke:C.purple,'stroke-width':3});b.text(.875,.775,'0.75에서 0.80으로',{dy:26,'text-anchor':'middle'});
+for(const p of[a,b])c.forEach(q=>p.dot(q.r,q.p,{fill:C.ink,r:5}));
+$('#v3').textContent=fmt(AP(c),2);$('#v4').textContent=fmt(trap(c,'r','p'),5)}}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="01_혼동행렬과_F1.html">혼동행렬과 F1</a><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a><a href="30_건전성지수_HI와_품질지표.html">건전성 지수(HI)와 품질지표</a><a href="41_다중클래스와_Macro_F1.html">다중 클래스와 Macro F1</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

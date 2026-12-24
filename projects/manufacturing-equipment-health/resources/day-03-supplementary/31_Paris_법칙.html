@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paris 법칙 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">수명예지 · 강의노트 p.90~91, Q22</p><h1>Paris 법칙<small>Paris Law · Fatigue Crack Growth</small></h1>
+<p class="one">힘이 반복될 때 균열이 한 번에 얼마나 자라는지 계산하는 식이다.</p><p class="analogy"><b>비유</b> 종이 가장자리가 조금 찢어지면 그 자리부터 더 쉽게 찢어진다. 찢어진 길이가 길수록 다음에 찢어지는 길이도 커진다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="위아래로 반복해 당기는 금속판"><rect x="45" y="30" width="110" height="50" fill="#e8f1f8" stroke="#0072B2" stroke-width="2"/><path d="M45 55H65" stroke="#D55E00" stroke-width="5"/><g stroke="#1d2733" stroke-width="3" fill="none"><path d="M75 26V8M70 14l5-7 5 7M125 26V8M120 14l5-7 5 7M75 84V102M70 96l5 7 5-7M125 84V102M120 96l5 7 5-7"/></g></svg><p><b class="n">1</b>금속판에 힘을 줬다 뺐다 한다. 이 한 번을 1회 반복(cycle)이라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="균열 끝 주변의 응력을 나타낸 그림"><rect x="15" y="12" width="170" height="86" fill="#e8f1f8" stroke="#0072B2" stroke-width="2"/><path d="M15 49L90 55L15 61z" fill="#fff" stroke="#D55E00" stroke-width="2"/><g fill="none" stroke="#D55E00" stroke-width="2"><path d="M96 42a18 18 0 0 1 0 26"/><path d="M104 32a30 30 0 0 1 0 46"/><path d="M112 22a42 42 0 0 1 0 66"/></g><text x="45" y="40" font-size="14" text-anchor="middle">a</text></svg><p><b class="n">2</b>균열 끝 주변의 응력이 얼마나 큰지를 응력확대계수 K로 나타낸다. 한 번 반복할 때 K가 변하는 폭이 ΔK다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="긴 균열일수록 한 번에 더 자라는 그림"><g stroke="#8a96a3" stroke-width="8"><path d="M15 28H55M15 80H125"/></g><g stroke="#D55E00" stroke-width="8"><path d="M55 28H62M125 80H165"/></g><text x="72" y="33" font-size="13">조금 자람</text><text x="15" y="62" font-size="13">긴 균열은 많이 자람</text></svg><p><b class="n">3</b>같은 하중을 반복하면 균열이 길수록 ΔK가 크다. 그래서 한 번에 더 많이 자란다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="균열 길이가 점점 빨리 늘어 임계 길이에 닿는 곡선"><path d="M20 8V95H192" fill="none" stroke="#8a96a3" stroke-width="2"/><path d="M20 30H192" stroke="#D55E00" stroke-width="2" stroke-dasharray="5 4"/><path d="M22 86C100 80 140 65 168 30" fill="none" stroke="#0072B2" stroke-width="4"/><path d="M168 20l10 18h-20z" fill="#D55E00"/><text x="28" y="24" font-size="13">임계 길이</text><text x="188" y="108" font-size="13" text-anchor="end">반복 수</text></svg><p><b class="n">4</b>균열이 임계 길이에 닿을 때까지의 반복 수가 수명이다.</p></div>
+</div><div class="eq">da/dN = C (ΔK)<sup>m</sup>, &nbsp; ΔK = Y Δσ √(πa)</div>
+<ul><li>a는 균열 길이, N은 반복 수다. da/dN은 한 번에 자라는 길이다.</li><li>Δσ(응력 범위)는 한 번 반복할 때 응력이 변하는 폭이다. 응력은 넓이당 힘이고, MPa(메가파스칼)는 응력의 단위다.</li><li>C와 m은 재료 실험으로 정하는 값이다. Y는 부품 모양에 따른 값이며 여기서는 1이다.</li></ul></section>
+
+<section class="card try"><h2>직접 해보기: 균열이 점점 빨리 자란다</h2>
+<p>“10만 회 더하기”를 눌러 하중을 반복해 보자. 균열이 10 mm에 닿으면 수명이 끝난다.</p>
+<div class="ctl"><label>응력 범위 Δσ <input type="range" id="st" min="60" max="200" step="10" value="100"><output></output></label><label>초기 균열 <input type="range" id="a0" min="0.5" max="5" step="0.5" value="1"><output></output></label><button class="pri" id="add">10만 회 더하기</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span>회색 점선: 처음 조건(값을 바꾸면 보인다)</span><span><i style="background:#0072B2"></i>지금 길이</span><span><i style="background:#D55E00"></i>수명 끝(세모)</span></div></div>
+<div><div id="p2"></div><div class="stats"><div class="stat">반복 수<b id="sN"></b></div><div class="stat">균열 길이<b id="sa"></b></div><div class="stat">전체 수명<b id="sL"></b></div></div></div></div>
+<p class="note">m=2, C=10⁻¹⁰이고, 같은 크기의 하중을 반복한다고 단순화했다. 임계 길이는 10 mm로 고정했다. 실제 임계 길이는 재료와 하중에 따라 다르다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 수명을 식으로 구하기</h2>
+<p>강의노트 Q22의 숫자다. 균열이 1 mm(0.001 m)에서 10 mm(0.01 m)까지 자란다. m을 바꿔 보자.</p>
+<div class="ctl" id="ms"></div><p class="say" id="say2" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>자라는 구간</th><th class="num">필요한 반복 수</th><th>전체 수명에서 차지하는 몫</th></tr></thead><tbody id="tb"></tbody></table></div><div class="stats"><div class="stat">전체 수명<b id="L2"></b></div></div>
+<details><summary>더 보기: 계산 과정</summary><ol id="ol"></ol><p class="note">균열 길이는 미터, ΔK는 MPa·√m로 넣는다. C의 단위는 m/[회·(MPa·√m)<sup>m</sup>]이다.</p></details>
+<p class="note">m이 다르면 C의 단위도 다르다. 두 수명으로 재료의 좋고 나쁨을 비교하지 않는다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>물리모델(Paris 법칙)</th><th>데이터 기반 방법</th></tr></thead><tbody>
+<tr><th>바탕</th><td>균열이 자라는 식</td><td>과거 관측자료</td></tr>
+<tr><th>필요한 것</th><td>C, m, 하중, 균열 길이</td><td>HI 곡선, 고장 기록 등</td></tr>
+<tr><th>수명의 단위</th><td>하중 반복 수</td><td>자료의 시간 단위</td></tr>
+<tr><th>주의할 점</th><td>식의 가정이 현장과 맞는지 확인</td><td>자료가 현재 설비를 대표하는지 확인</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>축, 기어, 구조물처럼 힘이 반복되는 부품의 균열 수명을 추정한다.</li><li>남은 반복 수는 전체 수명에서 지금까지의 반복 수를 뺀 값이다. 하루 반복 횟수로 나누면 남은 일수가 된다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 균열은 일정한 속도로 자란다.<br><span class="right">사실</span> 같은 하중을 반복해도 균열이 길어지면 한 번에 자라는 길이가 커진다.</li><li><span class="wrong">오해</span> 계산한 수명까지는 안심하고 쓸 수 있다.<br><span class="right">사실</span> 부식, 과대하중, 측정오차는 이 식에 없다. 여유를 두고 점검한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="0"><p>m=2일 때 응력 범위를 두 배로 키웠다. 다른 조건은 같다. 수명은?</p><button>4분의 1로 줄어든다.</button><button>절반으로 줄어든다.</button><button>변하지 않는다.</button><p class="why say">정답은 1번이다. 균열이 자라는 속도는 Δσ의 m제곱에 비례한다. 2²=4배로 빨라지므로 수명은 4분의 1이 된다.</p></div></section>
+
+<script>
+{ // 길이 단위 m, 응력 MPa. m=2는 로그식, 그 밖에는 거듭제곱식
+const Cc=1e-10,AC=.01,gA=(m,s)=>Cc*s**m*Math.PI**(m/2);
+const cyc=(m,s,a,b)=>{const A=gA(m,s),p=1-m/2;return Math.abs(p)<1e-12?Math.log(b/a)/A:(b**p-a**p)/(A*p)};
+const man=n=>Math.round(n).toLocaleString('ko-KR')+'회';
+{ // 예제 1
+const p1=new Plot('#p1',{w:600,h:380,x:[0,1],y:[0,11],xlabel:'하중 반복 수(만 회)',ylabel:'균열 길이(mm)',label:'반복 수에 따른 균열 길이 곡선'}),p2=new Plot('#p2',{w:400,h:210,x:[0,14],y:[-1,1],m:[10,10,50,10],xlabel:'균열 길이(mm)',label:'금속판에서 균열이 자라는 그림'});
+let s=100,a0=.001,M=4e5;const len=n=>a0*Math.exp(gA(2,s)*n),curve=(s,a)=>range(101,i=>{const x=a*(AC/a)**(i/100);return[cyc(2,s,a,x)/1e4,x*1e3]});
+function draw(){const L=cyc(2,s,a0,AC),B=cyc(2,100,.001,AC),N=Math.min(M,L),a=len(N),end=N>=L-1e-6,k=gA(2,s)*a,mm=end?'10.00':fmt(Math.floor(a*1e5+1e-9)/100);
+ p1.x=[0,Math.max(L,B)/1e4*1.08];p1.clear().axes();p1.hline(10);const far=L/1e4<p1.x[1]*.45;p1.text(p1.x[far?1:0],10,'임계 길이 10 mm',{dx:far?-8:8,dy:-7,fill:'#a63f00','text-anchor':far?'end':'start'});
+ p1.line(curve(100,.001),{stroke:C.gray,'stroke-dasharray':'6 5'});p1.line(curve(s,a0),{'stroke-width':3.5});p1.mark(L/1e4,10,'tri',{s:10});if(!end)p1.dot(N/1e4,a*1e3,{r:9});
+ p2.clear();p2.rect(0,-1,14,1,{fill:C.soft});p2.axes({yt:[],grid:false});p2.line([[10,-1],[10,1]],{stroke:C.orange,'stroke-dasharray':'6 5'});p2.poly([[0,.22],[a*1e3,0],[0,-.22]],{fill:end?C.orange:C.ink,'fill-opacity':1});p2.text(10,.7,'임계',{dx:6});p2.text(.3,.45,`균열 ${mm} mm`,{'font-weight':700});
+ $('#sN').textContent=man(N);$('#sa').textContent=mm+' mm';$('#sL').textContent=man(L);$('#add').disabled=end;
+ const c=L/B,cmp=Math.abs(c-1)<1e-9?'':`전체 수명은 회색 조건의 ${fmt(c,2)}배다. `;
+ $('#say').textContent=cmp+(end?`${man(L)} 만에 균열이 임계 길이에 닿았다. 수명이 끝났다.`:N===0?`지금은 초기 균열이다. 1만 회마다 약 ${fmt(k*1e7,3)} mm씩 자라는 속도다.`:`지금 속도는 1만 회마다 약 ${fmt(k*1e7,3)} mm다. 처음 속도의 ${fmt(a/a0,1)}배다.`)}
+const S=[slider('#st',v=>{s=v;draw()},v=>v+' MPa'),slider('#a0',v=>{a0=v/1e3;draw()},v=>v.toFixed(1)+' mm')];
+$('#add').onclick=()=>{M+=1e5;draw()};$('#reset').onclick=()=>{[100,1].forEach((v,i)=>{S[i].value=v;S[i].dispatchEvent(new Event('input'))});M=0;draw()}}
+{ // 예제 2: 강의노트 Q22(m=2)와 m=3 경계
+const bs=[2,3].map(m=>{const b=document.createElement('button');b.textContent='m = '+m;b.onclick=()=>go(m);$('#ms').append(b);return b});
+function go(m){bs.forEach((b,i)=>b.setAttribute('aria-pressed',i+2===m));const A=gA(m,100),L=cyc(m,100,.001,AC),n=Math.round(L).toLocaleString('ko-KR');
+ $('#ol').innerHTML=`<li>식에서 균열 길이와 관계없는 부분을 모아 A라고 한다.<br>A = C(YΔσ)<sup>m</sup>π<sup>m/2</sup>, C=10<sup>−10</sup>, Δσ=100 MPa, Y=1</li><li>A = ${m===2?'3.1416×10<sup>−6</sup> /회':fmt(A*1e4,4)+'×10<sup>−4</sup> m<sup>−1/2</sup>/회'}</li><li>1 mm에서 10 mm가 될 때까지의 반복 수를 더하면(적분하면) 다음 식이 된다.<br>${m===2?'m=2에서는 1−m/2가 0이라 m=3의 식으로 나눌 수 없다. 자연로그 ln을 쓴다.<br>N = ln(0.01÷0.001) ÷ A':'N = (0.01<sup>1−m/2</sup> − 0.001<sup>1−m/2</sup>) ÷ (A(1−m/2))'} = <b>${n}회</b></li>`;
+ const R=[[1,2],[2,4],[4,8],[8,10]].map(([a,b])=>[a,b,cyc(m,100,a/1e3,b/1e3)]);
+ $('#L2').textContent=n+'회';$('#tb').innerHTML=R.map(([a,b,c])=>`<tr><td>${a} → ${b} mm</td><td class="num">${Math.round(c).toLocaleString('ko-KR')}회</td><td><span style="display:inline-block;height:12px;background:var(--blue);width:${fmt(c/L*60,1)}%;margin-right:8px"></span>${fmt(c/L*100,0)}%</td></tr>`).join('');
+ $('#say2').textContent=m===2?'1 mm에서 2 mm가 될 때와 4 mm에서 8 mm가 될 때의 반복 수가 같다. 균열이 길수록 빨리 자란다는 뜻이다.':'길이가 두 배 되는 데 드는 반복 수가 갈수록 줄어든다. 수명의 절반 가까이를 1→2 mm에서 쓴다.'}
+go(2)}
+}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="29_RUL과_EOL.html">RUL과 EOL</a><a href="32_외삽_예측.html">외삽 예측</a><a href="33_유사도_예측.html">유사도 예측</a><a href="51_물리와_데이터_결합모형.html">물리와 데이터 결합모형</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

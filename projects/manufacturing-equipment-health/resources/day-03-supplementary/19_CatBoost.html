@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CatBoost | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">트리와 앙상블 · 강의노트 p.48, p.50~51</p><h1>CatBoost<small>Categorical Boosting</small></h1>
+<p class="one">제조사 이름 같은 범주를 숫자로 바꿔 쓰는 부스팅 모델이다. 부스팅은 작은 트리를 차례로 더해 오차를 줄이는 방법이다.</p><p class="analogy"><b>비유</b> 시험 문제를 풀 때 앞에서 이미 채점한 문제만 참고한다. 지금 푸는 문제의 답은 보지 않는다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="글자 범주를 숫자로 바꾸는 그림"><g fill="#e8f1f8" stroke="#0072B2"><rect x="16" y="10" width="62" height="26" rx="5"/><rect x="16" y="42" width="62" height="26" rx="5"/><rect x="16" y="74" width="62" height="26" rx="5"/></g><g stroke="#1d2733" stroke-width="2"><path d="M84 23H118M84 55H118M84 87H118"/></g><g font-size="13" text-anchor="middle"><text x="47" y="28">제조사 A</text><text x="47" y="60">제조사 B</text><text x="47" y="92">제조사 C</text><text x="150" y="28">숫자 ?</text><text x="150" y="60">숫자 ?</text><text x="150" y="92">숫자 ?</text></g></svg><p><b class="n">1</b>범주는 이름으로 나뉜 값이다. 트리에 넣기 위해 숫자로 바꾼다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="자기 정답까지 평균에 들어가는 그림"><g fill="#fff" stroke="#0072B2" stroke-width="2"><rect x="14" y="14" width="36" height="30" rx="4"/><rect x="58" y="14" width="36" height="30" rx="4"/><rect x="146" y="14" width="36" height="30" rx="4"/></g><rect x="102" y="14" width="36" height="30" rx="4" fill="#e8f1f8" stroke="#1d2733" stroke-width="4"/><g stroke="#8a96a3" stroke-width="2"><path d="M32 46L92 80M76 46L97 80M164 46L110 80"/></g><path d="M120 47L103 80" stroke="#D55E00" stroke-width="4"/><g font-size="13" text-anchor="middle"><text x="32" y="34">A</text><text x="76" y="34">A</text><text x="120" y="34" font-weight="700">A</text><text x="164" y="34">A</text><text x="100" y="98">전체 평균</text></g></svg><p><b class="n">2</b>전체 평균으로 바꾸면 자기 정답도 계산에 섞인다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="앞에 나온 행만 쓰는 그림"><g fill="#fff" stroke="#0072B2" stroke-width="2"><rect x="14" y="14" width="36" height="30" rx="4"/><rect x="58" y="14" width="36" height="30" rx="4"/></g><rect x="102" y="14" width="36" height="30" rx="4" fill="#e8f1f8" stroke="#1d2733" stroke-width="4"/><rect x="146" y="14" width="36" height="30" rx="4" fill="#fff" stroke="#8a96a3" stroke-dasharray="4 3"/><g stroke="#0072B2" stroke-width="3"><path d="M32 46L92 80M76 46L97 80"/></g><g font-size="13" text-anchor="middle"><text x="32" y="34">A</text><text x="76" y="34">A</text><text x="120" y="34" font-weight="700">A</text><text x="164" y="34" fill="#556270">A</text><text x="100" y="98">앞 행만 사용</text></g></svg><p><b class="n">3</b>행을 무작위로 줄 세운다. 앞에 나온 같은 범주만 쓴다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="같은 층에서 같은 질문을 쓰는 대칭 트리"><path d="M100 24L55 52M100 24L145 52M55 60L32 90M55 60L78 90M145 60L122 90M145 60L168 90" stroke="#1d2733" stroke-width="2"/><g fill="#e8f1f8" stroke="#0072B2"><rect x="66" y="6" width="68" height="24" rx="5"/><rect x="21" y="46" width="68" height="24" rx="5"/><rect x="111" y="46" width="68" height="24" rx="5"/></g><g fill="#fff" stroke="#0072B2" stroke-width="2"><circle cx="32" cy="96" r="8"/><circle cx="78" cy="96" r="8"/><circle cx="122" cy="96" r="8"/><circle cx="168" cy="96" r="8"/></g><g font-size="13" text-anchor="middle"><text x="100" y="23">진동 &gt; 3?</text><text x="55" y="63">온도 &gt; 60?</text><text x="145" y="63">온도 &gt; 60?</text></g></svg><p><b class="n">4</b>기본 설정은 대칭 트리다. 같은 층에서는 같은 질문을 쓴다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 앞 행만 보고 숫자로 바꾸기</h2>
+<p>설비 8대를 무작위로 줄 세웠다. 표의 한 행이 설비 한 대다. 고장은 1, 정상은 0으로 센다. “다음 행”을 눌러 보자.</p>
+<div class="ctl"><button class="pri" id="next">다음 행</button><button id="mix">순서 다시 섞기</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p><p id="calc" style="font-weight:700"></p>
+<div id="strip"></div>
+<div class="legend"><span><i style="background:#0072B2"></i>정상(원) = 0</span><span><i style="background:#D55E00"></i>고장(세모) = 1</span><span>굵은 테두리: 지금 바꾸는 행</span><span>파란 곡선: 계산에 쓰는 앞 행</span></div>
+<div class="tw"><table><thead><tr><th>순서</th><th>제조사</th><th>정답</th><th>앞에 나온 같은 제조사</th><th class="num">순서 기반 값</th><th class="num">전체 평균 값</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p>정답으로 만든 범주별 숫자를 목표 통계(target statistics)라고 한다. 자기 정답이 여기에 섞이는 문제를 목표 누수(target leakage)라고 한다.</p>
+<p class="note">순서를 한 번만 정해 단순화했다. CatBoost는 기본 설정에서 여러 무작위 순서를 쓴다. 종류가 아주 적은 범주는 종류마다 0과 1로 표시하기도 한다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 자기 정답을 바꿔 보기</h2>
+<p>모두 제조사 A인 행 4개다. 4번 행을 숫자로 바꾼다. 정답을 눌러 바꿔 보자.</p>
+<div class="ctl" id="lb"></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="eq" style="font-family:inherit;font-size:18px">순서 기반 값 = (앞 행의 고장 수 + 0.5) ÷ (앞 행의 수 + 1)</div>
+<p>0.5는 앞 행이 없을 때 쓰는 시작값이다. 분모의 1은 시작값을 행 1개만큼으로 친다는 뜻이다.</p>
+<div class="stats"><div class="stat">전체 평균 값<b id="v0"></b></div><div class="stat">순서 기반 값<b id="v1"></b></div></div>
+<div id="p2"></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>범주를 바꾸는 방법</th><th>전체 평균</th><th>순서 기반 목표 통계</th></tr></thead><tbody>
+<tr><th>계산에 쓰는 행</th><td>같은 범주의 모든 행</td><td>앞에 나온 같은 범주의 행</td></tr>
+<tr><th>자기 정답</th><td>섞인다</td><td>쓰지 않는다</td></tr>
+<tr><th>같은 범주의 값</th><td>모두 같음</td><td>행마다 다를 수 있음</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>모델</th><th>XGBoost</th><th>LightGBM</th><th>CatBoost</th></tr></thead><tbody>
+<tr><th>기본 트리 성장</th><td>깊이 중심</td><td>잎 중심</td><td>대칭 트리</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>베어링 제조사, 설비 기종, 작업조처럼 이름으로 된 특성을 다룰 때 쓴다.</li><li>새 설비를 예측할 때는 학습자료 전체에서 구한 통계를 쓴다. 새 설비의 정답은 필요하지 않다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> CatBoost를 쓰면 데이터 누수가 모두 사라진다.<br><span class="right">사실</span> 순서 기반 통계는 자기 정답이 섞일 위험을 줄인다. 같은 설비를 학습과 시험에 나눠 넣는 문제는 따로 막는다.</li><li><span class="wrong">오해</span> 무작위 순서는 측정한 시간 순서다.<br><span class="right">사실</span> 기본 설정에서는 계산을 위해 섞은 순서다. 시간 순서로 나누는 검증은 따로 설계한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="0"><p>순서 기반 방법으로 5번째 행의 제조사를 숫자로 바꾼다. 어떤 정답을 쓸까?</p><button>1~4번째 행 중 제조사가 같은 행의 정답</button><button>5번째 행 자신의 정답</button><button>제조사가 같은 모든 행의 정답</button><p class="why say">정답은 1번이다. 앞에 나온 같은 범주의 행만 쓴다. 자기 정답과 뒤에 나올 정답은 쓰지 않는다.</p></div></section>
+
+<script>
+{ // 예제 1: 순서 기반 목표 통계. 시작값 0.5, 세기 1
+const D0=[['A',1],['B',0],['A',0],['A',1],['C',1],['B',0],['A',1],['B',1]];let D,k,seed=0;
+const sv=el('svg',{viewBox:'0 0 960 190',class:'plot',role:'img','aria-label':'줄 세운 설비 8대와 현재 행이 참고하는 앞 행'},$('#strip'));
+const prev=i=>range(i).filter(j=>D[j][0]===D[i][0]),hit=a=>sum(a.map(j=>D[j][1])),ts=i=>{const a=prev(i);return(hit(a)+.5)/(a.length+1)};
+const all=c=>mean(D.filter(d=>d[0]===c).map(d=>d[1]));
+function draw(){sv.replaceChildren();const X=i=>65+i*118.5,use=prev(k);
+ use.forEach(j=>{const h=14+Math.min(62,(k-j)*14);el('path',{d:`M${X(j)},76Q${(X(j)+X(k))/2},${76-h*1.9<-50?-50:76-h*1.9} ${X(k)},76`,fill:'none',stroke:C.blue,'stroke-width':3},sv)});
+ D.forEach((d,i)=>{const g=el('g',{opacity:i>k?.38:1},sv),x=X(i);el('rect',{x:x-44,y:78,width:88,height:82,rx:8,fill:i===k?C.soft:'#fff',stroke:i===k?C.ink:use.includes(i)?C.blue:C.gray,'stroke-width':i===k?5:use.includes(i)?3:1.5},g);
+  el('text',{x,y:104,'text-anchor':'middle','font-size':18,'font-weight':700,fill:C.ink,text:'제조사 '+d[0]},g);
+  d[1]?el('path',{d:`M${x},118l13,24h-26z`,fill:C.orange},g):el('circle',{cx:x,cy:131,r:12,fill:C.blue},g);
+  el('text',{x,y:180,'text-anchor':'middle','font-size':16,fill:C.ink,text:`${i+1}번째`},g)});
+ $('#tb').innerHTML=D.map((d,i)=>{const a=prev(i),on=i<=k;return`<tr${i===k?' style="background:#e8f1f8;font-weight:700"':''}><td>${i+1}</td><td>${d[0]}</td><td>${d[1]?'▲ 고장(1)':'● 정상(0)'}</td><td>${on?(a.length?`${a.length}개 중 고장 ${hit(a)}개`:'없음'):''}</td><td class="num">${on?fmt(ts(i),3):''}</td><td class="num">${fmt(all(d[0]),3)}</td></tr>`}).join('');
+ const c=D[k][0],n=use.length;$('#calc').textContent=`${k+1}번째 행: (고장 ${hit(use)} + 0.5) ÷ (앞 행 ${n} + 1) = ${fmt(ts(k),3)}`;
+ $('#say').textContent=(n?`앞에 나온 제조사 ${c} ${n}개의 정답만 썼다. 이 행의 정답은 쓰지 않았다.`:`앞에 나온 제조사 ${c}가 없다. 그래서 시작값 0.5를 쓴다.`)+(c==='C'?' C는 한 행뿐이라 전체 평균은 자기 정답 1과 똑같다.':k===7?' 8개 행을 모두 숫자로 바꿨다.':'');
+ $('#next').disabled=k===7}
+const reset=()=>{D=D0.slice();k=0;seed=0;draw()};
+$('#next').onclick=()=>{k++;draw()};$('#reset').onclick=reset;
+$('#mix').onclick=()=>{const r=rng(100+ ++seed);D=D0.slice();for(let i=7;i>0;i--){const j=Math.floor(r()*(i+1));[D[i],D[j]]=[D[j],D[i]]}draw()};reset()}
+{ // 예제 2: 4번 행의 정답이 두 값에 주는 영향
+const y=[1,0,1,1],pl=new Plot('#p2',{w:700,h:270,x:[0,4],y:[0,1.1],m:[16,16,34,58],ylabel:'바꾼 숫자',label:'4번 행의 정답에 따른 두 방법의 값'});
+const bs=y.map((_,i)=>{const b=document.createElement('button');b.onclick=()=>{y[i]=1-y[i];go()};$('#lb').append(b);return b});
+function go(){bs.forEach((b,i)=>{b.textContent=`${i+1}번 행${i===3?'(자신)':''}: ${y[i]?'▲ 고장 1':'● 정상 0'}`;b.setAttribute('aria-pressed',i===3)});
+ const s=y[0]+y[1]+y[2],o=(s+.5)/4,A=v=>(s+v)/4;$('#v0').textContent=fmt(A(y[3]),3);$('#v1').textContent=fmt(o,3);
+ pl.clear().axes({xt:[[1,'전체 평균'],[3,'순서 기반']],yt:[0,.5,1]});
+ [[.35,A(0),0],[1.05,A(1),1],[2.35,o,0],[3.05,o,1]].forEach(([x,v,l])=>{const on=l===y[3];pl.rect(x,0,x+.6,v,{fill:on?C.blue:'#c3ccd5',stroke:on?C.ink:'none','stroke-width':3});if(on&&v===0)pl.line([[x,0],[x+.6,0]],{stroke:C.blue,'stroke-width':10});pl.text(x+.3,v,`정답 ${l}: ${fmt(v,3)}`,{dy:-7,'text-anchor':'middle','font-weight':on?700:400})});
+ $('#say2').textContent=`4번 행의 정답을 바꾸면 전체 평균은 ${fmt(A(0))}과 ${fmt(A(1))} 사이에서 달라진다. 순서 기반 값은 ${fmt(o,3)} 그대로다. 파란색이 현재 정답으로 계산한 값이다.`}
+go()}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a><a href="16_Gradient_Boosting.html">Gradient Boosting</a><a href="17_XGBoost.html">XGBoost</a><a href="18_LightGBM.html">LightGBM</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

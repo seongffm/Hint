@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1D-CNN | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">딥러닝 · 강의노트 p.53, p.55</p><h1>1D-CNN<small>1-Dimensional Convolutional Neural Network, 1차원 합성곱 신경망</small></h1>
+<p class="one">짧은 필터를 신호 위로 한 칸씩 옮기며, 찾는 모양이 어디에 있는지 알아내는 신경망이다.</p><p class="analogy"><b>비유</b> 작은 무늬 조각을 긴 줄무늬 위에 대고 조금씩 민다. 무늬가 잘 맞는 자리에 표시를 남긴다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="진동 신호 왼쪽에 놓인 짧은 필터"><path d="M8 62L30 56L52 62L74 56L96 60L108 16L120 92L132 60L154 56L176 62L194 57" fill="none" stroke="#0072B2" stroke-width="3"/><rect x="14" y="10" width="36" height="88" rx="4" fill="#E69F00" fill-opacity=".25" stroke="#1d2733" stroke-width="2"/></svg><p><b class="n">1</b>신호의 짧은 구간에 필터를 댄다. 필터는 숫자 몇 개의 묶음이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="신호값과 필터값을 곱하고 더하는 계산"><g font-size="17" text-anchor="middle"><g fill="#e8f1f8" stroke="#0072B2"><rect x="16" y="8" width="38" height="28"/><rect x="54" y="8" width="38" height="28"/><rect x="92" y="8" width="38" height="28"/></g><g fill="#fdf3dc" stroke="#1d2733"><rect x="16" y="54" width="38" height="28"/><rect x="54" y="54" width="38" height="28"/><rect x="92" y="54" width="38" height="28"/></g><text x="35" y="28">0</text><text x="73" y="28">3</text><text x="111" y="28">0</text><text x="35" y="51">×</text><text x="73" y="51">×</text><text x="111" y="51">×</text><text x="35" y="74">−1</text><text x="73" y="74">2</text><text x="111" y="74">−1</text><text x="146" y="50">→</text><text x="176" y="52" font-size="24" font-weight="700">6</text><text x="73" y="103" font-size="14">곱한 값을 모두 더한다</text></g></svg><p><b class="n">2</b>같은 자리끼리 곱한 뒤 더한다. 숫자 하나가 나온다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="필터가 오른쪽으로 이동하며 특징 지도를 만드는 그림"><path d="M8 34L52 30L96 34L108 8L120 52L132 34L194 32" fill="none" stroke="#0072B2" stroke-width="2.5"/><rect x="92" y="4" width="32" height="52" rx="4" fill="#E69F00" fill-opacity=".25" stroke="#1d2733" stroke-width="2"/><path d="M132 18H166M158 11l9 7l-9 7" fill="none" stroke="#1d2733" stroke-width="2"/><path d="M8 100H194" stroke="#8a96a3"/><path d="M18 100v-4M36 100v-6M54 100v-4M72 100v-5M90 100v-7M108 100v-34" stroke="#00805c" stroke-width="9"/></svg><p><b class="n">3</b>필터를 한 칸씩 옮긴다. 나온 값을 늘어놓으면 특징 지도가 된다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="네 칸에서 가장 큰 값만 남기는 최대 풀링"><g font-size="16" text-anchor="middle"><g fill="#e6f4ef" stroke="#00805c"><rect x="14" y="12" width="40" height="30"/><rect x="54" y="12" width="40" height="30"/><rect x="106" y="12" width="40" height="30"/><rect x="146" y="12" width="40" height="30"/><rect x="34" y="70" width="40" height="30"/><rect x="126" y="70" width="40" height="30"/></g><text x="34" y="33">1</text><text x="74" y="33" font-weight="700">6</text><text x="126" y="33" font-weight="700">2</text><text x="166" y="33">0</text><text x="54" y="91" font-weight="700">6</text><text x="146" y="91" font-weight="700">2</text></g><path d="M54 46v20M146 46v20" stroke="#1d2733" stroke-width="2"/></svg><p><b class="n">4</b>이웃한 값 중 가장 큰 값만 남긴다. 이 과정이 최대 풀링이다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 필터를 밀어 충격 찾기</h2>
+<p>신호에는 충격이 두 번 들어 있다. “필터 밀기”를 누르거나 슬라이더를 움직여 보자. 맨 아래 막대는 4칸 중 가장 큰 값이다.</p>
+<div class="ctl"><button class="pri" id="play">필터 밀기</button><button id="reset">처음부터</button><label>필터 <select id="flt"><option value="0">충격 찾기 [−1, 2, −1]</option><option value="1">평균 내기 [⅓, ⅓, ⅓]</option><option value="2">오르막 찾기 [−1, 0, 1]</option></select></label><label>필터 위치 <input type="range" id="pos" min="0" max="47" value="14"><output></output></label></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div id="p1"></div><div id="p2"></div><div id="p3"></div>
+<p class="note">이 예제의 필터 값은 사람이 정했다. 실제 CNN은 자료를 보며 필터 값을 학습한다. 여러 필터를 함께 쓰고 활성화 함수도 거친다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 신호 6칸을 직접 바꿔 보기</h2>
+<p>칸을 누르면 값이 0, 1, 2, 3 순서로 바뀐다. 필터는 [−1, 2, −1]이다.</p>
+<div class="ctl" id="cells"></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>필터가 덮은 칸</th><th>계산</th><th class="num">특징 지도</th><th class="num">최대 풀링(2칸씩)</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>사람이 만든 특성</th><th>1D-CNN</th><th>2D-CNN</th></tr></thead><tbody>
+<tr><th>대표 입력</th><td>RMS, 첨도 같은 숫자</td><td>진동 신호, 스펙트럼</td><td>시간-주파수 그림</td></tr>
+<tr><th>필터 이동 방향</th><td>해당 없음</td><td>한 방향</td><td>가로와 세로 두 방향</td></tr>
+<tr><th>특징을 정하는 방법</th><td>사람이 계산식을 고른다</td><td>필터 값을 학습한다</td><td>필터 값을 학습한다</td></tr>
+<tr><th>사람이 정할 것</th><td>특성 종류, 자료 분할</td><td>창 길이, 필터 크기, 자료 분할</td><td>변환 방법, 필터 크기, 자료 분할</td></tr></tbody></table></div>
+<p class="note">입력과 모델의 연결은 대표적인 예다. 꼭 이 조합만 써야 하는 것은 아니다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>베어링 진동에서 짧은 충격 모양을 찾을 때 쓸 수 있다.</li><li>긴 신호는 일정한 길이로 잘라 넣는다. 이 작업을 창 분할이라고 한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> CNN을 쓰면 사람이 정할 것이 없다.<br><span class="right">사실</span> 신호를 자르는 길이와 정답 표시(라벨)는 사람이 정한다. 학습자료와 시험자료도 사람이 나눈다.</li><li><span class="wrong">오해</span> 풀링을 해도 충격의 정확한 시점은 그대로 남는다.<br><span class="right">사실</span> 풀링은 묶음 안의 자세한 위치를 버린다. 어느 묶음인지만 남는다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>충격 찾기 필터의 특징 지도에서 값이 크게 나온 자리는 무엇을 뜻할까?</p><button>그 자리에서 신호가 끝났다.</button><button>그 자리의 고장 원인이 증명됐다.</button><button>그 자리의 신호 모양이 필터와 잘 맞았다.</button><p class="why say">정답은 3번이다. 특징 지도는 필터와 맞는 모양의 위치와 세기를 보여 준다. 고장 원인은 따로 확인해야 한다.</p></div></section>
+
+<script>
+{ // 예제 1: 길이 50 신호, 길이 3 필터, 이동 간격 1, 풀링 4칸
+const r=rng(5),N=50,HIT=[15,38],S=range(N,i=>.5*Math.sin(2*Math.PI*i/25)+.08*r.n());
+HIT.forEach((h,k)=>[1.7,-.9,.4].forEach((v,j)=>S[h+j]+=v*(k?.8:1)));
+S.forEach((v,i)=>S[i]=Math.round(v*10)/10);
+const F=[{w:[-1,2,-1],t:['−1','2','−1'],y:[-5,6]},{w:[1/3,1/3,1/3],t:['⅓','⅓','⅓'],y:[-1.5,1.5]},{w:[-1,0,1],t:['−1','0','1'],y:[-3,3]}];
+const o={w:1000,x:[-.5,49.5]},a=new Plot('#p1',{...o,h:215,y:[-1.5,3.7],m:[12,16,28,70],ylabel:'진동 신호',label:'진동 신호와 필터 위치'}),b=new Plot('#p2',{...o,h:185,m:[12,16,28,70],ylabel:'특징 지도',label:'필터 계산 결과를 늘어놓은 특징 지도'}),c=new Plot('#p3',{...o,h:180,m:[12,16,48,70],ylabel:'최대 풀링(4칸씩)',xlabel:'시점(측정 순서)',label:'네 칸씩 묶어 최댓값을 남긴 결과'});
+let timer=0;const sl=$('#pos'),sg=(v,d=1)=>(v<0?'−':'')+Math.abs(v).toFixed(d),pr=v=>v<0?`(${sg(v)})`:sg(v);
+function draw(p){const f=F[+$('#flt').value],d=+$('#flt').value===1?2:1,M=range(N-2,i=>sum(f.w.map((w,j)=>w*S[i+j]))),v=M[p],seen=M.slice(0,p+1),top=seen.indexOf(Math.max(...seen)),xt=range(10,i=>i*5);
+ a.clear().axes({xt,yt:[-1,0,1,2]});a.rect(p-.5,-1.5,p+2.5,2.7,{fill:C.yellow,'fill-opacity':.28,stroke:C.ink,'stroke-width':2});a.line(S.map((s,i)=>[i,s]));S.forEach((s,i)=>a.dot(i,s,{r:i>=p&&i<=p+2?5.5:3}));
+ f.t.forEach((t,j)=>a.text(p+j,2.95,t,{'text-anchor':'middle','font-weight':700}));HIT.forEach(h=>a.text(h,S[h],'충격',{dx:p>h-6&&p<h?42:-24,dy:5,'text-anchor':'middle','font-size':14,fill:C.orange,'font-weight':700}));
+ b.y=c.y=f.y;b.clear().axes({xt,ny:4});b.hline(0,{stroke:C.gray,'stroke-dasharray':null,'stroke-width':1});seen.forEach((m,i)=>b.rect(i+.6,0,i+1.4,m,{fill:i===p?C.yellow:C.green}));b.text(p+1,v,sg(v,d),{dy:v<0?17:-5,'text-anchor':'middle','font-weight':700});
+ c.clear().axes({xt,ny:4});c.hline(0,{stroke:C.gray,'stroke-dasharray':null,'stroke-width':1});for(let k=0;4*k+3<=p;k++){const m=Math.max(...M.slice(4*k,4*k+4));c.rect(4*k+.6,0,4*k+4.4,m,{fill:C.purple});c.text(4*k+2.5,m,sg(m,d),{dy:m<0?17:-5,'text-anchor':'middle'})}
+ const x=S.slice(p,p+3),k=+$('#flt').value,calc=k===1?`(${x.map(pr).join(' + ')}) ÷ 3`:x.map((s,j)=>`${f.w[j]<0?'(−1)':f.w[j]}×${pr(s)}`).join(' + ');
+ const hit=HIT.includes(p+1),end=p===N-3;
+ $('#say').textContent=`${calc} ${Math.abs(v*100-Math.round(v*100))<1e-6?'=':'≈'} ${sg(v,d)}. `+(end?['끝까지 옮겼다. 48칸이 12칸으로 줄었지만 충격이 있던 묶음의 큰 값은 남았다.','끝까지 옮겼다. 평균 필터는 충격을 주변 값과 섞어 약하게 만든다.','끝까지 옮겼다. 신호가 빠르게 올라가는 자리에서 큰 값이 나왔다.'][k]:hit?['필터 가운데가 충격과 겹쳤다. 그래서 값이 크게 나왔다.','충격과 겹쳤지만 주변 값과 평균이 되어 크게 드러나지 않는다.','양 끝 값의 차이만 본다. 가운데의 충격은 계산에 들어가지 않는다.'][k]:`지금까지 가장 큰 값은 시점 ${top+1}의 ${sg(M[top],d)}이다.`)}
+const stop=()=>{clearInterval(timer);timer=0;$('#play').textContent='필터 밀기'},set=p=>{sl.value=p;sl.parentElement.querySelector('output').textContent=`시점 ${p}~${p+2}`;draw(p)};
+sl.addEventListener('input',()=>{stop();set(+sl.value)});$('#flt').addEventListener('change',()=>set(+sl.value));
+$('#play').onclick=()=>{if(timer)return stop();if(+sl.value>=47)set(0);$('#play').textContent='멈춤';timer=setInterval(()=>{set(+sl.value+1);if(+sl.value>=47)stop()},130)};
+$('#reset').onclick=()=>{stop();$('#flt').value=0;set(0)};set(14)}
+{ // 예제 2: 손계산
+const X=[0,0,3,0,0,1],bs=X.map((_,i)=>{const b=document.createElement('button');b.onclick=()=>{X[i]=(X[i]+1)%4;go()};$('#cells').append(b);return b}),m=v=>v<0?'−'+-v:''+v;
+function go(){bs.forEach((b,i)=>b.textContent=`${i+1}번 칸: ${X[i]}`);const M=range(4,i=>-X[i]+2*X[i+1]-X[i+2]),P=[Math.max(M[0],M[1]),Math.max(M[2],M[3])],t=Math.max(...M),w=range(4).filter(i=>M[i]===t);
+ $('#tb').innerHTML=M.map((v,i)=>`<tr><td>${i+1}~${i+3}번</td><td>(−1)×${X[i]} + 2×${X[i+1]} + (−1)×${X[i+2]}</td><td class="num">${v===t?`<b>${m(v)}</b>`:m(v)}</td>${i%2?'':`<td class="num" rowspan="2"><b>${m(P[i/2])}</b></td>`}</tr>`).join('');
+ $('#say2').textContent=t>0?`가장 큰 값 ${t}은 ${w.map(i=>i+2+'번').join(', ')} 칸이 가운데일 때 나왔다. 양옆의 평균보다 많이 큰 칸에서 값이 커진다.`:'양옆의 평균보다 큰 칸이 없다. 그래서 0보다 큰 값이 나오지 않았다.'}
+go()}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="20_신경망_기초_MLP.html">신경망 기초(MLP)</a><a href="22_2D-CNN.html">2D-CNN</a><a href="06_시간영역_특성.html">시간영역 특성</a><a href="44_사전학습과_미세조정.html">사전학습과 미세조정</a><a href="42_클래스_불균형과_증강.html">클래스 불균형과 증강</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

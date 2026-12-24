@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오토인코더 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">딥러닝 · 강의노트 p.10~11</p><h1>오토인코더<small>Autoencoder</small></h1>
+<p class="one">정상 자료를 짧게 줄였다가 되살리도록 학습한다. 잘 되살리지 못한 자료를 이상으로 본다.</p><p class="analogy"><b>비유</b> 고양이만 그려 본 사람에게 강아지를 보여 주고 따라 그리게 한다. 고양이처럼 그려진 부분에서 차이가 드러난다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 파형 여러 개"><g fill="none" stroke="#0072B2" stroke-width="2.5"><path d="M10 28q22-34 45 0t45 0t45 0t45 0"/><path d="M10 58q22-28 45 0t45 0t45 0t45 0"/><path d="M10 88q22-38 45 0t45 0t45 0t45 0"/></g></svg><p><b class="n">1</b>정상 파형만 모아 학습한다. 고장 라벨은 쓰지 않는다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="넓은 입력이 좁은 통로를 지나 다시 넓어지는 구조"><path d="M12 10L84 42V68L12 100Z" fill="#e8f1f8" stroke="#0072B2" stroke-width="2"/><path d="M188 10L116 42V68L188 100Z" fill="#e6f4ef" stroke="#00805c" stroke-width="2"/><rect x="88" y="42" width="24" height="26" fill="#E69F00" stroke="#1d2733"/><g font-size="14" text-anchor="middle"><text x="44" y="60">줄이기</text><text x="156" y="60">되살리기</text><text x="100" y="92">숫자 몇 개</text></g></svg><p><b class="n">2</b>입력을 숫자 몇 개로 줄인다. 그 숫자만 보고 파형을 다시 그린다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="충격이 있는 입력과 충격 없이 다시 그린 파형"><path d="M10 55q22-50 45 0t45 0L108 8L118 100L128 40Q140 26 150 55t40 0" fill="none" stroke="#0072B2" stroke-width="2.5"/><path d="M10 55q22-50 45 0t45 0t45 0t45 0" fill="none" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 4"/></svg><p><b class="n">3</b>배우지 않은 충격은 잘 되살리지 못할 수 있다. 그러면 입력(실선)과 결과(점선)가 달라진다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="재구성 오차가 임계치를 넘는 세모"><path d="M14 84H190" stroke="#8a96a3"/><path d="M108 14V84" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 5"/><g fill="#0072B2"><circle cx="34" cy="70" r="6"/><circle cx="46" cy="54" r="6"/><circle cx="58" cy="70" r="6"/><circle cx="70" cy="56" r="6"/></g><path d="M158 50l10 18h-20z" fill="#D55E00"/><g font-size="13"><text x="114" y="24">임계치</text><text x="100" y="106" text-anchor="middle">재구성 오차 →</text></g></svg><p><b class="n">4</b>두 파형의 차이가 재구성 오차다. 오차가 임계치를 넘으면 이상으로 본다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 다시 그린 파형과 비교하기</h2>
+<p>이상 크기를 0부터 키워 보자. 오차가 임계치를 언제 넘는지 본다.</p>
+<div class="ctl"><label>이상 크기 <input type="range" id="amp" min="0" max="1.5" step="0.05" value="0.8"><output></output></label><label>임계치 <input type="range" id="th" min="0.02" max="0.3" step="0.01" value="0.1"><output></output></label><label>남기는 숫자의 개수 <select id="k"><option value="1">1개</option><option value="2" selected>2개</option><option value="32">32개(줄이지 않음)</option></select></label><button id="next">다른 파형 넣기</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="legend"><span><i style="background:#0072B2"></i>입력 파형(실선)</span><span><i style="background:#00805c"></i>다시 그린 파형(점선)</span><span><i style="background:#E69F00"></i>두 파형의 차이</span></div>
+<div id="p1"></div>
+<div class="legend"><span><i style="background:#0072B2"></i>확인용 정상 파형 20개(원)</span><span>큰 도형: 지금 넣은 파형(이상 크기가 0이면 원, 아니면 세모)</span></div><div id="p2"></div>
+<p class="note">계산을 단순하게 하려고 신경망 대신 PCA(26번 자료)와 같은 방법을 썼다. 정상 파형 40개로 줄이고 되살리는 방법을 정했다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 숫자 2개를 1개로 줄이기</h2>
+<p>정상일 때 두 센서의 값은 늘 같다고 하자. 그러면 평균 하나만 남겨도 두 값을 되살릴 수 있다.</p>
+<div class="row"><div id="p3"></div><div><div class="ctl"><label>센서 1 <input type="range" id="s1" min="0" max="8" step="1" value="5"><output></output></label><label>센서 2 <input type="range" id="s2" min="0" max="8" step="1" value="3"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p><div class="tw"><table><tbody><tr><th>줄이기</th><td id="c1"></td></tr><tr><th>되살리기</th><td id="c2"></td></tr><tr><th>차이</th><td id="c3"></td></tr><tr><th>평균제곱오차</th><td id="c4"></td></tr></tbody></table></div><p class="note">위 파형 예제에서는 두 파형의 평균제곱오차를 구한 뒤 제곱근을 취했다.</p></div></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>PCA</th><th>MSET</th><th>오토인코더</th></tr></thead><tbody>
+<tr><th>정상값을 다시 만드는 방법</th><td>주요 방향 몇 개로 줄였다 되살린다</td><td>기억해 둔 정상 자료를 섞는다</td><td>신경망으로 줄였다 되살린다</td></tr>
+<tr><th>다루는 관계</th><td>직선 관계</td><td>정상 자료와의 닮은 정도</td><td>굽은 관계도 가능</td></tr>
+<tr><th>이상 점수</th><td>재구성 오차</td><td>재구성 잔차</td><td>재구성 오차</td></tr></tbody></table></div>
+<p class="note">MSET(Multivariate State Estimation Technique)은 다변량 상태 추정 기법이다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>고장 자료가 적고 정상 자료가 많을 때 고려할 수 있다.</li><li>부하나 속도를 함께 넣으면 조건부 오토인코더가 된다. 운전 조건에 맞는 정상 파형을 되살리도록 학습한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 재구성 오차가 크면 고장이다.<br><span class="right">사실</span> 학습에 없던 정상 운전도 오차가 클 수 있다. 운전 조건을 먼저 확인한다.</li><li><span class="wrong">오해</span> 남기는 숫자가 많을수록 이상을 잘 찾는다.<br><span class="right">사실</span> 너무 많으면 이상까지 그대로 되살릴 수 있다. 그러면 오차가 작아진다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>정상 파형만으로 학습한 오토인코더에 충격이 섞인 파형을 넣었다. 이상을 찾는 근거는 무엇일까?</p><button>입력 파형의 길이</button><button>학습에 쓴 고장 라벨의 수</button><button>입력과 다시 그린 파형의 차이</button><p class="why say">정답은 3번이다. 모델이 충격을 잘 되살리지 못하면 두 파형이 달라진다. 이 차이가 임계치를 넘으면 이상으로 본다.</p></div></section>
+
+<script>
+{ // 예제 1: 길이 32 파형, 정상 40개로 구한 주성분 부분공간
+const N=32,r=rng(21),wave=()=>{const a=.8+.4*r(),p=-.5+r();return range(N,i=>a*Math.sin(4*Math.PI*i/N+p)+.05*r.n())};
+const T=range(40,wave),V=range(20,wave),Q=range(6,wave),mu=range(N,i=>mean(T.map(t=>t[i])));
+const A=range(N,i=>range(N,j=>mean(T.map(t=>(t[i]-mu[i])*(t[j]-mu[j]))))),E=range(N,i=>range(N,j=>+(i===j)));
+for(let s=0;s<12;s++)for(let p=0;p<N;p++)for(let q=p+1;q<N;q++){if(Math.abs(A[p][q])<1e-14)continue;const h=(A[q][q]-A[p][p])/(2*A[p][q]),t=(h<0?-1:1)/(Math.abs(h)+Math.sqrt(h*h+1)),c=1/Math.sqrt(t*t+1),d=t*c; // 야코비 회전
+ for(let i=0;i<N;i++){const x=A[i][p],y=A[i][q];A[i][p]=c*x-d*y;A[i][q]=d*x+c*y}for(let i=0;i<N;i++){const x=A[p][i],y=A[q][i];A[p][i]=c*x-d*y;A[q][i]=d*x+c*y;const v=E[i][p],w=E[i][q];E[i][p]=c*v-d*w;E[i][q]=d*v+c*w}}
+const ord=range(N).sort((a,b)=>A[b][b]-A[a][a]),B=ord.map(k=>E.map(e=>e[k]));
+const rec=(x,K)=>{const c=x.map((v,i)=>v-mu[i]),z=B.slice(0,K).map(b=>sum(b.map((v,i)=>v*c[i])));return mu.map((m,i)=>m+sum(z.map((v,k)=>v*B[k][i])))},err=(x,y)=>Math.sqrt(mean(x.map((v,i)=>(v-y[i])**2)));
+const a=new Plot('#p1',{w:1000,h:290,x:[0,N-1],y:[-3,3],xlabel:'시점',ylabel:'진폭',label:'입력 파형과 다시 그린 파형'}),b=new Plot('#p2',{w:1000,h:195,x:[0,.5],y:[0,1.4],m:[12,16,48,58],xlabel:'재구성 오차(차이의 제곱평균제곱근)',label:'정상 파형과 현재 파형의 재구성 오차'});
+let q=0,s=.8,th=.1;
+function draw(){const K=+$('#k').value,x=Q[q].slice();[1,-.8,.5,-.3].forEach((v,j)=>x[19+j]+=s*v);const y=rec(x,K),e=err(x,y),ve=V.map(v=>err(v,rec(v,K))),fa=ve.filter(v=>v>th).length;
+ const hit=e>th;let dg=3;while(dg<6&&+e.toFixed(dg)===th)dg++;
+ a.clear().axes();a.poly([...x.map((v,i)=>[i,v]),...y.map((v,i)=>[i,v]).reverse()],{fill:C.yellow,'fill-opacity':.5});a.line(x.map((v,i)=>[i,v]),{'stroke-width':3});a.line(y.map((v,i)=>[i,v]),{stroke:C.green,'stroke-width':3,'stroke-dasharray':'8 5'});
+ b.clear().axes({yt:[]});b.rect(th,0,.5,1.4,{fill:C.orange,'fill-opacity':.08});b.vline(th);b.text(th,1.2,'임계치 '+fmt(th),{dx:8});ve.forEach((v,i)=>b.dot(v,.2+.12*(i%4),{r:5.5}));s>0?b.mark(e,.8,'tri',{s:11,stroke:C.ink}):b.dot(e,.8,{r:10,stroke:C.ink});b.text(e,.8,fmt(e,dg),{dx:17,dy:6,'font-weight':700});
+ $('#say').textContent=`재구성 오차는 ${fmt(e,dg)}이다. `+(K===32?'줄이지 않아서 입력을 그대로 되살린다. 이상이 있어도 오차로 찾을 수 없다.':s>0?(hit?'임계치를 넘어 이상으로 판정한다.':'임계치를 넘지 않아 이 이상을 놓친다.'):(hit?'이상이 없는데 임계치를 넘었다. 잘못된 경보다.':'이상이 없고 임계치도 넘지 않는다. 정상으로 판정한다.'))+(K<32&&fa?` 확인용 정상 파형도 20개 중 ${fa}개가 임계치를 넘는다.`:'')}
+const sa=slider('#amp',v=>{s=v;draw()},v=>v.toFixed(2)),st=slider('#th',v=>{th=v;draw()},v=>v.toFixed(2));$('#k').addEventListener('change',draw);$('#next').onclick=()=>{q=(q+1)%Q.length;draw()};
+$('#reset').onclick=()=>{q=0;$('#k').value=2;sa.value=.8;st.value=.1;for(const e of[sa,st])e.dispatchEvent(new Event('input'))}}
+{ // 예제 2: (x1,x2) → 평균 → (평균,평균)
+const pl=new Plot('#p3',{w:560,h:400,x:[-.5,8.5],y:[-.5,8.5],xlabel:'센서 1',ylabel:'센서 2',label:'두 센서 값과 정상 관계 직선'});let a=5,b=3;const n=v=>(v<0?'−':'')+Math.abs(v),ax=range(5,i=>2*i);
+function go(){const z=(a+b)/2,d=a-z,e=d*d;pl.clear().axes({xt:ax,yt:ax});pl.line([[-.5,-.5],[8.5,8.5]],{stroke:C.green,'stroke-width':3});pl.text(7,7,'정상 관계',{dx:-14,dy:-12,'text-anchor':'end',fill:C.green});pl.line([[a,b],[z,z]],{stroke:C.yellow,'stroke-width':5});pl.dot(z,z,{r:8,fill:C.green});e?pl.mark(a,b,'tri',{s:11}):pl.dot(a,b,{r:10});
+ $('#c1').textContent=`(${a} + ${b}) ÷ 2 = ${z}`;$('#c2').textContent=`(${z}, ${z})`;$('#c3').textContent=`(${n(d)}, ${n(b-z)})`;$('#c4').innerHTML=`<b>${e}</b>`;
+ $('#say2').textContent=e?`두 값이 서로 달라 관계가 깨졌다. 평균 ${z}만으로는 원래 값을 되살리지 못한다.`:'두 값이 같아 오차가 0이다. 두 값이 함께 커지는 변화는 이 방법으로 찾지 못한다.'}
+slider('#s1',v=>{a=v;go()});slider('#s2',v=>{b=v;go()})}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="20_신경망_기초_MLP.html">신경망 기초(MLP)</a><a href="26_PCA.html">PCA</a><a href="09_회귀잔차와_MSET.html">회귀잔차와 MSET</a><a href="43_도메인_이동과_미지고장.html">도메인 이동과 미지 고장</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

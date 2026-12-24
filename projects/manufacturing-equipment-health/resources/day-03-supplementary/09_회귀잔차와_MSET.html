@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회귀잔차와 MSET | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">통계·머신러닝 이상탐지 · 강의노트 p.25~29, p.73, Q07, Q17</p><h1>회귀잔차와 MSET<small>Regression Residual &amp; Multivariate State Estimation Technique</small></h1>
+<p class="one">정상일 때 나와야 할 값을 계산하고, 실제 값과의 차이로 이상을 찾는 방법이다.</p><p class="analogy"><b>비유</b> 평소 30분 걸리던 등굣길이 오늘 50분 걸렸다. 평소 시간과의 차이 20분이 무슨 일이 있었다는 단서다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 점과 그 사이를 지나는 직선"><path d="M25 8V102H190" fill="none" stroke="#8a96a3"/><path d="M35 88L180 22" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="50" cy="76" r="5"/><circle cx="72" cy="76" r="5"/><circle cx="92" cy="57" r="5"/><circle cx="118" cy="54" r="5"/><circle cx="138" cy="36" r="5"/><circle cx="162" cy="34" r="5"/></g></svg><p><b class="n">1</b>정상 자료로 입력과 출력의 관계를 배운다. 이것이 회귀다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="예측값과 실제값 사이의 차이"><path d="M25 8V102H190" fill="none" stroke="#8a96a3"/><path d="M35 88L180 22" stroke="#1d2733" stroke-width="3"/><path d="M130 45V78" stroke="#D55E00" stroke-width="3" stroke-dasharray="5 3"/><circle cx="130" cy="45" r="5" fill="#1d2733"/><path d="M130 74l9 16h-18z" fill="#D55E00"/><g font-size="13"><text x="122" y="32" text-anchor="end">예측</text><text x="144" y="91">실제</text><text x="138" y="65" font-weight="700">잔차</text></g></svg><p><b class="n">2</b>실제값에서 예측값을 뺀다. 이 차이를 잔차라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 띠를 벗어난 잔차"><rect x="20" y="28" width="172" height="40" fill="#e8f1f8"/><path d="M20 48H192" stroke="#8a96a3"/><path d="M20 28H192M20 68H192" stroke="#D55E00" stroke-dasharray="5 4"/><g fill="#0072B2"><circle cx="40" cy="50" r="5"/><circle cx="70" cy="44" r="5"/><circle cx="100" cy="52" r="5"/><circle cx="170" cy="47" r="5"/></g><path d="M135 82l9 16h-18z" fill="#D55E00"/></svg><p><b class="n">3</b>잔차가 정상 띠를 벗어나면 이상 후보로 본다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="저장한 정상 상태들을 섞어 현재 값을 다시 만든 그림"><g fill="#0072B2"><circle cx="40" cy="88" r="7"/><circle cx="75" cy="66" r="7"/><circle cx="110" cy="44" r="7"/><circle cx="145" cy="22" r="7"/></g><path d="M124 87L96 58" stroke="#D55E00" stroke-width="3" stroke-dasharray="5 3"/><rect x="86" y="47" width="13" height="13" fill="#1d2733"/><path d="M121 80l14 14M121 94l14 -14" stroke="#1d2733" stroke-width="4"/><g font-size="13"><text x="142" y="94">현재 값</text><text x="84" y="40" text-anchor="end">재구성 값</text></g></svg><p><b class="n">4</b>MSET은 저장한 정상 상태들을 섞어 현재 값을 다시 만든다. 만든 값을 재구성 값이라고 한다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 같은 온도인데 판정이 다르다</h2>
+<p>“다음 관측”을 누르거나 그래프를 눌러 지금 측정한 값을 옮겨 보자.</p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상 자료(원)</span><span>검은 선: 예측값</span><span>옅은 띠: 예측값 ± 3σ</span><span>큰 표시: 지금 측정한 값</span></div></div>
+<div><div class="ctl"><button class="pri" id="next">다음 관측</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="stats"><div class="stat">실제값 y<b id="y"></b></div><div class="stat">예측값 ŷ<b id="yh"></b></div><div class="stat">잔차 r = y − ŷ<b id="r"></b></div></div>
+<p class="note" id="fit"></p></div></div>
+<p class="note">열교환기 모의 자료다. 유량과 주위온도는 일정하다고 두고, 입구온도 하나로 단순화했다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 열교환기의 여섯 시각</h2>
+<p>정상 잔차의 표준편차 σ는 1.5°C다. 임계치는 ±3σ = ±4.5°C다. 시각을 누르면 계산이 나온다.</p>
+<div class="ctl" id="tm"></div>
+<details><summary>더 보기: 임계치의 폭 바꾸기</summary><div class="ctl"><label>잔차 표준편차의 배수 k <input type="range" id="k" min="0.4" max="6" step="0.2" value="3"><output></output></label></div></details>
+<div class="eq" id="eq" style="font-family:inherit;font-size:19px"></div><p class="say" id="say2" aria-live="polite"></p><div id="p2"></div>
+<p class="note">예측값은 강의노트 p.27의 표에 있는 값이다. 노트에 표시된 회귀식으로 다시 계산한 값과는 조금 다르다.</p>
+<details><summary>더 보기: 강의노트 Q07의 계산</summary><p>예측이 80°C, 실제가 74°C이면 잔차는 74 − 80 = −6°C다. −4.5°C보다 작으므로 이상이다.</p></details></section>
+
+<section class="card"><h2>MSET: 정상 상태를 섞어 현재 값 만들기</h2><details open><summary>더 보기: MSET으로 현재 값 다시 만들기</summary>
+<p>MSET은 정상 상태 몇 개를 저장해 둔다. 현재 값과 닮은 정도로 비중을 정해 섞는다. 그래프를 눌러 현재 값을 옮겨 보자.</p>
+<div class="row"><div><div id="p3"></div><div class="legend"><span><i style="background:#0072B2"></i>저장한 정상 상태(원, 번호)</span><span>×: 현재 값</span><span>검은 네모: 재구성 값</span><span>점선: 잔차</span></div></div>
+<div><div class="ctl"><button class="pri" id="mnext">다음 현재 값</button><button id="mreset">처음부터</button></div>
+<div class="ctl"><label>저장한 상태 <select id="mem"><option value="0">두 센서가 함께 변하는 상태 5개</option><option value="1">노트 Q17의 상태 4개</option></select></label></div>
+<p class="say" id="say3" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>센서</th><th class="num">현재</th><th class="num">재구성</th><th class="num">잔차</th></tr></thead><tbody id="mt"></tbody></table></div>
+<p id="mw" class="note"></p></div></div>
+<p class="note">강의노트 Q17과 같은 식을 쓴다. 닮은 정도는 가까우면 1, 멀면 0에 가깝게 계산한다. 비중의 합은 1이고, 일부 비중은 음수가 되기도 한다.</p></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>회귀잔차</th><th>MSET</th></tr></thead><tbody>
+<tr><th>정상에서 배우는 것</th><td>입력과 출력의 관계식</td><td>대표 정상 상태의 모음</td></tr>
+<tr><th>계산하는 값</th><td>정해 둔 출력 하나</td><td>감시하는 센서 전체</td></tr>
+<tr><th>이상을 보는 값</th><td>실제 − 예측</td><td>현재 − 재구성</td></tr>
+<tr><th>주의할 점</th><td>배운 범위 밖에서는 식이 맞지 않을 수 있음</td><td>저장하지 않은 정상 조건도 이상으로 볼 수 있음</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>운전 조건에 따라 정상값이 달라지는 설비에 쓴다.</li><li>잔차의 부호는 방향을 알려 준다. 음수는 실제값이 예측보다 낮다는 뜻이다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 잔차가 음수이면 계산이 잘못된 것이다.<br><span class="right">사실</span> 음수는 방향일 뿐이다. 이상의 크기는 절댓값으로 본다.</li><li><span class="wrong">오해</span> 고장 자료도 함께 넣어 배우면 더 잘 찾는다.<br><span class="right">사실</span> 이 방법은 정상 관계를 배운다. 고장 자료가 섞이면 띠가 넓어져 고장을 놓칠 수 있다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="0"><p>실제 출구온도는 64.3°C, 예측은 72.1°C다. 임계치는 ±4.5°C다. 알맞은 판정은?</p><button>잔차는 −7.8°C이고 이상 후보다.</button><button>잔차는 +7.8°C이고 정상이다.</button><button>잔차가 음수이므로 정상이다.</button><p class="why say">정답은 1번이다. 64.3 − 72.1 = −7.8이다. 절댓값 7.8이 4.5보다 크므로 이상 후보다.</p></div></section>
+
+<script>
+{ // 예제 1: 정상 자료에 최소제곱 직선을 맞춘다
+const g=rng(11),D=range(40,i=>{const x=77+i*.55;return[x,5.33+.72*x+1.5*g.n()]});
+const mx=mean(D.map(d=>d[0])),my=mean(D.map(d=>d[1])),b=sum(D.map(d=>(d[0]-mx)*(d[1]-my)))/sum(D.map(d=>(d[0]-mx)**2)),a=my-b*mx,f=x=>a+b*x,s=Math.sqrt(sum(D.map(d=>(d[1]-f(d[0]))**2))/(D.length-2));
+const E=[[80,63],[95,63],[95,74],[82,71]],pl=new Plot('#p1',{w:600,h:440,x:[76,100],y:[54,84],xlabel:'입구온도(°C)',ylabel:'출구온도(°C)',label:'정상 자료의 회귀선과 3시그마 띠'});
+let k=0,p=E[0];
+function draw(){const h=f(p[0]),r=p[1]-h,bad=Math.abs(r)>3*s;pl.clear().axes();
+ pl.poly([[76,f(76)-3*s],[100,f(100)-3*s],[100,f(100)+3*s],[76,f(76)+3*s]]);pl.line([[76,f(76)],[100,f(100)]],{stroke:C.ink,'stroke-width':3});
+ D.forEach(d=>pl.dot(...d,{r:4.5,'fill-opacity':.6}));pl.line([[p[0],h],p],{stroke:C.orange,'stroke-width':4,'stroke-dasharray':'7 4'});
+ bad?pl.mark(...p,'tri',{s:13,stroke:C.ink,'stroke-width':2}):pl.dot(...p,{r:11,stroke:C.ink,'stroke-width':2.5});
+ $('#y').textContent=fmt(p[1],1)+'°C';$('#yh').textContent=fmt(h,1)+'°C';$('#r').textContent=(r>0?'+':'')+fmt(r,1)+'°C';
+ const w=`입구온도가 ${fmt(p[0],0)}°C이면 출구온도는 약 ${fmt(h,1)}°C로 예측된다. `;
+ $('#say').textContent=w+(bad?`실제값이 예측보다 ${fmt(Math.abs(r),1)}°C ${r<0?'낮아':'높아'} 띠를 벗어났다.`:'실제값이 띠 안에 있어 정상이다.')+(p===E[1]?' 첫 예시와 출구온도는 63°C로 같지만 판정이 다르다.':'')}
+$('#fit').textContent=`정상 자료 40개로 직접 계산한 결과: ŷ = ${fmt(a,1)} + ${fmt(b)} × 입구온도, 잔차의 표준편차 σ = ${fmt(s)}°C`;
+$('#next').onclick=()=>{k=(k+1)%4;p=E[k];draw()};$('#reset').onclick=()=>{k=0;p=E[0];draw()};pl.click((x,y)=>{p=[x,y];draw()});draw()}
+{ // 예제 2: 강의노트 p.27~29의 표
+const N=[['08:00',68.2,68.5],['09:00',70.1,70.8],['10:00',69.5,69.2],['11:00',64.3,72.1],['12:00',62.8,68.9],['13:00',69.8,70]].map(d=>[...d,+(d[1]-d[2]).toFixed(1)]);
+const pl=new Plot('#p2',{w:800,h:300,x:[-.5,5.5],y:[-10,10],ylabel:'잔차(°C)',m:[16,16,34,58],label:'여섯 시각의 잔차와 정상 띠'});let c=3,k=3;
+const bs=N.map((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>{c=i;go()};$('#tm').append(b);return b});
+function go(){const L=+(1.5*k).toFixed(2),out=N.filter(d=>Math.abs(d[3])>L);bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===c));const d=N[c];
+ $('#eq').textContent=`${d[0]}  r = ${fmt(d[1],1)} − ${fmt(d[2],1)} = ${fmt(d[3],1).replace('-','−')}°C → ${Math.abs(d[3])>L?'이상':'정상'} (임계치 ±${fmt(L,1)}°C)`;
+ pl.clear().axes({xt:N.map((d,i)=>[i,d[0]])});pl.rect(-.5,-L,5.5,L,{'fill-opacity':.12});pl.hline(L);pl.hline(-L);pl.hline(0,{stroke:C.gray,'stroke-dasharray':null,'stroke-width':1});
+ pl.line(N.map((d,i)=>[i,d[3]]),{stroke:C.gray});N.forEach((d,i)=>{const o=Math.abs(d[3])>L,q=i===c?{stroke:C.ink,'stroke-width':3}:{};o?pl.mark(i,d[3],'tri',{s:10,...q}):pl.dot(i,d[3],{r:8,...q});pl.text(i,d[3],fmt(d[3],1),{dy:d[3]<-5?-18:-16,'text-anchor':'middle','font-weight':700,stroke:'#fff','stroke-width':4,'paint-order':'stroke'})});
+ $('#say2').textContent=out.length?`임계치가 ±${fmt(L,1)}°C이면 이상은 ${out.length}개다(${out.map(d=>d[0]).join(', ')}).`+(L<.7?' 띠가 너무 좁아 작은 흔들림에도 경보가 난다.':L>=6.1?' 띠가 넓어져 12:00의 변화를 놓쳤다.':''):`임계치가 ±${fmt(L,1)}°C이면 경보가 하나도 없다. 띠가 너무 넓어 큰 변화도 놓쳤다.`}
+slider('#k',v=>{k=v;go()},v=>`${fmt(v,1)} (±${fmt(1.5*v,1)}°C)`)}
+{ // 예제 3: 강의노트 Q17의 MSET 식
+const M=[[[-2,-2],[-1,-1],[0,0],[1,1],[2,2]],[[-1,-1],[-1,1],[1,-1],[1,1]]],E=[[[1.9,-.9],[1.4,1.6],[-1.2,-.6]],[[3,-3],[.8,.7],[2,1.6]]];
+const pl=new Plot('#p3',{w:600,h:500,x:[-3.5,3.5],y:[-3.5,3.5],xlabel:'센서 A(표준화한 값)',ylabel:'센서 B(표준화한 값)',label:'저장한 정상 상태와 현재 값, 재구성 값'});let m=0,k=0,p=E[0][0];
+const K=(a,b)=>Math.exp(-((a[0]-b[0])**2+(a[1]-b[1])**2)/(2*1.44));
+function solve(A,b){const n=b.length;A=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let q=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[q][i]))q=j;[A[i],A[q]]=[A[q],A[i]];for(let j=i+1;j<n;j++){const t=A[j][i]/A[i][i];for(let c=i;c<=n;c++)A[j][c]-=t*A[i][c]}}const x=Array(n);for(let i=n-1;i>=0;i--)x[i]=(A[i][n]-sum(range(n-1-i,j=>A[i][i+1+j]*x[i+1+j])))/A[i][i];return x}
+function draw(){const D=M[m],raw=solve(D.map((a,i)=>D.map((b,j)=>K(a,b)+(i===j?1e-6:0))),D.map(a=>K(a,p))),S=sum(raw)+1e-12,w=raw.map(v=>v/S),h=[0,1].map(j=>sum(w.map((v,i)=>v*D[i][j]))),r=[p[0]-h[0],p[1]-h[1]],d=Math.hypot(...r);
+ pl.clear().axes({nx:7,ny:7});D.forEach((q,i)=>pl.line([q,h],{stroke:C.blue,'stroke-opacity':.35,'stroke-width':clamp(Math.abs(w[i])*10,.5,12)}));pl.line([p,h],{stroke:C.orange,'stroke-width':4,'stroke-dasharray':'7 4'});
+ D.forEach((q,i)=>{pl.dot(...q,{r:12});pl.text(...q,i+1,{dy:5,'text-anchor':'middle',fill:'#fff','font-weight':700,'font-size':14})});pl.mark(...h,'sq',{s:7,fill:C.ink});pl.mark(...p,'x',{s:10,stroke:C.ink,'stroke-width':5});
+ $('#mt').innerHTML=['A','B'].map((n,j)=>`<tr><td>${n}</td><td class="num">${fmt(p[j])}</td><td class="num">${fmt(h[j])}</td><td class="num">${fmt(r[j])}</td></tr>`).join('');
+ $('#mw').textContent='섞는 비중: '+w.map((v,i)=>`${i+1}번 ${fmt(v)}`).join(', ');
+ $('#say3').textContent=`현재 값과 재구성 값의 거리는 ${fmt(d)}이다. `+(d<1?'':'정상 상태를 섞어도 현재 값과 차이가 크다. ')+'정상인지는 정상 자료에서 센서별로 구한 잔차와 비교해 정한다.'}
+$('#mem').onchange=e=>{m=+e.target.value;k=0;p=E[m][0];draw()};$('#mnext').onclick=()=>{k=(k+1)%3;p=E[m][k];draw()};$('#mreset').onclick=()=>{m=k=0;$('#mem').value='0';p=E[0][0];draw()};pl.click((x,y)=>{p=[x,y];draw()});draw()}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="03_3시그마와_중심극한정리.html">3시그마와 중심극한정리</a><a href="08_마할라노비스_거리.html">마할라노비스 거리</a><a href="25_오토인코더.html">오토인코더</a><a href="47_이분산과_자기상관.html">이분산과 자기상관</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

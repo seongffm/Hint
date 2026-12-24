@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XGBoost | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">트리와 앙상블 · 강의노트 p.48, p.50~51</p><h1>XGBoost<small>Extreme Gradient Boosting</small></h1>
+<p class="one">부스팅은 앞 모델의 오차를 줄이도록 다음 모델을 차례로 더하는 방법이다. XGBoost는 여기에 잎 값과 가지 수를 줄이는 기능을 더했다.</p><p class="analogy"><b>비유</b> 한 사람 말만 듣고 계획을 크게 바꾸지 않는다. 여러 사람이 같은 말을 하면 더 많이 고친다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="현재 예측 선과 점 사이의 남은 오차"><path d="M12 62H188" stroke="#1d2733" stroke-width="3"/><g stroke="#8a96a3" stroke-width="2" stroke-dasharray="4 3"><path d="M35 62V88M75 62V80M120 62V42M165 62V20"/></g><g fill="#0072B2"><circle cx="35" cy="90" r="7"/><circle cx="75" cy="82" r="7"/><circle cx="120" cy="40" r="7"/><circle cx="165" cy="18" r="7"/></g><text x="14" y="54" font-size="13">현재 예측</text></svg><p><b class="n">1</b>정답에서 현재 예측을 뺀다. 남은 차이가 잔차다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="트리가 잔차를 두 잎으로 나눈 그림"><g stroke="#1d2733" stroke-width="2"><path d="M100 34L50 70M100 34L150 70"/></g><rect x="62" y="8" width="76" height="28" rx="5" fill="#e8f1f8" stroke="#0072B2"/><rect x="18" y="70" width="64" height="28" rx="5" fill="#fff" stroke="#0072B2"/><rect x="118" y="70" width="64" height="28" rx="5" fill="#fff" stroke="#0072B2"/><g font-size="13" text-anchor="middle"><text x="100" y="27">진동 &lt; 5?</text><text x="50" y="89">잎: 감소</text><text x="150" y="89">잎: 증가</text></g></svg><p><b class="n">2</b>새 트리가 잔차를 나눈다. 트리의 끝 칸을 잎이라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="잎 값이 0 쪽으로 줄어든 막대"><path d="M20 94H180" stroke="#8a96a3" stroke-width="2"/><rect x="42" y="18" width="42" height="76" fill="#8a96a3"/><rect x="116" y="50" width="42" height="44" fill="#0072B2"/><path d="M88 26L112 46" stroke="#1d2733" stroke-width="2"/><path d="M112 46l-9-2 5-7z" fill="#1d2733"/><g font-size="13" text-anchor="middle"><text x="63" y="13">잔차 평균</text><text x="137" y="44">잎 값</text></g></svg><p><b class="n">3</b>잎의 값을 0 쪽으로 줄인다. 줄이는 세기가 λ(람다)다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="이득이 작은 가지를 점선으로 제거한 트리"><path d="M100 28L50 58" stroke="#1d2733" stroke-width="2"/><path d="M100 28L150 58" stroke="#1d2733" stroke-width="2"/><path d="M50 58L26 92M50 58L74 92" stroke="#8a96a3" stroke-width="2" stroke-dasharray="4 4"/><path d="M150 58L126 92M150 58L174 92" stroke="#1d2733" stroke-width="2"/><g fill="#0072B2"><circle cx="100" cy="24" r="10"/><circle cx="50" cy="58" r="10"/><circle cx="150" cy="58" r="10"/><circle cx="126" cy="94" r="10"/><circle cx="174" cy="94" r="10"/></g><g fill="#fff" stroke="#8a96a3" stroke-width="2" stroke-dasharray="3 3"><circle cx="26" cy="94" r="10"/><circle cx="74" cy="94" r="10"/></g></svg><p><b class="n">4</b>이득은 나눴을 때 오차와 잎 값 비용의 합이 줄어드는 양이다. 이득이 γ(감마)보다 작으면 가지를 없앤다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: λ와 γ로 트리를 단순하게</h2>
+<p>λ를 키우면 같은 표본이 담긴 잎의 값은 0에 가까워진다. γ를 키우면 가지가 사라진다.</p>
+<div class="ctl"><label>λ 잎 값을 줄이는 세기 <input type="range" id="lam" min="0" max="10" step="0.5" value="1"><output></output></label>
+<label>γ 가지 하나의 비용 <input type="range" id="gam" min="0" max="35" step="0.5" value="0"><output></output></label>
+<button class="pri" id="cut">가지가 줄 때까지 γ 키우기</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>표본의 잔차</span><span>검은 실선: 잎 값</span><span>가로 점선: 잔차 평균</span><span>세로 점선: 나눈 위치</span></div></div>
+<div><div id="tree"></div><p class="note">가지 칸의 이득은 γ를 뺀 값이다. 점선 칸은 제거된 가지다.</p></div></div>
+<p class="note">트리 한 개만 만들고 깊이는 2단계로 제한했다. λ를 바꾸면 나누는 위치도 다시 계산한다. 이때 일부 점의 잎 값은 커질 수 있다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 표본이 적은 잎은 더 많이 줄어든다</h2>
+<p>현재 예측은 6, 정답은 10이다. 잔차는 10 − 6 = 4다. 한 잎에 이런 표본이 n개 있다.</p>
+<div class="eq" style="font-family:inherit;font-size:18px">잎 값 = 잔차 합 ÷ (표본 수 + λ)</div>
+<div class="ctl"><label>표본 수 n <input type="range" id="n" min="1" max="20" value="1"><output></output></label><label>λ <input type="range" id="l2" min="0" max="10" step="0.5" value="1"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="stats"><div class="stat">잔차 합 = 4 × n<b id="sg"></b></div><div class="stat">표본 수 + λ<b id="sh"></b></div><div class="stat">잎 값<b id="sw"></b></div><div class="stat">학습률 0.1을 곱한 반영량<b id="se"></b></div></div>
+<div id="p2"></div>
+<p class="note">일반식은 w = −G / (H + λ)다. G는 손실 기울기의 합이고, H는 2차 기울기(기울기가 변하는 정도)의 합이다. 손실이 ½(정답 − 예측)²이면 −G는 잔차 합, H는 표본 수와 같다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>기본 Gradient Boosting</th><th>XGBoost</th></tr></thead><tbody>
+<tr><th>트리를 만들 때 쓰는 정보</th><td>기울기(1차)</td><td>기울기(1차)와 2차 기울기</td></tr>
+<tr><th>제곱오차의 잎 값</th><td>잔차 평균</td><td>잔차 합 ÷ (표본 수 + λ)</td></tr>
+<tr><th>가지를 만드는 기준</th><td>오차가 줄어드는 양</td><td>λ를 반영한 이득에서 γ를 뺀 값</td></tr>
+<tr><th>트리를 더하는 방법</th><td>학습률을 곱해 차례로 더함</td><td>학습률을 곱해 차례로 더함</td></tr></tbody></table></div>
+<details><summary>더 보기: 이득을 계산하는 식</summary><div class="eq" style="font-family:inherit;font-size:18px">이득 = ½ [ G<sub>왼</sub>²/(H<sub>왼</sub>+λ) + G<sub>오</sub>²/(H<sub>오</sub>+λ) − G²/(H+λ) ] − γ</div>
+<p class="note">“왼”과 “오”는 나눈 뒤의 왼쪽과 오른쪽이다. 위 예제의 이득도 이 식으로 계산했다. XGBoost 프로그램은 이득을 다른 배율로 계산할 수 있어, 같은 γ를 넣어도 결과가 다를 수 있다. γ의 기본값은 0이다.</p></details></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>진동 특성표로 고장 종류를 나누거나 마모량을 예측할 때 쓴다.</li><li>고장 표본이 몇 개뿐인 잎이 생기기 쉽다. λ는 그런 잎의 값을 작게 만든다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> λ와 γ는 클수록 좋다.<br><span class="right">사실</span> 너무 크면 필요한 가지도 사라진다. 검증자료(설정을 고를 때 쓰는 자료)로 값을 정한다.</li><li><span class="wrong">오해</span> H는 언제나 표본 수다.<br><span class="right">사실</span> ½을 곱한 제곱오차에서 그렇다. 분류 손실에서는 예측 확률에 따라 달라진다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>γ를 빼기 전 이득이 3이고 γ가 5이다. 이 가지는 어떻게 될까? 아래에 다른 가지는 없다.</p><button>가지를 만들고 잎 값을 5로 정한다.</button><button>가지를 만들고 학습률을 줄인다.</button><button>가지를 만들지 않는다.</button><p class="why say">정답은 3번이다. 3 − 5 = −2로 이득이 0보다 작다. 나누는 효과가 비용보다 작으므로 가지를 두지 않는다.</p></div></section>
+
+<script>
+{ // 예제 1: 깊이 2 트리, 정확 탐색 후 아래쪽부터 가지 제거
+const Y=[3,2,3,5,5,7,7,8,10,11],R=Y.map(y=>y-6),N=R.length;let lam=1,gam=0;
+const pl=new Plot('#p1',{w:600,h:400,x:[.5,10.5],y:[-5,6],xlabel:'진동 크기',ylabel:'잔차(정답 − 현재 예측 6)',label:'진동 크기별 잔차와 새 트리의 잎 값'});
+const sv=el('svg',{viewBox:'0 0 400 300',class:'plot',role:'img','aria-label':'이득과 잎 값이 적힌 트리'},$('#tree'));
+const S=(a,b)=>sum(R.slice(a,b)),sc=(a,b)=>S(a,b)**2/(b-a+lam||1);
+function build(a,b,d){const t={a,b,d,w:S(a,b)/(b-a+lam),m:S(a,b)/(b-a),raw:-1e9};
+ if(d<2&&b-a>1){for(let i=a+1;i<b;i++){const g=.5*(sc(a,i)+sc(i,b)-sc(a,b));if(g>t.raw+1e-9){t.raw=g;t.i=i}}t.L=build(a,t.i,d+1);t.R=build(t.i,b,d+1);t.keep=t.L.keep||t.R.keep||t.raw-gam>1e-9}return t}
+const nodes=t=>t.L?[t,...nodes(t.L),...nodes(t.R)]:[t],leaves=t=>t.keep?[...leaves(t.L),...leaves(t.R)]:[t];
+function box(x,y,a,b,o){const g=el('g',{opacity:o.off?.55:1},sv);el('rect',{x:x-46,y,width:92,height:46,rx:6,fill:o.fill,stroke:o.off?C.gray:C.blue,'stroke-width':o.off?1.5:2,'stroke-dasharray':o.off?'5 4':null},g);el('text',{x,y:y+(b?19:28),'text-anchor':'middle','font-size':14,fill:C.ink,text:a},g);if(b)el('text',{x,y:y+38,'text-anchor':'middle','font-size':14,'font-weight':700,fill:C.ink,text:b},g)}
+function tree(t,x,alive){const y=14+t.d*110;if(t.L){const dx=t.d?50:100;for(const[c,s,n]of[[t.L,-1,'예'],[t.R,1,'아니요']]){const on=alive&&t.keep;el('path',{d:`M${x},${y+46}L${x+s*dx},${y+110}`,stroke:on?C.ink:C.gray,'stroke-width':on?2:1.5,'stroke-dasharray':on?null:'5 4'},sv);if(!t.d)el('text',{x:x+s*66,y:y+72,'text-anchor':s<0?'end':'start','font-size':13,fill:C.ink,text:n},sv);tree(c,x+s*dx,on)}}
+ if(!alive)box(x,y,'제거','',{off:1,fill:'#fff'});else if(t.keep)box(x,y,`진동 < ${t.i+.5}?`,`이득 ${g1(t.raw-gam)}`,{fill:C.soft});else box(x,y,'잎 값',fmt(t.w),{fill:'#fff'})}
+let T;const g1=v=>v>0&&v<.05?String(+v.toPrecision(2)):fmt(v,1); // 작은 양수가 0.0으로 보이지 않게 한다
+function go(){T=build(0,N,0);const lv=leaves(T),k=lv.length-1,all=nodes(T).filter(t=>t.L).length;
+ pl.clear().axes({xt:range(10,i=>i+1)});pl.hline(0,{stroke:C.gray,'stroke-width':1.5,'stroke-dasharray':null});
+ lv.forEach((t,i)=>{const x=[t.a+.5,t.b+.5];if(i)pl.vline(x[0],{stroke:C.gray,'stroke-width':1.5});pl.line(x.map(v=>[v,t.m]),{stroke:C.gray,'stroke-dasharray':'5 4'});pl.line(x.map(v=>[v,t.w]),{stroke:C.ink,'stroke-width':5})});
+ R.forEach((r,i)=>pl.dot(i+1,r,{r:7}));
+ sv.replaceChildren();tree(T,200,true);
+ const e=lv.at(-1);$('#say').textContent=(k===0?'나눠도 이득이 0보다 크지 않다. 가지를 만들지 않아 모든 표본이 같은 잎 값을 받는다. ':k===all?`가지 ${all}개를 모두 유지한다. `:`가지 ${all}개 중 ${k}개만 남았다. `)+(lam===0?'λ가 0이므로 잎 값은 잔차 평균과 같다.':`${k?'맨 오른쪽 잎':'전체'}의 잔차 평균은 ${fmt(e.m)}이고, λ를 반영한 잎 값은 ${fmt(e.w)}이다.`);
+ $('#cut').disabled=k===0}
+const a=slider('#lam',v=>{lam=v;go()},v=>fmt(v,1)),b=slider('#gam',v=>{gam=v;go()},v=>fmt(v,1));
+const set=(s,v)=>{s.value=v;s.dispatchEvent(new Event('input'))};
+$('#cut').onclick=()=>{const k=leaves(T).length;let v=gam;while(leaves(T).length===k&&v<35){v+=.5;gam=v;T=build(0,N,0)}set(b,v)};
+$('#reset').onclick=()=>{set(a,1);set(b,0)}}
+{ // 예제 2: 강의노트 p.50의 예측 6, 정답 10
+let n=1,l=1;const pl=new Plot('#p2',{w:700,h:270,x:[0,20],y:[0,4.5],xlabel:'잎에 들어온 표본 수 n',ylabel:'잎 값',label:'표본 수에 따른 잎 값 곡선'});
+function go(){const w=4*n/(n+l);$('#sg').textContent=4*n;$('#sh').textContent=fmt(n+l,1);$('#sw').textContent=fmt(w);$('#se').textContent=fmt(w*.1,3);
+ pl.clear().axes({nx:10});pl.hline(4,{stroke:C.gray});pl.text(20,4,'잔차 평균 4',{dy:-6,'text-anchor':'end'});pl.line(range(191,i=>{const v=1+i/10;return[v,4*v/(v+l)]}));pl.dot(n,w,{r:9,fill:C.ink});
+ $('#say2').textContent=l===0?'λ가 0이면 잎 값은 4다. 학습률 0.1을 곱하면 0.4만 반영한다.':`표본 ${n}개일 때 잎 값은 4에서 ${fmt(w)}로 줄었다. `+(w<3?'근거가 되는 표본이 적어 많이 줄었다.':'표본 수가 λ에 비해 많아 적게 줄었다.')}
+slider('#n',v=>{n=v;go()});slider('#l2',v=>{l=v;go()},v=>fmt(v,1))}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="13_결정트리.html">결정트리</a><a href="16_Gradient_Boosting.html">Gradient Boosting</a><a href="18_LightGBM.html">LightGBM</a><a href="19_CatBoost.html">CatBoost</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

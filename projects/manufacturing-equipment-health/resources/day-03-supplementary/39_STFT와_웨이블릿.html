@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STFT와 웨이블릿 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">특성 추출 · 강의노트 p.20, p.53</p><h1>STFT와 웨이블릿<small>Short-Time Fourier Transform, Wavelet Transform</small></h1>
+<p class="one">어떤 빠르기의 떨림이 언제 나타났는지를 한 장의 그림으로 보여 주는 두 가지 방법이다.</p><p class="analogy"><b>비유</b> 악보에는 어떤 음을 언제 치는지가 함께 적혀 있다. 곡에 나온 음의 목록만으로는 순서를 알 수 없다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점점 빨라지는 파형과 짧은 창"><rect x="64" y="12" width="46" height="76" fill="#E69F00" opacity=".25" stroke="#1d2733" stroke-width="2"/><path d="M8 50q12-56 24 0t24 0 20 0 18 0 16 0 14 0 12 0 11 0 10 0 10 0 9 0 8 0 8 0" fill="none" stroke="#0072B2" stroke-width="2.5"/><path d="M118 98h34M146 92l8 6-8 6" fill="none" stroke="#1d2733" stroke-width="2"/><text x="87" y="104" font-size="13" text-anchor="middle">창</text></svg><p><b class="n">1</b>창은 한 번에 분석하는 짧은 시간 구간이다. 창을 옆으로 옮겨 간다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="시간과 주파수를 두 축으로 둔 그림"><path d="M34 8V88H192" fill="none" stroke="#8a96a3" stroke-width="2"/><path d="M36 74C90 70 130 46 188 24" stroke="#0072B2" stroke-width="11" fill="none" opacity=".8"/><g font-size="13"><text x="112" y="104" text-anchor="middle">시간</text><text x="20" y="48" text-anchor="middle" transform="rotate(-90 20 48)">주파수</text></g></svg><p><b class="n">2</b>STFT는 창마다 주파수를 구해 시간 순서로 늘어놓는다. 색이 진할수록 떨림이 크다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="긴 창은 칸이 가로로 길고 짧은 창은 칸이 세로로 길다"><g fill="#e8f1f8" stroke="#0072B2" stroke-width="1.5"><rect x="24" y="20" width="39" height="11"/><rect x="63" y="20" width="39" height="11"/><rect x="24" y="31" width="39" height="11"/><rect x="63" y="31" width="39" height="11"/><rect x="24" y="42" width="39" height="11"/><rect x="63" y="42" width="39" height="11"/><rect x="24" y="53" width="39" height="11"/><rect x="63" y="53" width="39" height="11"/><rect x="24" y="64" width="39" height="11"/><rect x="63" y="64" width="39" height="11"/><rect x="24" y="75" width="39" height="11"/><rect x="63" y="75" width="39" height="11"/><rect x="116" y="20" width="13" height="33"/><rect x="129" y="20" width="13" height="33"/><rect x="142" y="20" width="13" height="33"/><rect x="155" y="20" width="13" height="33"/><rect x="168" y="20" width="13" height="33"/><rect x="181" y="20" width="13" height="33"/><rect x="116" y="53" width="13" height="33"/><rect x="129" y="53" width="13" height="33"/><rect x="142" y="53" width="13" height="33"/><rect x="155" y="53" width="13" height="33"/><rect x="168" y="53" width="13" height="33"/><rect x="181" y="53" width="13" height="33"/></g><g font-size="13"><text x="63" y="14" text-anchor="middle">긴 창</text><text x="155" y="14" text-anchor="middle">짧은 창</text><text x="109" y="104" text-anchor="middle">시간</text><text x="12" y="50" text-anchor="middle" transform="rotate(-90 12 50)">주파수</text></g></svg><p><b class="n">3</b>칸의 가로는 구분할 수 있는 시간 폭, 세로는 주파수 폭이다. 창이 길면 주파수가 선명하고 시각은 흐려진다. 짧으면 반대다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="웨이블릿은 높은 주파수의 칸이 가로로 좁고 낮은 주파수의 칸이 가로로 길다"><g fill="#f3ecf6" stroke="#8a4f9e" stroke-width="1.5"><rect x="28" y="12" width="20" height="40"/><rect x="48" y="12" width="20" height="40"/><rect x="68" y="12" width="20" height="40"/><rect x="88" y="12" width="20" height="40"/><rect x="108" y="12" width="20" height="40"/><rect x="128" y="12" width="20" height="40"/><rect x="148" y="12" width="20" height="40"/><rect x="168" y="12" width="20" height="40"/><rect x="28" y="52" width="40" height="20"/><rect x="68" y="52" width="40" height="20"/><rect x="108" y="52" width="40" height="20"/><rect x="148" y="52" width="40" height="20"/><rect x="28" y="72" width="80" height="10"/><rect x="108" y="72" width="80" height="10"/></g><g font-size="13"><text x="108" y="104" text-anchor="middle">시간</text><text x="12" y="50" text-anchor="middle" transform="rotate(-90 12 50)">주파수</text></g></svg><p><b class="n">4</b>웨이블릿은 짧은 물결 모양이다. 높은 주파수는 짧게, 낮은 주파수는 길게 본다.</p></div>
+</div>
+<p>STFT는 Short-Time Fourier Transform(단시간 푸리에 변환)의 약자다. 주파수는 1초에 떨리는 횟수이고 단위는 Hz다.</p></section>
+
+<section class="card try"><h2>직접 해보기: 창 길이를 바꾸면 무엇이 선명해질까</h2>
+<p>창 길이를 바꿔 보자. 왼쪽 그림에서 아래쪽 띠의 두께와 두 충격이 나뉘어 보이는지를 본다. 오른쪽 웨이블릿 그림은 비교용이라 창 길이를 바꿔도 달라지지 않는다.</p>
+<div class="ctl"><label>STFT 창 길이 <input type="range" id="w" min="5" max="8" value="6"><output></output></label><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div id="p0"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:4px 14px"><div><h3>STFT (창 폭이 일정)</h3><div id="p1"></div></div><div><h3>웨이블릿 (주파수마다 폭이 다름)</h3><div id="p2"></div></div></div>
+<div class="legend"><span>진한 색: 떨림이 크다</span><span>▼ 충격이 생긴 시각(0.50초, 0.58초)</span></div>
+<div class="tw"><table><thead><tr><th>방법</th><th class="num">0.25초에서 띠의 두께</th><th class="num">충격 하나의 시간 폭</th><th>두 충격</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">1초 동안 40 Hz에서 60 Hz로 빨라지는 떨림에, 160 Hz로 떨리는 짧은 충격 두 개를 섞었다. 띠의 두께는 0.25초에서 주파수 방향으로 쟀다. 충격의 시간 폭은 첫 충격만 따로 두고 160 Hz에서 쟀다. 둘 다 진폭이 최댓값의 절반이 되는 두 지점 사이의 거리다. 그림에서는 진폭 1 이상을 같은 색으로 칠했다. 웨이블릿은 모를레(Morlet) 모양을 썼다. 신호 바깥은 0으로 채웠다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 값 8개를 단계별로 나누기</h2>
+<p>웨이블릿은 신호를 빠른 변화와 느린 변화로 나눈다. 나눈 단계를 수준이라고 하고, 각 변화의 크기를 세부 계수라고 한다. 세부 1은 이웃한 두 값의 빠른 변화다. 세부 3은 앞 절반과 뒤 절반의 느린 변화다.</p>
+<p>신호를 골라 어느 수준의 에너지가 큰지 보자. 에너지는 계수를 제곱해 더한 것이다.</p>
+<div class="ctl" id="cs"></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="row"><div class="tw"><table><thead><tr><th>수준</th><th>보는 변화</th><th>계수</th><th class="num">에너지</th></tr></thead><tbody id="t2"></tbody></table></div><div id="p3"></div></div>
+<p class="note">DWT(Discrete Wavelet Transform, 이산 웨이블릿 변환)의 가장 간단한 형태인 하르(Haar) 방식이다. 이웃한 두 값의 차이를 √2로 나누면 세부 계수다. 합을 √2로 나눈 값은 다음 수준으로 넘긴다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>전체 FFT</th><th>STFT</th><th>웨이블릿</th></tr></thead><tbody>
+<tr><th>시각을 보여 주는가</th><td>바로 보이지 않음</td><td>보임</td><td>보임</td></tr>
+<tr><th>분석하는 시간 폭</th><td>신호 전체</td><td>모든 주파수에서 같음</td><td>높은 주파수일수록 짧음</td></tr>
+<tr><th>정할 것</th><td>분석 구간</td><td>창 길이, 창 모양, 겹침</td><td>웨이블릿 종류, 수준 또는 규모</td></tr>
+<tr><th>자주 쓰는 특성</th><td>봉우리 주파수, 대역 에너지</td><td>시간별 대역 에너지</td><td>수준별 에너지</td></tr></tbody></table></div>
+<p class="note">웨이블릿 결과를 시간과 규모(또는 환산한 주파수) 축에 색으로 그린 그림을 스케일로그램(scalogram)이라고 한다. 규모는 웨이블릿을 늘린 정도다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>회전 속도가 변하는 동안 주파수가 옮겨 가는 길을 살핀다.</li><li>시간-주파수 그림을 2D-CNN 같은 모델의 입력으로 쓸 수 있다. 다른 모델을 써도 된다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 창을 잘 고르면 시간과 주파수를 모두 원하는 만큼 선명하게 볼 수 있다.<br><span class="right">사실</span> 둘을 동시에 끝없이 선명하게 할 수는 없다. 찾으려는 현상에 맞춰 고른다.</li><li><span class="wrong">오해</span> 색이 더 진한 그림이 더 큰 진동이다.<br><span class="right">사실</span> 그림마다 색의 범위가 다를 수 있다. 같은 범위로 맞춘 뒤 비교한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>아주 가까운 두 충격이 각각 언제 생겼는지 STFT로 구분하고 싶다. 먼저 무엇을 해볼까?</p><button>창을 더 길게 한다.</button><button>창을 더 짧게 한다.</button><button>신호 전체를 한 번에 FFT한다.</button><p class="why say">정답은 2번이다. 창이 짧으면 시각이 선명해져 두 충격을 나누기 쉽다. 대신 주파수는 흐려진다.</p></div></section>
+
+<script>
+{ // 예제 1: 1초, 1,000개. 한(Hann) 창 STFT와 모를레 웨이블릿을 직접 계산한다. 진폭 1인 사인파가 두 그림에서 모두 1이 되도록 맞췄다.
+const N=1000,HIT=[.5,.58],x=range(N,i=>{const t=i/N;let v=Math.sin(2*Math.PI*(40*t+10*t*t));for(const h of HIT)if(t>=h)v+=5*Math.exp(-(t-h)/.005)*Math.sin(2*Math.PI*160*(t-h));return v});
+// 중심 c(표본), 주파수 f에서 가중치 g를 곱한 푸리에 합의 크기
+function mag(c,f,g,R){const a=2*Math.PI*f/N,ca=Math.cos(a),sa=Math.sin(a);let co=Math.cos(-a*R),si=Math.sin(-a*R),re=0,im=0;for(let k=-R;k<=R;k++){const i=c+k;if(i>=0&&i<N){const v=x[i]*g[k+R];re+=v*co;im-=v*si}const q=co*ca-si*sa;si=si*ca+co*sa;co=q}return 2*Math.hypot(re,im)}
+const norm=g=>{const s=sum(g);return g.map(v=>v/s)};
+const stft=L=>{const R=L/2,g=norm(range(2*R+1,i=>.5-.5*Math.cos(Math.PI*i/R)));return(c,f)=>mag(c,f,g,R)};
+const cache={},cwt=(c,f)=>{const s=6/(2*Math.PI*f)*N,R=Math.ceil(3.5*s),g=cache[f]||(cache[f]=norm(range(2*R+1,i=>Math.exp(-((i-R)**2)/(2*s*s)))));return mag(c,f,g,R)};
+const F0=10,F1=250,NF=60,NT=100,cv=document.createElement('canvas');cv.width=NT;cv.height=NF;
+const o={w:470,h:300,x:[0,1],y:[F0,F1],m:[20,14,48,58],xlabel:'시간 (s)',ylabel:'주파수 (Hz)'},p0=new Plot('#p0',{w:960,h:170,x:[0,1],y:[-6,6],m:[10,14,46,58],xlabel:'시간 (s)',ylabel:'진동',label:'분석할 신호'}),p1=new Plot('#p1',{...o,label:'STFT 시간-주파수 그림'}),p2=new Plot('#p2',{...o,label:'웨이블릿 시간-주파수 그림'});
+p0.axes({nx:10,ny:3});p0.line(x.map((v,i)=>[i/N,v]),{'stroke-width':1.6});
+function heat(p,fn){const c=cv.getContext('2d'),im=c.createImageData(NT,NF),A=[255,255,255],M=[86,160,205],Z=[8,38,74];
+ for(let j=0;j<NF;j++)for(let i=0;i<NT;i++){const v=clamp(fn(Math.round((i+.5)/NT*N),F1-(j+.5)/NF*(F1-F0)),0,1),u=v<.5?v*2:v*2-1,a=v<.5?A:M,b=v<.5?M:Z,q=4*(j*NT+i);for(let k=0;k<3;k++)im.data[q+k]=a[k]+(b[k]-a[k])*u;im.data[q+3]=255}
+ c.putImageData(im,0,0);p.clear().axes({nx:5,yt:[50,100,150,200,250],grid:false});el('image',{href:cv.toDataURL(),x:p.X(0),y:p.Y(F1),width:p.X(1)-p.X(0),height:p.Y(F0)-p.Y(F1),preserveAspectRatio:'none'},p.g);
+ for(const h of HIT)el('path',{d:`M${p.X(h)-6},6h12l-6,10Z`,fill:C.orange},p.svg)}
+// 최댓값의 절반을 지나는 두 위치 사이의 폭. 절반을 사이에 둔 두 표본을 직선으로 이어 위치를 구한다
+const wide=(f,a,b,d,c)=>{let k=c;for(let q=a;q<=b;q+=d)if(f(q)>f(k))k=q;const h=f(k)/2;let l=k,r=k;while(l>a&&f(l)>=h)l-=d;while(r<b&&f(r)>=h)r+=d;const cut=(p,q)=>f(p)<h?p+(q-p)*(h-f(p))/(f(q)-f(p)):p;return cut(r,r-d)-cut(l,l+d)};
+// 띠 두께는 충격에서 먼 0.25초에서, 충격의 폭은 0.5초 충격 하나만 있는 신호로 잰다
+function measure(fn){const band=wide(f=>fn(250,f),2,120,1,45),keep=x.slice();for(let i=0;i<N;i++){const t=i/N;x[i]=t>=.5?5*Math.exp(-(t-.5)/.005)*Math.sin(2*Math.PI*160*(t-.5)):0}const w=wide(c=>fn(c,160),300,700,1,500);keep.forEach((v,i)=>x[i]=v);
+ const v=range(141,i=>fn(470+i,160)),a=Math.max(...v.slice(10,60)),b=Math.max(...v.slice(80,130)),m=Math.min(...v.slice(35,110));return{band,w,sep:m<.7*Math.min(a,b)}}
+heat(p2,cwt);const W=measure(cwt);
+const row=(n,q)=>`<tr><th>${n}</th><td class="num">약 ${fmt(q.band,1)} Hz</td><td class="num">약 ${fmt(q.w,1)} ms</td><td>${q.sep?'둘로 나뉘어 보임':'하나로 붙어 보임'}</td></tr>`;
+const sl=slider('#w',e=>{const L=2**e,fn=stft(L);heat(p1,fn);const q=measure(fn);$('#tb').innerHTML=row(`STFT, 창 ${L} ms`,q)+row('웨이블릿',W);
+ $('#say').textContent=`창이 ${L} ms다. 띠의 두께는 약 ${fmt(q.band,1)} Hz이고 `+(q.sep?'두 충격은 나뉘어 보인다. ':'두 충격은 하나로 붙어 보인다. ')+(e===5?'시각은 선명하지만 주파수가 흐리다.':e===8?'주파수는 선명하지만 시각이 흐리다.':'창을 더 줄이면 띠가 두꺼워지고, 늘리면 충격이 옆으로 퍼진다.')},e=>2**e+' ms');
+$('#reset').onclick=()=>{sl.value=6;sl.dispatchEvent(new Event('input'))}}
+{ // 예제 2: 정규직교 하르 DWT 3수준
+const S=[['충격 하나',[2,2,2,2,2,8,2,2]],['빠르게 번갈아 변함',[1,5,1,5,1,5,1,5]],['뒤쪽이 커짐',[2,2,2,2,6,6,6,6]],['변화 없음',[4,4,4,4,4,4,4,4]]];
+const pl=new Plot('#p3',{w:420,h:270,x:[0,4],m:[22,10,34,46],label:'수준별 에너지 막대그래프'}),n=v=>fmt(v,2).replace(/\.?0+$/,'');
+const bs=S.map((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>go(i);$('#cs').append(b);return b});
+function go(i){const x=S[i][1],D=[];let a=x;while(a.length>1){const h=a.length/2;D.push(range(h,k=>(a[2*k]-a[2*k+1])/Math.SQRT2));a=range(h,k=>(a[2*k]+a[2*k+1])/Math.SQRT2)}
+ const E=[...D,a].map(c=>sum(c.map(v=>v*v))),T=sum(x.map(v=>v*v)),nm=['세부 1','세부 2','세부 3','평균 성분'],see=['이웃한 값의 차이','2개씩 묶은 차이','4개씩 묶은 차이','남은 전체 크기'];
+ bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('#t2').innerHTML=`<tr><td colspan="4">신호: ${x.join(', ')}</td></tr>`+[...D,a].map((c,j)=>`<tr><th>${nm[j]}</th><td>${see[j]}</td><td>${c.map(n).join(', ')}</td><td class="num">${n(E[j])}</td></tr>`).join('');
+ pl.y=[0,Math.max(...E)*1.15];pl.clear().axes({xt:nm.map((q,j)=>[j+.5,q])});E.forEach((v,j)=>{pl.rect(j+.2,0,j+.8,v,{fill:j<3?C.purple:C.gray});pl.text(j+.5,v,n(v),{dy:-5,'text-anchor':'middle','font-weight':700})});
+ $('#say2').textContent=['충격이 있는 곳의 세부 계수가 커졌다. 세 수준 가운데 가장 빠른 변화를 보는 세부 1이 가장 크다.','이웃한 값이 계속 달라 세부 1만 크다. 더 느린 변화를 보는 세부 2와 3은 0이다.','앞 절반과 뒤 절반의 차이라서 세부 3만 크다. 이웃한 값의 차이는 이 나눔에서 모두 0이다.','변화가 없어 세부 에너지가 모두 0이다. 에너지는 평균 성분에만 있다.'][i]+` 네 에너지의 합은 원래 신호의 에너지와 같다(${n(T)}).`}
+go(0)}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="07_주파수와_포락선_특성.html">주파수와 포락선 특성</a><a href="22_2D-CNN.html">2D-CNN</a><a href="40_결함주파수와_order_분석.html">결함주파수와 order 분석</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [AI 기반 제조 데이터 분석](./projects/ai-manufacturing-data/README.md) | 제조 데이터 분석 실습 노트북과 웹 애플리케이션 | `projects/ai-manufacturing-data/` |
 | [품질관리기법 및 신뢰성분석 기초](./projects/quality-management-reliability/README.md) | 품질관리·공정관리·수명분석 실습 자료와 실습 패키지 | `projects/quality-management-reliability/` |
-| [제조 장비 건전성 관리(PHM) 입문](./projects/manufacturing-equipment-health/README.md) | 신호처리, 이상탐지·상태진단, 예지보전 실습 | `projects/manufacturing-equipment-health/` |
+| [제조 장비 건전성 관리(PHM) 입문](./projects/manufacturing-equipment-health/README.md) | 신호처리, 이상탐지·상태진단, 예지보전 실습과 3일차 인터랙티브 보조자료 | `projects/manufacturing-equipment-health/` |
 | [취준 루틴](./projects/chwijun-routine/README.md) | 취업 준비 기록과 알림 서비스 | `projects/chwijun-routine/` |
 
 ## 학습 문서

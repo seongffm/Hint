@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradient Boosting | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">트리와 앙상블 · 강의노트 p.48, p.50, Q12</p><h1>Gradient Boosting<small>그래디언트 부스팅</small></h1>
+<p class="one">지금 예측에서 부족한 부분을 다음 모델이 배우고, 그 결과를 조금씩 더해 가는 방법이다.</p><p class="analogy"><b>비유</b> 과녁을 빗나간 만큼 조준을 조금 고쳐 다시 쏜다. 이 과정을 여러 번 되풀이한다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점 네 개와 평균을 나타내는 가로선"><path d="M10 55H190" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="30" cy="88" r="6"/><circle cx="75" cy="78" r="6"/><circle cx="125" cy="32" r="6"/><circle cx="170" cy="22" r="6"/></g><text x="12" y="47" font-size="13">평균</text></svg><p><b class="n">1</b>처음에는 모든 점을 평균값 하나로 예측한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점과 예측선 사이의 남은 오차"><path d="M10 55H190" stroke="#1d2733" stroke-width="3"/><g stroke="#8a4f9e" stroke-width="5"><path d="M30 57V82M75 57V72M125 53V38M170 53V28"/></g><g fill="#0072B2"><circle cx="30" cy="88" r="6"/><circle cx="75" cy="78" r="6"/><circle cx="125" cy="32" r="6"/><circle cx="170" cy="22" r="6"/></g></svg><p><b class="n">2</b>정답에서 예측을 뺀다. 이 값이 남은 오차, 즉 잔차다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="잔차에 맞춘 한 계단 모델"><path d="M10 55H190" stroke="#d9e0e7" stroke-width="2"/><g stroke="#8a4f9e" stroke-width="5"><path d="M30 57V88M75 57V78M125 53V32M170 53V22"/></g><path d="M10 82H100V27H190" fill="none" stroke="#00805c" stroke-width="4"/><text x="12" y="20" font-size="13">잔차를 배운 모델</text></svg><p><b class="n">3</b>다음 모델은 잔차를 배운다. 틀린 정도를 제곱오차로 잴 때의 방법이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="예측선이 점 쪽으로 조금 움직인 그림"><path d="M10 55H190" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><path d="M10 67H100V43H190" fill="none" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="30" cy="88" r="6"/><circle cx="75" cy="78" r="6"/><circle cx="125" cy="32" r="6"/><circle cx="170" cy="22" r="6"/></g></svg><p><b class="n">4</b>모델의 출력을 일부만 더한다. 2~4를 되풀이한다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 모델을 더하면 평균제곱오차가 줄어든다</h2>
+<p>“모델 1개 더하기”를 눌러 보자. 검은 예측선이 점들의 모양을 따라간다.</p>
+<div class="ctl"><button class="pri" id="add">모델 1개 더하기</button><button id="add10">10개 더하기</button><button id="reset">처음부터</button><label>학습률 η <input type="range" id="eta" min="0.1" max="1" step="0.1" value="0.3"><output></output></label></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div id="p2"></div></div>
+<div><div class="stats"><div class="stat">더한 모델<b id="n"></b></div><div class="stat">평균제곱오차<b id="mse"></b></div></div>
+<div class="legend"><span><i style="background:#0072B2"></i>측정값</span><span><i style="background:#1d2733"></i>현재 예측</span><span><i style="background:#8a4f9e"></i>잔차</span><span><i style="background:#00805c"></i>다음에 더할 모델</span></div>
+<p class="note">다음 모델은 질문을 하나만 하는 작은 트리다. 이를 그루터기(stump)라고 한다. 잔차의 제곱합이 가장 작아지는 위치를 화면에서 직접 계산한다.</p>
+<p class="note">학습률 η(에타)는 다음 모델의 출력을 더하는 비율이다. 평균제곱오차는 잔차를 제곱해 평균한 값이다.</p>
+<p class="note">모델을 더할 때 잔차가 커지는 점도 있다. 그래도 전체 평균제곱오차는 줄어든다.</p></div></div></section>
+
+<section class="card"><h2>작은 숫자 예제: 6에서 10으로 다가가기</h2>
+<p>정답 y는 10이고 처음 예측은 6이다. 다음 모델이 잔차를 정확히 배웠다고 가정한다.</p>
+<div class="eq" style="font-family:inherit;font-size:19px">새 예측 = 현재 예측 + η × 잔차</div>
+<div class="ctl"><button class="pri" id="step">한 번 더 고치기</button><button id="r2">처음부터</button><label>학습률 η <input type="range" id="eta2" min="0.1" max="1" step="0.1" value="0.1"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="row"><div id="p3"></div><div class="tw"><table><thead><tr><th>횟수</th><th class="num">현재 예측</th><th class="num">잔차</th><th class="num">새 예측</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>AdaBoost</th><th>Gradient Boosting</th></tr></thead><tbody>
+<tr><th>학습 순서</th><td>차례로</td><td>차례로</td></tr>
+<tr><th>단계마다 바뀌는 것</th><td>표본의 비중</td><td>다음 모델이 배울 목표값</td></tr>
+<tr><th>결과 합치기</th><td>투표권을 반영한 투표</td><td>학습률을 곱해 더하기</td></tr></tbody></table></div>
+<h3>다음 모델이 배우는 값은 손실에 따라 다르다</h3>
+<p>손실은 예측이 틀린 정도를 나타내는 값이다. 예측을 어느 쪽으로 고쳐야 손실이 줄어드는지 나타낸 값을 음의 기울기라고 한다.</p>
+<div class="tw"><table><thead><tr><th>손실</th><th>음의 기울기</th><th>y=10, 예측 6일 때</th></tr></thead><tbody>
+<tr><th>제곱오차 ½(y−예측)²</th><td>y − 예측 (잔차와 같음)</td><td>4</td></tr>
+<tr><th>절대오차 |y−예측|</th><td>잔차의 부호 (잔차가 0이 아닐 때)</td><td>+1</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>진동, 온도 같은 특성으로 마모량이나 남은 수명을 예측할 때 쓸 수 있다.</li><li>학습률과 모델 개수는 검증자료(설정을 고를 때 쓰는 자료)로 정한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 음의 기울기는 언제나 잔차와 같다.<br><span class="right">사실</span> 제곱오차를 쓸 때의 이야기다. 손실이 바뀌면 배우는 값도 바뀐다.</li><li><span class="wrong">오해</span> 학습자료의 오차가 0에 가까우면 좋은 모델이다.<br><span class="right">사실</span> 측정 잡음까지 따라간 모델일 수 있다. 검증자료의 오차를 함께 본다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>제곱오차를 쓴다. 정답은 10, 현재 예측은 6, 학습률은 0.1이다. 다음 모델이 배울 값은?</p><button>10</button><button>0.4</button><button>4</button><p class="why say">정답은 3번이다. 다음 모델은 잔차 10−6=4를 배운다. 0.4는 학습률을 곱해 실제로 더하는 양이다.</p></div></section>
+
+<script>
+{ // 숫자 뒤 조사
+const ro=s=>s+(/[036]$/.test(s)?'으로':'로'),da=s=>s+(/[2459]$/.test(s)?'다':'이다');
+const eul=s=>s+(/[2459]$/.test(s)?'를':'을');
+{ // 예제 1: 제곱오차 Gradient Boosting, 그루터기
+const D=[[.5,2.1],[1.3,1.8],[2.1,2.4],[2.9,2.2],[3.7,3.1],[4.5,4.3],[5.3,4],[6.1,5.2],[6.9,6.8],[7.7,6.5],[8.5,8.1],[9.3,8.6]],MAX=100;
+const a=new Plot('#p1',{w:600,h:300,x:[0,10],y:[0,10],ylabel:'진동 크기',m:[16,16,30,58],label:'측정값과 현재 예측 계단선'});
+const b=new Plot('#p2',{w:600,h:230,x:[0,10],y:[-5,5],xlabel:'운전 시간(백 시간)',ylabel:'남은 잔차',label:'점마다 남은 잔차와 다음 모델'});
+const base=mean(D.map(d=>d[1]));let n=0,eta=.3;
+function fit(r){let q={e:Infinity};for(let i=1;i<D.length;i++){const l=mean(r.slice(0,i)),g=mean(r.slice(i)),e=sum(r.map((v,k)=>(v-(k<i?l:g))**2));if(e<q.e-1e-12)q={e,t:(D[i-1][0]+D[i][0])/2,l,g}}return q}
+const out=(h,x)=>x<h.t?h.l:h.g;
+function draw(){const H=[],F=x=>base+eta*sum(H.map(h=>out(h,x))),res=()=>D.map(d=>d[1]-F(d[0])),ms=r=>mean(r.map(v=>v*v));
+ let prev=null;for(let i=0;i<n;i++){const r=res();prev=ms(r);H.push(fit(r))}
+ const r=res(),m=ms(r),h=fit(r),cut=[0,...new Set(H.map(q=>q.t))].sort((p,q)=>p-q);
+ const step=f=>cut.flatMap((x,i)=>{const x1=cut[i+1]??10,v=f((x+x1)/2);return[[x,v],[x1,v]]});
+ a.clear().axes();D.forEach((d,i)=>a.line([d,[d[0],d[1]-r[i]]],{stroke:C.purple,'stroke-width':3,'stroke-opacity':.55}));a.line(step(F),{stroke:C.ink,'stroke-width':3.5});D.forEach(d=>a.dot(d[0],d[1],{r:7}));
+ b.clear().axes({yt:[-4,-2,0,2,4]});b.hline(0,{stroke:C.gray,'stroke-dasharray':null,'stroke-width':1.5});r.forEach((v,i)=>b.rect(D[i][0]-.13,0,D[i][0]+.13,v,{fill:C.purple}));if(n<MAX)b.line([[0,h.l],[h.t,h.l],[h.t,h.g],[10,h.g]],{stroke:C.green,'stroke-width':3.5});
+ $('#n').textContent=n+'개';$('#mse').textContent=m<.0005?'0.001 미만':fmt(m,3);$('#add').disabled=$('#add10').disabled=n>=MAX;
+ let dg=n&&Math.min(prev,m)<.001?6:3;while(n&&dg<6&&fmt(prev,dg)===fmt(m,dg))dg++; // 전후가 같아 보이면 자릿수를 늘린다
+ $('#say').textContent=!n?`모든 점을 평균 ${ro(fmt(base))} 예측했다. 초록 선은 다음에 더할 1번째 모델이다.`:n>=MAX?`모델 ${n}개를 더해 여기서 멈췄다. 평균제곱오차는 ${m<.0005?'0.001보다 작다':da(fmt(m,3))}. 작은 흔들림까지 따라갔는지 학습에 쓰지 않은 자료로 확인해야 한다.`:(fmt(prev,dg)===fmt(m,dg)?`${n}번째 모델을 더해도 평균제곱오차가 거의 그대로다. `:`${n}번째 모델을 더하자 평균제곱오차가 ${fmt(prev,dg)}에서 ${ro(fmt(m,dg))} 줄었다. `)+`초록 선은 다음에 더할 ${n+1}번째 모델이다.`}
+$('#add').onclick=()=>{n=Math.min(MAX,n+1);draw()};$('#add10').onclick=()=>{n=Math.min(MAX,n+10);draw()};$('#reset').onclick=()=>{n=0;draw()};
+slider('#eta',v=>{eta=v;draw()},v=>v.toFixed(1))}
+{ // 예제 2: 강의노트 Q12와 같은 숫자
+const p=new Plot('#p3',{w:600,h:280,x:[-.4,8.4],y:[5,11],xlabel:'고친 횟수',ylabel:'예측값',label:'고칠 때마다 정답 10에 가까워지는 예측'});let k=1,eta=.1;
+const rs=v=>v>0&&v<1e-4?'0.0001 미만':v>0&&v<.005?fmt(v,4):fmt(v);
+function go(){const f=[6];for(let i=0;i<k;i++)f.push(f[i]+eta*(10-f[i]));
+ p.clear().axes({xt:range(9)});p.hline(10,{stroke:C.green});p.text(-.3,10,'정답 10',{dy:-7});p.line(f.map((v,i)=>[i,v]),{stroke:C.gray});f.forEach((v,i)=>{p.dot(i,v,{fill:C.ink});p.text(i,v,fmt(v),{dy:22,'text-anchor':'middle','font-size':14})});
+ $('#tb').innerHTML=range(k,i=>`<tr><td>${i+1}</td><td class="num">${fmt(f[i])}</td><td class="num">${rs(10-f[i])}</td><td class="num">${fmt(f[i+1])}</td></tr>`).join('');
+ const o=f[k-1],r=10-o;$('#say2').textContent=eta===1&&k>1?'첫 번째에 잔차를 모두 더해 이미 10이 되었다. 남은 잔차가 0이라 더 바뀌지 않는다.':r<1e-4?'남은 잔차가 0.0001보다 작다. 예측은 거의 바뀌지 않는다.':[o,r,f[k]].every(v=>Math.abs(v*100-Math.round(v*100))<1e-6)?`${k}번째 계산은 ${fmt(o)} + ${fmt(eta,1)} × ${fmt(r)} = ${da(fmt(f[k]))}. 남은 잔차는 ${da(rs(10-f[k]))}.`:`${fmt(o)} + ${fmt(eta,1)} × ${eul(rs(r))} 반올림 전 값으로 계산하면 약 ${da(fmt(f[k]))}. 남은 잔차는 ${10-f[k]<1e-4?'':'약 '}${da(rs(10-f[k]))}.`;
+ $('#step').disabled=k>=8}
+$('#step').onclick=()=>{k=Math.min(8,k+1);go()};$('#r2').onclick=()=>{k=1;go()};
+slider('#eta2',v=>{eta=v;go()},v=>v.toFixed(1))}
+}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="13_결정트리.html">결정트리</a><a href="15_AdaBoost.html">AdaBoost</a><a href="17_XGBoost.html">XGBoost</a><a href="45_과적합과_자료_나누기.html">과적합과 자료 나누기</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결함주파수와 order 분석 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">특성 추출 · 강의노트 p.37, p.54, p.70</p><h1>결함주파수와 order 분석<small>Bearing Fault Frequencies, Order Analysis</small></h1>
+<p class="one">베어링의 흠이 1초에 몇 번 충격을 내는지 계산하고, 그 횟수를 축 한 바퀴 기준으로 바꿔 보는 방법이다.</p><p class="analogy"><b>비유</b> 자전거 바퀴살에 카드를 끼우면 빨리 달릴수록 소리가 잦아진다. 그러나 바퀴가 한 번 돌 때 나는 소리의 수는 그대로다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="베어링의 외륜, 볼, 내륜"><circle cx="62" cy="55" r="48" fill="none" stroke="#1d2733" stroke-width="5"/><circle cx="62" cy="55" r="22" fill="none" stroke="#1d2733" stroke-width="5"/><g fill="#0072B2"><circle cx="62" cy="20" r="9"/><circle cx="92" cy="38" r="9"/><circle cx="92" cy="72" r="9"/><circle cx="62" cy="90" r="9"/><circle cx="32" cy="72" r="9"/><circle cx="32" cy="38" r="9"/></g><g font-size="13"><text x="120" y="24">외륜(바깥 고리)</text><text x="120" y="60">볼(구르는 공)</text><text x="120" y="96">내륜(안쪽 고리)</text></g></svg><p><b class="n">1</b>축이 돌면 내륜이 함께 돈다. 볼은 외륜과 내륜 사이를 구른다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="외륜의 흠을 지나는 볼과 반복 충격"><path d="M12 30H188" stroke="#1d2733" stroke-width="5"/><path d="M100 22l9 14h-18z" fill="#D55E00"/><g fill="#0072B2"><circle cx="40" cy="44" r="10"/><circle cx="100" cy="46" r="10"/><circle cx="160" cy="44" r="10"/></g><path d="M12 92h28l3-20 4 28 4-8h45l3-20 4 28 4-8h45l3-20 4 28 4-8h21" stroke="#0072B2" stroke-width="2" fill="none"/><text x="118" y="16" font-size="13">흠</text></svg><p><b class="n">2</b>볼이 흠을 지날 때마다 충격이 생긴다. 1초에 생기는 충격의 횟수가 결함주파수다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="회전이 빨라지면 Hz 축의 봉우리가 옮겨 간다"><path d="M14 86H190" stroke="#1d2733" stroke-width="2"/><path d="M60 86V26" stroke="#8a96a3" stroke-width="6"/><path d="M120 86V26" stroke="#0072B2" stroke-width="6"/><path d="M70 40h38M100 34l8 6-8 6" stroke="#1d2733" stroke-width="2" fill="none"/><g font-size="13" text-anchor="middle"><text x="60" y="20">느릴 때</text><text x="124" y="20">빠를 때</text><text x="100" y="104">주파수 (Hz)</text></g></svg><p><b class="n">3</b>축이 빨라지면 충격도 잦아진다. Hz 축에서는 봉우리가 옮겨 간다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="order 축에서는 봉우리가 같은 자리에 있다"><path d="M14 86H190" stroke="#1d2733" stroke-width="2"/><path d="M45 86V56" stroke="#8a96a3" stroke-width="6"/><path d="M122 86V26" stroke="#0072B2" stroke-width="6"/><g font-size="13" text-anchor="middle"><text x="45" y="50">1X</text><text x="122" y="20">3.585X</text><text x="100" y="104">order (X)</text></g></svg><p><b class="n">4</b>order는 주파수를 회전주파수로 나눈 값이다. 회전 속도가 달라져도 봉우리가 거의 같은 자리에 있다.</p></div>
+</div>
+<ul><li><b>1X</b>는 축의 회전주파수, <b>2X</b>는 그 두 배다. 1분에 1,800번 돌면 1X는 1800 ÷ 60 = 30 Hz다.</li><li><b>BPFO</b>(Ball Pass Frequency Outer race): 볼이 외륜의 한 점을 지나는 주파수</li><li><b>BPFI</b>(Ball Pass Frequency Inner race): 볼이 내륜의 한 점을 지나는 주파수</li><li><b>BSF</b>(Ball Spin Frequency): 볼 하나가 스스로 도는 주파수. 볼의 흠은 볼이 한 번 돌 때 외륜과 내륜에 한 번씩 닿을 수 있다. 그래서 볼 결함은 BSF의 두 배인 <b>2×BSF</b>에서 찾는다.</li></ul></section>
+
+<section class="card try"><h2>직접 해보기: Hz 축과 order 축을 나란히 보기</h2>
+<p>회전수를 바꾸고 두 그림의 봉우리가 옮겨 가는지 보자. 다음에는 측정 중 속도 변화를 키워 보자.</p>
+<p>포락선은 충격의 바깥 윤곽이다. 스펙트럼은 주파수마다 떨림의 크기를 나타낸 그림이다.</p>
+<div class="ctl"><label>흠이 있는 곳 <select id="f"><option value="0">외륜 (BPFO)</option><option value="1">내륜 (BPFI)</option><option value="2">볼 (2×BSF)</option></select></label><label>처음 회전수 <input type="range" id="rpm" min="900" max="3000" step="100" value="1800"><output></output></label><label>2초 동안 빨라지는 정도 <input type="range" id="up" min="0" max="20" step="2" value="0"><output></output></label><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:4px 14px"><div><h3>Hz 축</h3><div id="p1"></div></div><div><h3>order 축</h3><div id="p2"></div></div></div>
+<div class="legend"><span>파란 선: 포락선 스펙트럼</span><span>주황 점선: 계산한 결함주파수</span><span>회색 점선: 1,800 rpm일 때의 위치</span><span>▲ 결함주파수 근처의 가장 큰 봉우리</span></div>
+<p>결함주파수의 2배, 3배 위치에도 봉우리가 생길 수 있다. 같은 흠의 짧은 충격이 반복되기 때문이며, 다른 결함이라는 뜻은 아니다.</p>
+<p class="note">포락선 신호를 직접 만들고 FFT로 계산했다. order 그림은 축이 같은 각도만큼 돌 때마다 값을 다시 뽑아 구했다. 볼이 미끄러지지 않는다고 단순화했다. rpm은 1분에 도는 횟수다. 그림에서 읽은 값은 계산 간격 때문에 이론값과 조금 다르다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 베어링 치수로 계산하기</h2>
+<p>기본값은 CWRU(미국 케이스웨스턴리저브대) 공개 자료의 구동단 베어링이다. 볼 수를 바꿔 보자. BPFO와 BPFI가 함께 커지는지 본다.</p>
+<div class="ctl"><label>볼 수 N <input type="range" id="n" min="7" max="10" value="9"><output></output></label><button id="re2">처음부터</button></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<details><summary>더 보기: 지름과 접촉각도 바꾸기</summary><div class="ctl"><label>볼 지름 d <input type="range" id="d" min="6" max="10" step="0.01" value="7.94"><output></output></label><label>피치 지름 D <input type="range" id="D" min="35" max="45" step="0.01" value="39.04"><output></output></label><label>접촉각 θ <input type="range" id="a" min="0" max="40" value="0"><output></output></label></div></details>
+<div class="row"><div><div class="eq">BPFO = (N/2) × f<sub>r</sub> × (1 − (d/D) cos θ)</div>
+<p>f<sub>r</sub>은 회전주파수, d는 볼 지름이다. 피치 지름 D는 볼 중심들이 놓인 원의 지름이다. 접촉각 θ는 볼이 고리를 누르는 방향이 기울어진 각도다.</p>
+<div class="tw"><table><thead><tr><th>주파수</th><th>1X의 몇 배인가</th><th class="num">order</th><th class="num">1,800 rpm일 때</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">노트 p.37은 볼 결함을 2×BSF 성분과 연결한다. 기본값인 CWRU 구동단 베어링의 볼 결함 목표 차수는 2×BSF = 4.7135X다. 치수를 바꾸면 위 표의 2×BSF 값을 쓴다. 노트 p.70에 BSF로 적힌 4.7135도 이 2×BSF 값이다.</p></div><div id="p3"></div></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>Hz 축</th><th>order 축</th></tr></thead><tbody>
+<tr><th>기준</th><td>1초</td><td>축 한 바퀴</td></tr>
+<tr><th>회전 속도가 달라지면</th><td>결함주파수의 봉우리가 옮겨 간다</td><td>결함주파수의 봉우리가 거의 제자리에 있다</td></tr>
+<tr><th>측정 중 속도가 변하면</th><td>봉우리가 옆으로 퍼진다</td><td>회전각에 맞춰 다시 뽑으면 덜 퍼진다</td></tr>
+<tr><th>함께 필요한 정보</th><td>측정 간격</td><td>측정 간격과 회전 속도(또는 회전각)</td></tr>
+<tr><th>제자리에 있는 것</th><td>구조물의 고유진동수처럼 속도와 무관한 성분</td><td>회전에 맞춰 반복되는 성분</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>베어링 치수와 회전수로 결함주파수를 먼저 계산한다. 그 주변과 정수배에 봉우리가 있는지 살핀다.</li><li>실제 볼은 조금 미끄러질 수 있다. 그래서 계산값과 봉우리의 위치가 조금 다를 수 있다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 모든 베어링의 BPFO는 3.585X다.<br><span class="right">사실</span> 볼 수, 지름, 접촉각에 따라 달라진다. 해당 베어링의 치수로 다시 계산한다.</li><li><span class="wrong">오해</span> BPFO에 봉우리가 있으면 외륜 고장이 확정된다.<br><span class="right">사실</span> 가능한 원인을 좁히는 단서다. 정수배 성분과 다른 검사 결과를 함께 확인한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>볼이 미끄러지지 않는다고 하자. 회전수를 1,800 rpm에서 2,400 rpm으로 올리면 BPFO의 order는 어떻게 될까?</p><button>약 1.33배로 커진다.</button><button>약 0.75배로 작아진다.</button><button>그대로다.</button><p class="why say">정답은 3번이다. BPFO와 회전주파수가 같은 비율로 커진다. 그래서 둘을 나눈 order는 그대로다.</p></div></section>
+
+<script>
+{const bear=(n,d,D,deg)=>{const g=d/D*Math.cos(deg*Math.PI/180);return[n/2*(1-g),n/2*(1+g),D/d*(1-g*g)]}; // BPFO, BPFI, 2×BSF (1X의 배수)
+{ // 예제 1: 2초, 4,096개. 회전각을 시간의 2차식으로 두고 흠이 닿는 각도마다 감쇠 충격을 넣는다.
+const K=bear(9,7.94,39.04,0),NM=['BPFO','BPFI','2×BSF'],T=2,N=4096,FS=N/T,P=16384,r=rng(4),Z=range(N,()=>r.n());
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){const t=re[i];re[i]=re[j];re[j]=t}}
+ for(let m=2;m<=n;m<<=1){const h=m>>1,a=-2*Math.PI/m;for(let k=0;k<h;k++){const c=Math.cos(a*k),s=Math.sin(a*k);for(let i=k;i<n;i+=m){const j=i+h,x=re[j]*c-im[j]*s,y=re[j]*s+im[j]*c;re[j]=re[i]-x;im[j]=im[i]-y;re[i]+=x;im[i]+=y}}}}
+// 평균을 빼고 한(Hann) 창을 곱한 뒤 0을 덧붙여 FFT한다. 결과는 진폭이다.
+const spec=v=>{const m=mean(v),re=new Float64Array(P),im=new Float64Array(P);v.forEach((q,i)=>re[i]=(q-m)*(.5-.5*Math.cos(2*Math.PI*i/N)));fft(re,im);return k=>4*Math.hypot(re[k],im[k])/N};
+const o={w:470,h:310,m:[26,14,48,58],ylabel:'진폭'},p1=new Plot('#p1',{...o,x:[0,400],xlabel:'주파수 (Hz)',label:'Hz 축 포락선 스펙트럼'}),p2=new Plot('#p2',{...o,x:[0,12],xlabel:'order (1X의 배수)',label:'order 축 포락선 스펙트럼'});
+function go(){const j=+$('#f').value,k=K[j],f0=+$('#rpm').value/60,u=+$('#up').value/100,f1=f0*(1+u),c=f0*u/(2*T),at=q=>c?(-f0+Math.sqrt(f0*f0+4*c*q))/(2*c):q/f0,R=f0*T+c*T*T;
+ const e=Z.map((z,i)=>{const t=i/FS;return .15*Math.cos(2*Math.PI*(f0*t+c*t*t))+.1*z});
+ for(let m=0;m<R*k;m++){const t0=at(m/k),A=j===1?1+.6*Math.cos(2*Math.PI*m/k):1;for(let i=Math.ceil(t0*FS);i<N&&i/FS-t0<.015;i++)e[i]+=A*Math.exp(-(i/FS-t0)/.0015)}
+ const g=range(N,i=>{const q=at(i/N*R)*FS,a=Math.min(N-2,Math.floor(q)),w=q-a;return e[a]*(1-w)+e[a+1]*w}),H=spec(e),O=spec(g);
+ const h=range(Math.floor(400*T*P/N),i=>[(i+1)*N/P/T,H(i+1)]),d=range(Math.floor(12*R*P/N),i=>[(i+1)*N/P/R,O(i+1)]),top=(a,l,q)=>a.filter(v=>v[0]>l*.96&&v[0]<q*1.04).reduce((x,y)=>y[1]>x[1]?y:x),a=top(h,k*f0,k*f1),b=top(d,k,k),Y=Math.max(...h.map(v=>v[1]),...d.map(v=>v[1]))*1.22;
+ for(const[p,s,m,un,ref,lo,hi]of[[p1,h,a,' Hz',k*30,k*f0,k*f1],[p2,d,b,'X',k,k,k]]){p.y=[0,Y];p.clear().axes({nx:p===p1?8:12,ny:4});if(p===p1&&f0!==30)p.vline(ref,{stroke:C.gray,'stroke-width':2,'stroke-dasharray':'3 4'});if(hi>lo)p.rect(lo,0,hi,Y,{fill:C.orange,'fill-opacity':.13});p.vline(lo,{'stroke-width':1.8});if(hi>lo)p.vline(hi,{'stroke-width':1.8});
+  p.line(s,{'stroke-width':1.8});p.mark(m[0],m[1]+Y*.035,'tri',{s:7});const far=p===p1&&m[0]>290;p.text(m[0],m[1]+Y*.04,'약 '+fmt(m[0],un==='X'?2:1)+un,{dx:far?-12:12,dy:2,'text-anchor':far?'end':'start','font-weight':700});
+  el('text',{x:p.X(un==='X'?1:f0),y:18,'text-anchor':'middle','font-size':14,fill:'#556270',text:un!=='X'&&u?'시작 1X':'1X'},p.svg);el('path',{d:`M${p.X(un==='X'?1:f0)},21v8`,stroke:'#556270','stroke-width':2},p.svg)}
+ $('#say').textContent=u===0?`1X는 ${fmt(f0,1)} Hz다. ${NM[j]}는 (${$('#rpm').valueAsNumber.toLocaleString('ko-KR')} ÷ 60) × ${fmt(k,4)} = 약 ${fmt(f0*k,1)} Hz다. `+(f0===30?'회전수를 바꾸면 왼쪽 그림의 봉우리만 옮겨 간다.':`왼쪽 그림의 ▲는 1,800 rpm일 때의 ${fmt(30*k,1)} Hz에서 옮겨 갔다. 이론 차수는 ${fmt(k,4)}X로 일정하고, 오른쪽 그림에서 읽은 봉우리도 약 ${fmt(b[0])}X로 가깝다.`):`측정하는 동안 1X는 ${fmt(f0,1)} Hz에서 ${fmt(f1,1)} Hz로, ${NM[j]}는 ${fmt(f0*k,1)} Hz에서 ${fmt(f1*k,1)} Hz로 변했다. Hz 축에서는 봉우리가 퍼져 최고 높이가 order 축의 ${fmt(a[1]/b[1]*100,0)}%다. order 축의 봉우리는 이론 차수 ${fmt(k,4)}X에 가까운 약 ${fmt(b[0])}X에 모여 있다.`}
+const go0=()=>go();$('#f').addEventListener('change',go0);slider('#rpm',go0,v=>v.toLocaleString('ko-KR')+' rpm');slider('#up',go0,v=>v+'%');
+$('#reset').onclick=()=>{$('#f').value='0';$('#rpm').value=1800;$('#up').value=0;for(const q of['#rpm','#up'])$(q).dispatchEvent(new Event('input'))}}
+{ // 예제 2: 노트의 기하 공식. 그림은 두 축의 단위 길이가 같다.
+const pl=new Plot('#p3',{w:400,h:400,x:[-30,30],y:[-30,30],m:[6,6,6,6],label:'치수에 맞춰 그린 베어링 단면'});
+function go(){const n=+$('#n').value,d=+$('#d').value,D=+$('#D').value,a=+$('#a').value,[o,i,b]=bear(n,d,D,a),u=pl.X(1)-pl.X(0),ring=(R,x)=>pl.dot(0,0,{r:R*u,fill:'none',stroke:C.ink,'stroke-width':4,...x}),def=n===9&&d===7.94&&D===39.04&&a===0;
+ pl.clear();ring((D+d)/2+.4);ring((D-d)/2-.4);ring(D/2,{stroke:C.orange,'stroke-width':1.5,'stroke-dasharray':'5 5'});for(let k=0;k<n;k++){const q=Math.PI/2-2*Math.PI*k/n;pl.dot(D/2*Math.cos(q),D/2*Math.sin(q),{r:d/2*u})}
+ pl.text(0,1.5,'주황 점선:',{'text-anchor':'middle'});pl.text(0,-2,'피치 지름 D',{'text-anchor':'middle'});
+ $('#tb').innerHTML=[['BPFO (외륜)','(N/2)(1 − (d/D) cos θ)',o],['BPFI (내륜)','(N/2)(1 + (d/D) cos θ)',i],['BSF (볼 회전)','(D/2d)(1 − ((d/D) cos θ)²)',b/2],['2×BSF (볼 결함)','위 값의 2배',b]].map(q=>`<tr><th>${q[0]}</th><td>${q[1]}</td><td class="num"><b>${fmt(q[2],4)}X</b></td><td class="num">${fmt(q[2]*30,1)} Hz</td></tr>`).join('');
+ $('#say2').textContent=`BPFO는 ${fmt(o,4)}X, BPFI는 ${fmt(i,4)}X다. 두 값을 더하면 볼 수와 같다. 지금은 ${n}개다. `+(def?'BPFO를 반올림하면 노트 p.54의 3.585X다.':'베어링이 바뀌면 결함주파수도 다시 계산해야 한다.')}
+slider('#n',go,v=>v+'개');slider('#d',go,v=>v.toFixed(2)+' mm');slider('#D',go,v=>v.toFixed(2)+' mm');slider('#a',go,v=>v+'°');
+$('#re2').onclick=()=>{for(const[s,v]of[['#n',9],['#d',7.94],['#D',39.04],['#a',0]]){$(s).value=v;$(s).dispatchEvent(new Event('input'))}}}}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="07_주파수와_포락선_특성.html">주파수와 포락선 특성</a><a href="39_STFT와_웨이블릿.html">STFT와 웨이블릿</a><a href="06_시간영역_특성.html">시간영역 특성</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

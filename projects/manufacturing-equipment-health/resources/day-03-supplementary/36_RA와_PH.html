@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RA와 PH | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">수명예지 · 강의노트 p.84, Q20</p><h1>RA와 PH<small>Relative Accuracy · Prognostic Horizon</small></h1>
+<p class="one">RA는 한 시점의 RUL 예측이 실제에 얼마나 가까운지 나타낸다. PH는 고장 얼마 전부터 예측이 계속 맞았는지 나타낸다.</p><p class="analogy"><b>비유</b> 도착 예정 시간 안내와 비슷하다. RA는 지금 안내가 얼마나 맞는지, PH는 도착 몇 분 전부터 안내를 계속 믿을 수 있었는지다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="실제 남은 수명 직선과 예측 점"><path d="M20 8V95H192" fill="none" stroke="#8a96a3" stroke-width="2"/><path d="M22 18L180 93" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="50" cy="52" r="6"/><circle cx="85" cy="38" r="6"/><circle cx="120" cy="70" r="6"/><circle cx="152" cy="77" r="6"/></g><text x="60" y="22" font-size="13">실제 RUL</text></svg><p><b class="n">1</b>실제 RUL(남은 수명)은 시간이 갈수록 줄어든다. 점은 예측값이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="실제값과 예측값의 간격"><path d="M22 18L180 93" stroke="#1d2733" stroke-width="3"/><path d="M85 48V82" stroke="#D55E00" stroke-width="4"/><circle cx="85" cy="86" r="7" fill="#0072B2"/><text x="94" y="82" font-size="13">차이</text></svg><p><b class="n">2</b>상대오차는 실제값과의 차이를 실제값으로 나눈 값이다. RA는 1에서 상대오차를 뺀 값이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="실제 직선 주위의 허용범위 띠"><path d="M22 6L182 94L22 42z" fill="#00805c" fill-opacity=".2"/><path d="M22 24L182 94" stroke="#1d2733" stroke-width="3"/><circle cx="110" cy="66" r="6" fill="#0072B2"/><path d="M60 66l8 14h-16z" fill="#D55E00"/><text x="112" y="34" font-size="13">허용범위</text></svg><p><b class="n">3</b>실제값의 ±α 안을 허용범위로 정한다. α(알파)가 0.1이면 10%다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="계속 맞기 시작한 때부터 고장까지의 길이"><path d="M12 40H190" stroke="#8a96a3" stroke-width="2"/><g fill="#D55E00"><path d="M25 31l9 16h-18zM81 31l9 16h-18z"/></g><g fill="#0072B2"><circle cx="53" cy="40" r="7"/><circle cx="110" cy="40" r="7"/><circle cx="138" cy="40" r="7"/><circle cx="165" cy="40" r="7"/></g><path d="M110 68H186" stroke="#00805c" stroke-width="7"/><text x="148" y="92" font-size="14" text-anchor="middle" font-weight="700">PH</text></svg><p><b class="n">4</b>PH는 허용범위에 계속 머물기 시작한 때부터 수명이 끝나는 시점(EOL)까지의 길이다.</p></div>
+</div><div class="eq">RA = 1 − |실제 RUL − 예측 RUL| ÷ 실제 RUL</div></section>
+
+<section class="card try"><h2>직접 해보기: 한 번 맞은 것과 계속 맞은 것</h2>
+<p>10시간마다 RUL을 예측했다. EOL은 100 h다. 허용범위를 바꾸고 시점을 하나씩 옮겨 보자.</p>
+<div class="ctl"><label>허용범위 α <input type="range" id="al" min="0.02" max="0.5" step="0.01" value="0.1"><output></output></label><button class="pri" id="next">다음 시점의 RA 보기</button><button id="reset">처음부터</button></div>
+<div class="say" aria-live="polite"><span id="say"></span><br><span id="sayp"></span></div>
+<div class="row"><div><div id="p1"></div><div class="legend"><span>검은 선: 실제 RUL</span><span><i style="background:#0072B2"></i>허용범위 안(원)</span><span><i style="background:#D55E00"></i>허용범위 밖(세모)</span><span><i style="background:#00805c"></i>허용범위와 PH</span></div></div>
+<div><div class="stats"><div class="stat">고른 시점<b id="sT"></b></div><div class="stat">상대오차<b id="sE"></b></div><div class="stat">RA<b id="sA"></b></div><div class="stat">PH<b id="sP"></b></div></div></div></div>
+<p class="note">실제 RUL은 고장이 난 뒤에 알 수 있다. 그래서 RA와 PH는 지난 예측을 평가할 때 쓴다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 네 시점의 RA와 PH</h2>
+<p>강의노트 Q20의 숫자다. EOL은 40 h, α는 0.10이다. 20 h의 예측값을 바꿔 보자.</p>
+<div class="ctl"><label>20 h의 예측 RUL <input type="range" id="p20" min="10" max="30" step="0.4" value="18.4"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th class="num">시점</th><th class="num">실제 RUL</th><th class="num">예측 RUL</th><th class="num">상대오차</th><th class="num">RA</th><th>0.10 이하인가</th><th>이 시점부터 끝까지 0.10 이하인가</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p>한 시점만 계산할 때도 식은 같다. 실제 40 h, 예측 36 h이면 RA = 1 − 4÷40 = 0.90이다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>RA(상대정확도)</th><th>PH(예지 지평, 예측이 계속 맞은 기간)</th></tr></thead><tbody>
+<tr><th>묻는 것</th><td>이 시점의 예측이 얼마나 가까운가</td><td>고장 얼마 전부터 계속 맞았는가</td></tr>
+<tr><th>보는 범위</th><td>한 시점</td><td>그 시점과 이후의 모든 시점</td></tr>
+<tr><th>단위</th><td>없음</td><td>시간</td></tr>
+<tr><th>좋은 값</th><td>1에 가까울수록</td><td>같은 기준이면 길수록</td></tr>
+<tr><th>계산할 수 없을 때</th><td>실제 RUL이 0일 때</td><td>끝까지 머문 구간이 없을 때</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>PH가 부품 조달과 정비 준비에 드는 시간보다 긴지 확인한다.</li><li>PH를 비교할 때는 α, 예측 간격, EOL 기준을 같게 맞춘다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> RA는 0과 1 사이의 확률이다.<br><span class="right">사실</span> 확률이 아니다. 실제 1 h, 예측 3 h이면 RA는 −1이다.</li><li><span class="wrong">오해</span> 처음 허용범위에 들어온 때부터 PH를 잰다.<br><span class="right">사실</span> 다시 벗어나면 그 시점은 쓰지 않는다. 이후에 계속 머문 때부터 잰다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>EOL은 100 h다. 예측은 40 h에 허용범위에 들어왔다가 50 h에 벗어났다. 70 h부터는 계속 안에 있었다. PH는?</p><button>60 h</button><button>30 h</button><button>70 h</button><p class="why say">정답은 2번이다. 계속 머물기 시작한 때는 70 h다. 따라서 PH는 100−70=30 h다.</p></div></section>
+
+<script>
+{ // 노트 Q20: 자신과 이후의 모든 오차가 α 이하인 첫 시점. 경계값은 포함한다
+const EPS=1e-12,first=(e,a)=>{let k=e.length;while(k>0&&e[k-1]<=a+EPS)k--;return k<e.length?k:null};
+{ // 예제 1
+const EOL=100,ER=[.45,-.3,.08,.22,.17,-.12,.08,-.06,.05,-.04],D=ER.map((r,i)=>{const t=i*10,y=EOL-t,p=y*(1+r);return{t,y,p,e:Math.abs(p-y)/y}});
+const pl=new Plot('#p1',{w:600,h:420,x:[-3,104],y:[0,165],xlabel:'예측한 시점(h)',ylabel:'RUL(h)',label:'실제 RUL 직선과 허용범위, 예측 점, PH 띠'});let a=.1,k=2;
+function draw(){const f=first(D.map(d=>d.e),a),d=D[k];pl.clear().axes({xt:range(6,i=>i*20)});
+ pl.poly([[0,100*(1+a)],[100,0],[0,100*(1-a)]],{fill:C.green,'fill-opacity':.2});pl.line([[0,100],[100,0]],{stroke:C.ink,'stroke-width':3});
+ if(f!=null){pl.line([[D[f].t,0],[D[f].t,152]],{stroke:C.green,'stroke-dasharray':'5 5','stroke-width':2});pl.line([[D[f].t,152],[EOL,152]],{stroke:C.green,'stroke-width':8});pl.text((D[f].t+EOL)/2,152,`PH ${EOL-D[f].t} h`,{dy:24,'text-anchor':'middle','font-weight':700,fill:C.green})}
+ pl.line([[d.t,d.y],[d.t,d.p]],{stroke:C.orange,'stroke-width':4});el('circle',{cx:pl.X(d.t),cy:pl.Y(d.p),r:14,fill:'none',stroke:C.ink,'stroke-width':2.5},pl.g);
+ D.forEach(q=>q.e<=a+EPS?pl.dot(q.t,q.p,{r:7}):pl.mark(q.t,q.p,'tri',{s:8}));
+ $('#sT').textContent=d.t+' h';$('#sE').textContent=fmt(d.e);$('#sA').textContent=fmt(1-d.e);$('#sP').textContent=f==null?'없음':EOL-D[f].t+' h';
+ const inb=d.e<=a+EPS;$('#say').textContent=`${d.t} h에 실제는 ${d.y} h, 예측은 ${fmt(d.p,1)} h다. ${!inb?'허용범위 밖이다.':f!=null&&k>=f?'허용범위 안이고 이후에도 벗어나지 않는다.':'허용범위 안이지만 나중에 다시 벗어난다.'}`;
+ $('#sayp').textContent=f==null?`마지막 예측도 α=${fmt(a)}를 벗어난다. 계속 머문 구간이 없어 PH를 정할 수 없다.`:`α=${fmt(a)}이면 ${D[f].t} h부터 끝까지 허용범위 안이다. PH는 100−${D[f].t}=${EOL-D[f].t} h다.`;
+ $('#next').disabled=k===D.length-1}
+const s=slider('#al',v=>{a=v;draw()},v=>fmt(v)+` (±${Math.round(v*100)}%)`);
+$('#next').onclick=()=>{k=Math.min(k+1,D.length-1);draw()};$('#reset').onclick=()=>{k=0;s.value=.1;s.dispatchEvent(new Event('input'))}}
+{ // 예제 2: 강의노트 Q20
+slider('#p20',v=>{const T=[0,10,20,30],Y=[40,30,20,10],P=[28,25.5,v,9.5],e=P.map((p,i)=>Math.abs(p-Y[i])/Y[i]),f=first(e,.1);
+ $('#tb').innerHTML=T.map((t,i)=>`<tr${i===f?' style="background:#e6f4ef"':''}><td class="num">${t} h</td><td class="num">${Y[i]}</td><td class="num">${fmt(P[i],1)}</td><td class="num">${fmt(e[i])}</td><td class="num">${fmt(1-e[i])}</td><td>${e[i]<=.1+EPS?'예':'아니요'}</td><td>${i>=f?'예':'아니요'}</td></tr>`).join('');
+ $('#say2').textContent=`${T[f]} h부터 끝까지 상대오차가 0.10 이하이다. PH는 40−${T[f]}=${40-T[f]} h다.`+(f===3?' 20 h의 예측이 벗어나 PH가 짧아졌다.':'')},v=>v.toFixed(1)+' h')}
+}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="29_RUL과_EOL.html">RUL과 EOL</a><a href="33_유사도_예측.html">유사도 예측</a><a href="35_MC_Dropout과_RUL분위수.html">MC Dropout과 RUL 분위수</a><a href="49_와이블_분포와_생존분석.html">와이블 분포와 생존분석</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

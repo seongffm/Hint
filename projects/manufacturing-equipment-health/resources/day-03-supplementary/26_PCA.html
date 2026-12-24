@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCA | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">차원축소 · 강의노트 p.63~64, p.76, Q13</p><h1>PCA<small>Principal Component Analysis</small></h1>
+<p class="one">자료가 가장 넓게 퍼진 방향을 찾아, 많은 특성을 적은 수의 새 축으로 줄이는 방법이다.</p><p class="analogy"><b>비유</b> 긴 빵의 그림자를 벽에 비춘다. 옆에서 비추면 길이가 잘 보이고, 끝에서 비추면 짧은 동그라미만 보인다. 가장 길게 보이는 방향을 고르는 일과 비슷하다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="비스듬히 퍼진 점과 가운데 십자 표시"><g fill="#0072B2"><circle cx="35" cy="88" r="5"/><circle cx="58" cy="82" r="5"/><circle cx="72" cy="62" r="5"/><circle cx="95" cy="66" r="5"/><circle cx="112" cy="42" r="5"/><circle cx="134" cy="44" r="5"/><circle cx="150" cy="24" r="5"/><circle cx="170" cy="20" r="5"/></g><path d="M103 44V64M93 54H113" stroke="#1d2733" stroke-width="3"/></svg><p><b class="n">1</b>평균이 가운데(0)에 오도록 자료를 옮긴다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점이 퍼진 방향으로 그은 축"><g fill="#0072B2"><circle cx="35" cy="88" r="5"/><circle cx="58" cy="82" r="5"/><circle cx="72" cy="62" r="5"/><circle cx="95" cy="66" r="5"/><circle cx="112" cy="42" r="5"/><circle cx="134" cy="44" r="5"/><circle cx="150" cy="24" r="5"/><circle cx="170" cy="20" r="5"/></g><path d="M16 101L190 8" stroke="#1d2733" stroke-width="3"/><text x="118" y="92" font-size="13">첫째 축(PC1)</text></svg><p><b class="n">2</b>점이 가장 넓게 퍼진 방향에 첫째 축을 긋는다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점에서 축으로 내린 수직선"><path d="M16 101L190 8" stroke="#1d2733" stroke-width="3"/><g stroke="#8a96a3" stroke-width="2"><path d="M50 58L60.9 78.4M95 84L85.2 65.7M112 26L122.1 44.8M154 52L144.3 32.9"/></g><g fill="#0072B2"><circle cx="50" cy="58" r="5"/><circle cx="95" cy="84" r="5"/><circle cx="112" cy="26" r="5"/><circle cx="154" cy="52" r="5"/></g><g fill="#00805c"><path d="M56 73.5h10v10h-10zM80 60.5h10v10h-10zM117 40h10v10h-10zM139 28h10v10h-10z"/></g></svg><p><b class="n">3</b>각 점을 축에 수직으로 내린다. 이것을 투영이라 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="한 줄에 놓인 투영 점"><path d="M12 50H188" stroke="#1d2733" stroke-width="3"/><g fill="#00805c"><path d="M24 45h10v10H24zM50 45h10v10H50zM76 45h10v10H76zM98 45h10v10H98zM124 45h10v10h-10zM164 45h10v10h-10z"/></g><text x="100" y="84" font-size="13" text-anchor="middle">숫자 2개 → 숫자 1개</text></svg><p><b class="n">4</b>축 위의 위치만 남긴다. 특성 2개가 숫자 1개로 줄어든다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 가장 넓게 퍼지는 축 찾기</h2>
+<p>각도를 움직여 보자. 네모는 축에 투영한 점이다. 점과 네모를 잇는 선은 버려지는 부분이다.</p>
+<div class="ctl"><label>축의 각도 <input type="range" id="ang" min="0" max="179" step="1" value="120"><output></output></label>
+<label>자료 준비 <select id="sc"><option value="1">표준화함</option><option value="0">표준화하지 않음</option></select></label>
+<button class="pri" id="best">가장 넓은 방향 찾기</button><button id="r1">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>원래 점(원)</span><span><i style="background:#00805c;border-radius:0"></i>투영한 점(네모)</span></div></div>
+<div><div class="stats"><div class="stat">설명분산비<b id="ev"></b></div><div class="stat">진동 가중치<b id="l1"></b></div><div class="stat">온도 가중치<b id="l2"></b></div></div>
+<p class="note">가중치는 새 축의 값을 구할 때 각 특성에 곱하는 수다.</p><div id="p2"></div>
+<p class="note">분산은 값이 퍼진 정도다. 설명분산비는 전체 분산 가운데 이 축이 담은 비율이다.</p></div></div>
+<p class="note">표준화는 특성마다 평균을 0, 표준편차를 1로 맞추는 일이다. PCA가 고른 축의 가중치를 loading이라 한다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 점 8개를 숫자 하나로 줄이기</h2>
+<p>강의노트 Q13의 점 8개다. 처음에는 두 특성의 값이 똑같다. 이 예제는 표준화하지 않는다.</p>
+<div class="eq">PC1 좌표 = 가중치₁ × 특성 1 + 가중치₂ × 특성 2</div>
+<p class="note">PC2는 PC1에 수직인 둘째 축이다.</p>
+<div class="ctl"><label>점을 직선에서 벗어나게 하기 <input type="range" id="d" min="0" max="2" step="0.1" value="0"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="row"><div id="p3"></div><div><div class="stats"><div class="stat">PC1 설명분산비<b id="e1"></b></div><div class="stat">PC2 설명분산비<b id="e2"></b></div></div>
+<div class="tw"><table><thead><tr><th class="num">특성 1</th><th class="num">특성 2</th><th class="num">PC1 좌표</th><th class="num">PC2 좌표</th></tr></thead><tbody id="tb"></tbody></table></div></div></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>특성 몇 개만 고르기</th><th>PCA로 줄이기</th></tr></thead><tbody>
+<tr><th>남는 것</th><td>원래 특성 일부</td><td>원래 특성을 섞어 만든 새 축</td></tr>
+<tr><th>축의 뜻</th><td>센서 단위 그대로</td><td>가중치(loading)로 설명</td></tr>
+<tr><th>잃는 것</th><td>고르지 않은 특성의 정보</td><td>남기지 않은 축의 분산</td></tr>
+<tr><th>새 표본</th><td>같은 특성만 읽기</td><td>학습자료에서 정한 축에 투영</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>RMS, 첨도 같은 특성 10개를 2차원 그림으로 볼 때 쓴다.</li><li>강의노트의 실습자료(DATA01)를 축 2개로 줄이면 전체 분산의 약 60.4%가 남는다. 나머지는 그림에 나타나지 않는다.</li><li>평균, 표준편차, 축은 학습자료로만 정한다. 시험자료에는 그 값을 적용만 한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 설명분산비가 크면 고장도 잘 구분된다.<br><span class="right">사실</span> PCA는 고장 라벨을 보지 않는다. 넓게 퍼진 방향과 고장을 나누는 방향은 다를 수 있다.</li><li><span class="wrong">오해</span> 가중치가 큰 특성이 고장의 원인이다.<br><span class="right">사실</span> 가중치는 축의 방향만 설명한다. 원인은 따로 확인한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>PCA의 첫째 축은 어떤 방향일까?</p><button>정상과 고장을 가장 잘 나누는 방향</button><button>온도 축과 나란한 방향</button><button>투영한 점이 가장 넓게 퍼지는 방향</button><p class="why say">정답은 3번이다. PCA는 투영한 점의 분산이 가장 커지는 방향을 고른다. 정상과 고장의 라벨은 쓰지 않는다.</p></div></section>
+
+<script>
+{ // 예제 1: 진동과 온도. 2×2 공분산에서 분산이 최대인 각도를 직접 계산한다.
+const r=rng(11),raw=range(26,()=>{const a=r.n(),b=r.n();return[3+.8*a,55+4*(.8*a+.6*b)]});
+const mx=mean(raw.map(p=>p[0])),my=mean(raw.map(p=>p[1])),cen=raw.map(p=>[p[0]-mx,p[1]-my]),n=raw.length;
+const sd=[0,1].map(j=>Math.sqrt(sum(cen.map(p=>p[j]**2))/n)),std=cen.map(p=>[p[0]/sd[0],p[1]/sd[1]]);
+const pl=new Plot('#p1',{w:540,h:530,x:[-3,3],y:[-3,3],label:'점을 축에 투영한 산점도'}),pc=new Plot('#p2',{w:420,h:230,x:[0,180],y:[0,108],xlabel:'축의 각도(도)',ylabel:'설명분산비(%)',label:'각도별 설명분산비 곡선'});
+let P,th,top;
+const ratio=t=>{const c=Math.cos(t),s=Math.sin(t);return sum(P.map(p=>(p[0]*c+p[1]*s)**2))/sum(P.map(p=>p[0]**2+p[1]**2))};
+const deg=v=>v*180/Math.PI,rad=v=>v*Math.PI/180;
+function draw(){const z=$('#sc').value==='1',L=z?3:11,c=Math.cos(th),s=Math.sin(th),q=ratio(th),m=ratio(top);
+ pl.x=[-L,L];pl.y=[-L,L];pl.xlabel=z?'진동 RMS(표준화한 값)':'진동 RMS − 평균(mm/s)';pl.ylabel=z?'온도(표준화한 값)':'온도 − 평균(°C)';pl.clear().axes();
+ pl.line([[-2*L*c,-2*L*s],[2*L*c,2*L*s]],{stroke:C.ink,'stroke-width':3});
+ for(const p of P){const k=p[0]*c+p[1]*s;pl.line([p,[k*c,k*s]],{stroke:C.gray,'stroke-width':1.5})}
+ for(const p of P){const k=p[0]*c+p[1]*s;pl.dot(p[0],p[1]);pl.mark(k*c,k*s,'sq',{s:5,fill:C.green})}
+ pc.clear().axes({xt:[0,45,90,135,180]});pc.line(range(91,i=>[i*2,100*ratio(rad(i*2))]),{stroke:C.gray});pc.vline(deg(top),{stroke:C.green});pc.dot(deg(th),100*q,{r:8,fill:C.ink});
+ $('#ev').textContent=fmt(100*q,1)+'%';$('#l1').textContent=fmt(c,3);$('#l2').textContent=fmt(s,3);
+ $('#ang').value=Math.round(deg(th));$('#ang').parentElement.querySelector('output').textContent=fmt(deg(th),1)+'도';
+ $('#say').textContent=Math.abs(th-top)<1e-6?(z?'가장 넓게 퍼지는 방향이다. 진동과 온도의 가중치가 같다. 두 특성을 표준화했고 함께 커지기 때문이다.':'가장 넓게 퍼지는 방향이다. 축이 온도 쪽으로 기울었다. 온도의 숫자가 더 크게 변하기 때문이다.'):m-q<.05?`가장 넓게 퍼지는 방향에 가깝다. 가장 넓은 각도는 약 ${fmt(deg(top),1)}도다.`:`이 축은 분산의 ${fmt(100*q,1)}%만 담는다. 가장 좋은 방향은 ${fmt(100*m,1)}%를 담는다.`}
+function setup(){P=$('#sc').value==='1'?std:cen;const a=sum(P.map(p=>p[0]**2)),b=sum(P.map(p=>p[1]**2)),c=sum(P.map(p=>p[0]*p[1]));top=.5*Math.atan2(2*c,a-b);if(top<0)top+=Math.PI}
+$('#ang').oninput=e=>{th=rad(+e.target.value);draw()};
+$('#sc').onchange=()=>{const at=Math.abs(th-top)<1e-9;setup();if(at)th=top;draw()};
+$('#best').onclick=()=>{th=top;draw()};
+$('#r1').onclick=()=>{$('#sc').value='1';setup();th=rad(120);draw()};
+$('#r1').onclick()}
+{ // 예제 2: 강의노트 Q13. d=0이면 노트와 같은 점이다.
+const x=[-3,-2,-1,-.5,.5,1,2,3],g=[1,-1,-1,1,1,-1,-1,1],pl=new Plot('#p3',{w:500,h:490,x:[-5.5,5.5],y:[-5.5,5.5],xlabel:'특성 1',ylabel:'특성 2',label:'점 8개와 첫째 축'});
+slider('#d',d=>{const P=x.map((v,i)=>[v,v+d*g[i]]),a=sum(P.map(p=>p[0]**2))/7,b=sum(P.map(p=>p[1]**2))/7,c=sum(P.map(p=>p[0]*p[1]))/7,t=.5*Math.atan2(2*c,a-b),h=Math.hypot(a-b,2*c),e=(a+b+h)/2/(a+b),u=Math.cos(t),v=Math.sin(t);
+ pl.clear().axes();pl.line([[-9*u,-9*v],[9*u,9*v]],{stroke:C.ink});
+ $('#tb').innerHTML=P.map(p=>{const k=p[0]*u+p[1]*v;pl.line([p,[k*u,k*v]],{stroke:C.gray,'stroke-width':1.5});pl.dot(p[0],p[1],{r:7});return`<tr>${[fmt(p[0],1),fmt(p[1],1),fmt(k,3),fmt(p[1]*u-p[0]*v,3)].map(s=>`<td class="num">${s}</td>`).join('')}</tr>`}).join('');
+ $('#e1').textContent=fmt(100*e,1)+'%';$('#e2').textContent=fmt(100-100*e,1)+'%';
+ $('#say2').textContent=d===0?'가중치는 둘 다 1/√2(약 0.707)이다. 마지막 점은 (3 + 3)/√2 ≈ 4.243이다. 축 하나로 분산을 모두 담는다.':`가중치는 ${fmt(u,3)}과 ${fmt(v,3)}이다. 점이 직선에서 벗어나 PC2에도 분산 ${fmt(100-100*e,1)}%가 남는다.`},v=>fmt(v,1))}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="27_t-SNE.html">t-SNE</a><a href="28_UMAP.html">UMAP</a><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a><a href="08_마할라노비스_거리.html">마할라노비스 거리</a><a href="38_표준화와_공분산_수축.html">표준화와 공분산 수축</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

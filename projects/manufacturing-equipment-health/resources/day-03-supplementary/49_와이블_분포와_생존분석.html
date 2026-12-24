@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>와이블 분포와 생존분석 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">수명예지 · 강의노트 밖 심화 주제</p><h1>와이블 분포와 생존분석<small>Weibull Distribution · Survival Analysis</small></h1>
+<p class="one">생존분석은 고장 전에 관측이 끝난 설비까지 넣어 수명을 추정하는 방법이다. 와이블 분포는 이때 자주 쓰는 수명 분포다.</p><p class="analogy"><b>비유</b> 졸업생이 언제 취업했는지 조사할 때 아직 구직 중인 사람도 있다. 이 사람들을 빼면 취업까지 걸린 기간이 실제보다 짧아 보인다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="시간에 따라 줄어드는 생존확률 곡선"><path d="M20 8V92H192" fill="none" stroke="#8a96a3" stroke-width="2"/><path d="M20 16C80 18 90 40 115 62S160 88 188 90" fill="none" stroke="#0072B2" stroke-width="4"/><text x="98" y="26" font-size="13">생존확률</text><text x="188" y="107" font-size="13" text-anchor="end">운전 시간</text></svg><p><b class="n">1</b>생존확률은 그 시각까지 고장 나지 않을 확률이다. 시간이 가면 줄어든다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="좌표축 세 개에 따로 그린 감소, 일정, 증가 고장률 선"><path d="M10 14V84H62M76 14V84H128M142 14V84H194" fill="none" stroke="#8a96a3" stroke-width="2"/><g fill="none" stroke-width="4"><path d="M15 20Q20 66 60 72" stroke="#0072B2"/><path d="M79 52H126" stroke="#1d2733"/><path d="M145 80Q182 72 190 20" stroke="#D55E00"/></g><g font-size="13" text-anchor="middle"><text x="36" y="103">초기</text><text x="102" y="103">우발</text><text x="168" y="103">마모</text></g></svg><p><b class="n">2</b>고장률은 아직 멀쩡한 설비가 단위 시간에 고장 나는 빈도다. 세 그림은 형상모수 β(베타)가 서로 다른 와이블 분포다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="고장 난 설비와 관측만 끝난 설비의 수평 막대"><g stroke="#0072B2" stroke-width="6"><path d="M15 25H90M15 55H130M15 85H165"/></g><path d="M90 14l10 18h-20zM165 74l10 18h-20z" fill="#D55E00"/><circle cx="130" cy="55" r="8" fill="#fff" stroke="#0072B2" stroke-width="3"/><text x="143" y="60" font-size="13">관측 끝</text></svg><p><b class="n">3</b>고장 전에 관측이 끝난 설비도 있다. 이 상태가 우측 중도절단이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="계단 모양의 생존확률 추정"><path d="M20 8V92H192" fill="none" stroke="#8a96a3" stroke-width="2"/><path d="M20 16H60V34H120V60H188" fill="none" stroke="#0072B2" stroke-width="4"/><circle cx="90" cy="34" r="6" fill="#fff" stroke="#0072B2" stroke-width="3"/><path d="M60 26l8 14h-16zM120 52l8 14h-16z" fill="#D55E00"/></svg><p><b class="n">4</b>고장이 난 때만 생존확률을 낮춘다. 관측이 끝난 설비도 그때까지는 셈에 넣는다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 고장 유형을 바꾸는 β</h2>
+<p>β를 움직이며 오른쪽 고장률 선의 기울기가 어떻게 바뀌는지 보자.</p>
+<p class="note">형상모수 β(베타)는 고장률이 변하는 모양을 정한다. 척도모수 η(에타)는 약 63.2%가 고장 나는 시점이다.</p>
+<div class="ctl"><label>형상모수 β <input type="range" id="be" min="0.5" max="4" step="0.1" value="3"><output></output></label><label>척도모수 η <input type="range" id="et" min="600" max="1600" step="100" value="1000"><output></output></label><button class="pri" id="next">다음 고장 유형</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><div id="p1"></div><div id="p2"></div></div>
+<div class="stats"><div class="stat">B10 수명(10%가 고장 나는 시점)<b id="b10"></b></div><div class="stat">η에서의 고장률<b id="hr"></b></div></div>
+<p class="note">고장률의 세로축을 넘는 부분은 그리지 않았다.</p>
+<details><summary>더 보기: 계산식</summary><div class="eq">생존확률 R(t) = exp(−(t/η)<sup>β</sup>), &nbsp; 고장률 h(t) = (β/η)(t/η)<sup>β−1</sup></div><p>exp(x)는 eˣ을 뜻한다(e는 약 2.718). t=η이면 β와 관계없이 R=e⁻¹≈0.368이다. 그래서 약 63.2%가 고장 난다.</p><p>고장률과 확률은 다른 값이다. η까지 버틴 설비가 다음 100 h 안에 고장 날 확률은 <b id="pr"></b>다.</p></details></section>
+
+<section class="card"><h2>작은 숫자 예제: 관측만 끝난 설비를 빼면</h2>
+<p>버튼 하나가 설비 한 대다. 시간은 고장 나거나 관측이 끝난 때다.</p>
+<p>버튼을 눌러 “고장”과 “관측 끝”을 바꿔 보자. 모두 넣은 파란 선과, 관측만 끝난 설비를 뺀 회색 선을 비교한다.</p>
+<div class="ctl" id="us"></div><p class="say" id="say2" aria-live="polite"></p>
+<div class="row"><div><div id="p3"></div><div class="legend"><span><i style="background:#0072B2"></i>파란 실선: 모두 넣은 추정</span><span><i style="background:#8a96a3"></i>회색 점선: 관측만 끝난 설비를 뺀 추정</span><span><i style="background:#D55E00"></i>고장(세모)</span><span>흰 원: 관측 끝</span></div></div>
+<div><div class="tw"><table><thead><tr><th class="num">고장 시각</th><th class="num">남은 설비</th><th>계산</th><th class="num" style="white-space:nowrap">생존확률</th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
+<p>남은 설비는 고장 직전까지 돌고 있던 설비다. 고장이 날 때마다 (1 − 고장 수 ÷ 남은 설비 수)를 곱한다. 이 방법을 카플란-마이어(Kaplan-Meier) 추정이라고 한다.</p>
+<p class="note">관측이 끝난 이유가 고장 위험과 관계없다고 가정한다. 상태가 나빠 보여서 관측을 끝냈다면 이 계산은 맞지 않을 수 있다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>β의 범위</th><th>고장률</th><th>고장 유형</th><th>생각할 수 있는 원인</th></tr></thead><tbody>
+<tr><th>1보다 작다</th><td>시간이 갈수록 준다</td><td>초기 고장</td><td>제조 불량, 설치 불량</td></tr>
+<tr><th>1이다</th><td>일정하다</td><td>우발 고장</td><td>갑작스러운 과부하</td></tr>
+<tr><th>1보다 크다</th><td>시간이 갈수록 는다</td><td>마모 고장</td><td>마모, 피로, 부식</td></tr></tbody></table></div><p class="note">원인은 예를 든 것이다. 고장률의 모양만으로 원인을 정할 수는 없다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>같은 종류 설비의 수명 기록으로 교체 주기를 정할 때 쓴다.</li><li>β가 1이면 사용한 시간이 고장률을 바꾸지 않는다. 오래 썼다는 이유만으로 미리 바꿔도 고장률은 낮아지지 않는다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 고장률은 고장 날 확률이다.<br><span class="right">사실</span> 고장률은 시간당 빈도이고 단위가 있다. 단위에 따라 1보다 클 수도 있다.</li><li><span class="wrong">오해</span> η는 모든 설비가 고장 나는 시점이다.<br><span class="right">사실</span> η까지 약 36.8%는 고장 나지 않는다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>10대 중 4대는 고장 전에 관측이 끝났다. 6대가 고장 나는 동안에도 이 4대는 돌고 있었다. 4대를 빼고 생존확률을 추정하면?</p><button>변하지 않는다.</button><button>실제 자료를 모두 쓴 추정보다 높게 나온다.</button><button>실제 자료를 모두 쓴 추정보다 낮게 나온다.</button><p class="why say">정답은 3번이다. 고장 없이 버틴 설비를 빼면 남은 설비 수가 작아진다. 고장 한 번의 비중이 커져 수명이 짧아 보인다.</p></div></section>
+
+<script>
+{ // 예제 1: 와이블 분포의 생존확률과 고장률
+const X=2000,p1=new Plot('#p1',{w:480,h:350,x:[0,X],y:[0,1.05],xlabel:'운전 시간(h)',ylabel:'생존확률',label:'와이블 생존확률 곡선'}),p2=new Plot('#p2',{w:480,h:350,x:[0,X],y:[0,4],xlabel:'운전 시간(h)',ylabel:'고장률(1000 h당)',label:'와이블 고장률 곡선'});
+const halo={'paint-order':'stroke',stroke:'#fff','stroke-width':5};let b=3,n=1000;
+const R=t=>Math.exp(-((t/n)**b)),h=t=>1000*b/n*(t/n)**(b-1);
+function draw(){const B=n*(-Math.log(.9))**(1/b),one=Math.abs(b-1)<.01;
+ p1.clear().axes({nx:4});p1.line([[0,R(n)],[n,R(n)],[n,0]],{stroke:C.orange,'stroke-dasharray':'6 5'});p1.line([[0,.9],[B,.9],[B,0]],{stroke:C.green,'stroke-dasharray':'3 4'});p1.line(range(201,i=>[i*X/200,R(i*X/200)]),{'stroke-width':4});
+ p1.mark(n,R(n),'tri',{s:9});p1.mark(B,.9,'sq',{s:6,fill:C.green});p1.text(n,R(n),'η: 36.8% 생존',{...(n>1300?{dx:-10,dy:22,'text-anchor':'end'}:{dx:12,dy:-8}),fill:'#a63f00',...halo});p1.text(B,.9,'B10: 90% 생존',{dx:12,dy:-6,fill:C.green,...halo});
+ p2.y=[0,Math.max(4,Math.ceil(1.3*h(n)))];p2.clear().axes({nx:4});p2.line(range(400,i=>[(i+1)*X/400,h((i+1)*X/400)]).filter(q=>q[1]<=p2.y[1]),{'stroke-width':4});p2.mark(n,h(n),'tri',{s:9});p2.text(n,h(n),'η',{dy:-15,'text-anchor':'middle',fill:'#a63f00',...halo});
+ $('#b10').textContent=fmt(B,B<100?1:0)+' h';$('#hr').textContent=fmt(h(n))+'회/1000 h';$('#pr').textContent=fmt(100*(1-R(n+100)/R(n)),1)+'%';
+ $('#say').textContent=(one?'고장률이 일정하다. 우발 고장 유형이다.':b<1?'시간이 갈수록 고장률이 낮아진다. 초기 고장 유형이다.':'시간이 갈수록 고장률이 높아진다. 마모 고장 유형이다.')+` η=${n} h까지 약 63.2%가 고장 난다.`+` 이때 고장률은 1000 h당 ${fmt(h(n))}회, 1 h당 ${+(h(n)/1000).toFixed(5)}회다. 고장률은 확률이 아니라 빈도다.`}
+const S=[slider('#be',v=>{b=v;draw()},v=>v.toFixed(1)),slider('#et',v=>{n=v;draw()},v=>v+' h')],set=(s,v)=>{s.value=v;s.dispatchEvent(new Event('input'))};
+$('#next').onclick=()=>set(S[0],b<1?1:b<1.05?3:.5);$('#reset').onclick=()=>{set(S[0],3);set(S[1],1000)}}
+{ // 예제 2: 카플란-마이어 추정. 고장 시각은 모두 다르다
+const T=[200,400,500,700,800,1000],F=[1,0,1,0,1,0];
+const pl=new Plot('#p3',{w:600,h:360,x:[0,1100],y:[0,1.08],xlabel:'운전 시간(h)',ylabel:'생존확률',label:'두 가지 생존확률 추정의 계단 그래프'});
+const ro=s=>s+(/[036]$/.test(s)?'으로':'로');
+const km=u=>{let s=1;return u.map((q,i)=>{const m=u.length-i,a=s;if(q.f)s*=1-1/m;return{...q,m,a,s}})};
+const step=(K,end)=>{const o=[[0,1]];for(const q of K)if(q.f)o.push([q.t,q.a],[q.t,q.s]);o.push([end,o.at(-1)[1]]);return o};
+const at=(K,t)=>{let s=1;for(const q of K)if(q.t<=t)s=q.s;return s};
+const bs=T.map((t,i)=>{const b=document.createElement('button');b.onclick=()=>{F[i]=F[i]?0:1;go()};$('#us').append(b);return b});
+function go(){const U=T.map((t,i)=>({t,f:F[i]})),K=km(U),D=km(U.filter(q=>q.f)),c=F.filter(f=>!f).length;
+ bs.forEach((b,i)=>{b.textContent=`${T[i]} h: ${F[i]?'고장':'관측 끝'}`;b.setAttribute('aria-pressed',!!F[i])});
+ pl.clear().axes();if(D.length)pl.line(step(D,D.at(-1).t),{stroke:C.gray,'stroke-dasharray':'7 5','stroke-width':3});pl.line(step(K,1000),{'stroke-width':4});
+ K.forEach(q=>q.f?pl.mark(q.t,q.s,'tri',{s:8}):pl.dot(q.t,q.s,{r:7,fill:'#fff',stroke:C.blue,'stroke-width':3}));
+ $('#tb').innerHTML=K.filter(q=>q.f).map(q=>`<tr><td class="num">${q.t} h</td><td class="num">${q.m}대</td><td style="white-space:nowrap">${fmt(q.a,3)} × (1 − 1/${q.m})</td><td class="num">${fmt(q.s,3)}</td></tr>`).join('')||'<tr><td colspan="4">고장이 없다.</td></tr>';
+ let g=0,w=0;for(const q of D){const d=at(K,q.t)-q.s;if(d>g+1e-9){g=d;w=q.t}}
+ $('#say2').textContent=!D.length?'고장이 한 번도 없었다. 관측한 동안의 생존확률은 1로 남는다.':!c?'모든 설비가 고장 났다. 뺄 설비가 없어 두 선이 같다.':g<1e-9?'관측만 끝난 설비가 첫 고장보다 먼저 빠졌다. 그래서 두 선이 같다.':`${w} h의 생존확률은 모두 넣으면 ${fmt(at(K,w),3)}이다. 관측만 끝난 ${c}대를 빼면 ${ro(fmt(at(D,w),3))} 낮아져 수명이 짧아 보인다.`}
+go()}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="29_RUL과_EOL.html">RUL과 EOL</a><a href="35_MC_Dropout과_RUL분위수.html">MC Dropout과 RUL 분위수</a><a href="36_RA와_PH.html">RA와 PH</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

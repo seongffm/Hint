@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클래스 불균형과 증강 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">학습과 일반화 · 강의노트 p.57</p><h1>클래스 불균형과 증강<small>Class Imbalance &amp; Data Augmentation</small></h1>
+<p class="one">정상 자료는 많고 고장 자료는 적은 상태를 클래스 불균형이라고 한다. 증강은 학습자료를 조금씩 바꾼 사본을 더하는 방법이다.</p><p class="analogy"><b>비유</b> 100문제 중 5문제만 고장 문제라면 고장 문제를 연습할 기회가 적다. 그 문제의 배점을 높이거나, 조금 바꾼 문제를 더 풀어 본다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 점이 많고 고장 점이 두 개인 그림"><g fill="#0072B2"><circle cx="24" cy="30" r="6"/><circle cx="44" cy="52" r="6"/><circle cx="28" cy="76" r="6"/><circle cx="62" cy="28" r="6"/><circle cx="66" cy="82" r="6"/><circle cx="82" cy="54" r="6"/><circle cx="98" cy="30" r="6"/><circle cx="104" cy="78" r="6"/><circle cx="120" cy="54" r="6"/></g><path d="M146 32l8 14h-16zM170 62l8 14h-16z" fill="#D55E00"/></svg><p><b class="n">1</b>설비는 대부분 정상으로 돈다. 그래서 고장 자료가 적은 불균형이 생긴다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="경계가 고장 쪽으로 치우쳐 고장 하나를 놓친 그림"><path d="M158 8V102" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="34" cy="34" r="6"/><circle cx="54" cy="72" r="6"/><circle cx="84" cy="44" r="6"/><circle cx="104" cy="80" r="6"/><circle cx="118" cy="38" r="6"/></g><path d="M140 52l8 14h-16zM178 42l8 14h-16z" fill="#D55E00"/><path d="M130 50l20 20M150 50l-20 20" stroke="#1d2733" stroke-width="2.5"/></svg><p><b class="n">2</b>두 집단이 겹치면 경계가 고장 쪽으로 치우칠 수 있다. 그러면 고장을 놓친다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="고장 점의 비중을 키워 경계가 정상 쪽으로 옮겨진 그림"><path d="M158 8V102" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><path d="M112 8V102" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="34" cy="34" r="6"/><circle cx="54" cy="72" r="6"/><circle cx="84" cy="44" r="6"/><circle cx="94" cy="84" r="6"/><circle cx="124" cy="24" r="6"/></g><path d="M140 48l14 24h-28zM180 38l14 24h-28z" fill="#D55E00"/></svg><p><b class="n">3</b>예측이 정답에서 벗어난 정도를 손실이라고 하고, 학습은 손실을 줄인다. 클래스마다 손실에 곱하는 수를 클래스 가중치라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="설비별로 나눈 뒤 학습자료에만 사본을 더하는 흐름"><g font-size="13" text-anchor="middle"><rect x="6" y="40" width="54" height="30" rx="5" fill="#e8f1f8" stroke="#0072B2"/><text x="33" y="60">설비별</text><rect x="84" y="10" width="46" height="28" rx="5" fill="#e8f1f8" stroke="#0072B2"/><text x="107" y="29">학습</text><rect x="148" y="10" width="46" height="28" rx="5" fill="#fff" stroke="#0072B2" stroke-dasharray="4 3"/><text x="171" y="29">+ 사본</text><rect x="84" y="72" width="82" height="28" rx="5" fill="#f4f6f9" stroke="#8a96a3"/><text x="125" y="91">검증·시험</text></g><path d="M60 50L84 26M60 60L84 84M130 24H148" stroke="#1d2733" stroke-width="2"/></svg><p><b class="n">4</b>설비별로 먼저 나눈다. 증강한 사본은 학습자료에만 더한다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 고장에 가중치를 주면</h2>
+<p>고장 가중치를 올리며 경계와 재현율, 정밀도를 보자. 가중치가 5이면 실제 고장인 표본의 손실에 5를 곱한다.</p>
+<p>정상의 가중치는 1로 둔다. 그래서 여기서 균형 가중치는 정상 수를 고장 수로 나눈 값이다.</p>
+<div class="ctl"><label>고장 비율 <input type="range" id="fr" min="0" max="5" step="1" value="0"><output></output></label><label>고장 가중치 <input type="range" id="cw" min="1" max="20" step="0.1" value="1"><output></output></label><button class="pri" id="bal">균형 가중치로</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>고장(세모)</span><span>실선: 지금 경계</span><span>점선: 가중치 1의 경계</span></div></div>
+<div><div class="tw"><table><thead><tr><th>검증 결과</th><th class="num">가중치 1</th><th class="num">지금</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">재현율은 실제 고장 중 찾아낸 비율이다. 정밀도는 고장이라고 판정한 것 중 진짜 고장의 비율이다.</p>
+<p class="note">그림은 학습자료 200개다. 표는 고장 비율이 같은 검증자료(설정을 고를 때 쓰는 자료) 1,000개로 계산했다. 경계는 로지스틱 회귀라는 직선 분류 방법으로 구했다. 이 방법의 손실은 정답에 준 확률이 낮을수록 커진다.</p></div></div></section>
+
+<section class="card"><h2>증강: 진동 파형을 조금 바꾸기</h2>
+<p>바꾸는 방법과 세기를 고르고, 무엇이 달라지고 무엇이 남는지 보자. 첨도는 뾰족한 충격이 있을 때 커지기 쉬운 값이다.</p>
+<div class="ctl"><label>방법 <select id="am"><option value="n">잡음 추가</option><option value="s">시간 이동</option><option value="k">크기 조절</option></select></label><label>세기 <input type="range" id="as" min="0" max="100" step="5" value="20"><output></output></label><button id="r3">처음부터</button></div>
+<p class="say" id="say3" aria-live="polite"></p>
+<div class="row"><div id="p3"></div><div class="tw"><table><thead><tr><th>특성</th><th class="num">원본</th><th class="num">증강본</th></tr></thead><tbody id="tb3"></tbody></table><p class="note">RMS는 진동의 전체 크기를 나타낸다. 그림의 가로축은 측정한 순서다.</p></div></div></section>
+
+<section class="card"><h2>작은 숫자 예제: 균형 맞추기</h2>
+<p>표본의 개수를 바꾸는 방법을 재표집이라고 한다. 정상을 줄이면 과소표집, 고장을 늘리면 과대표집이다.</p>
+<details><summary>더 보기: 가중치와 재표집을 숫자로 비교하기</summary>
+<p>학습자료 10개에서 고장 개수를 바꿔 보자. 두 클래스의 비중을 같게 하는 세 가지 방법을 비교한다.</p>
+<div class="ctl"><label>고장 개수 <input type="range" id="nf" min="1" max="5" step="1" value="2"><output></output></label><button id="r2">처음부터</button></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="eq" style="font-family:inherit;font-size:18px">균형 가중치 = 전체 개수 ÷ (클래스 수 × 그 클래스의 개수)</div>
+<div class="tw"><table><thead><tr><th>방법</th><th class="num">정상</th><th class="num">고장</th><th>하는 일</th></tr></thead><tbody id="tb2"></tbody></table></div></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>방법</th><th>바꾸는 것</th><th>주의할 점</th></tr></thead><tbody>
+<tr><th>클래스 가중치</th><td>클래스별 손실의 비중</td><td>오경보가 늘 수 있다</td></tr>
+<tr><th>재표집</th><td>표본의 개수</td><td>줄이면 정보를 버리고, 복사하면 같은 표본이 되풀이된다</td></tr>
+<tr><th>증강</th><td>표본의 모양</td><td>라벨이 그대로 맞는 변형만 쓴다</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>고장을 놓치는 손해와 오경보의 손해를 함께 따져 가중치를 정한다.</li><li>증강본은 원본과 같은 설비 번호로 묶는다. 나누기 전에 증강하면 닮은 사본이 시험자료에 들어갈 수 있다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 정확도가 95%면 고장도 잘 찾는다.<br><span class="right">사실</span> 고장이 5%이면 모두 정상이라고 답해도 95%다. 재현율과 정밀도를 본다.</li><li><span class="wrong">오해</span> 증강하면 새로운 고장 정보가 생긴다.<br><span class="right">사실</span> 원본을 바꾼 사본이다. 자료에 없던 고장 종류는 여전히 없다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>설비 10대의 진동 자료로 고장 분류기를 만든다. 증강은 언제 해야 할까?</p><button>자료를 나누기 전에 전체 자료에 한다.</button><button>설비별로 나눈 뒤 시험자료에만 한다.</button><button>설비별로 나눈 뒤 학습자료에만 한다.</button><p class="why say">정답은 3번이다. 먼저 증강하면 한 원본의 사본이 학습과 시험에 함께 들어갈 수 있다. 시험자료는 실제 자료 그대로 둔다.</p></div></section>
+
+<script>
+{ // 숫자 뒤 조사
+const ro=s=>s+(/[036]$/.test(s)?'으로':'로'),da=s=>s+(/[2459]$/.test(s)?'다':'이다');
+// 정상 수 ÷ 고장 수의 표시. 나누어떨어지지 않으면 분수와 반올림값을 함께 쓴다.
+const rt=(a,b,u='')=>/\.\d{3}/.test(String(a/b))?(g=>`${a/g}/${b/g}${u}(약 ${fmt(a/b)}${u})`)(((x,y)=>{while(y)[x,y]=[y,x%y];return x})(a,b)):a/b+u;
+{ // 예제 1: 가중 로지스틱 회귀(뉴턴법). 기울기에만 아주 작은 규제(0.01)를 두었다.
+const r=rng(5),mk=(n,mx,my,c)=>range(n,()=>[clamp(mx+1.25*r.n(),.3,9.7),clamp(my+1.25*r.n(),.3,9.7),c]);
+const A0=mk(190,3.8,4,0),A1=mk(100,6.2,5.9,1),B0=mk(950,3.8,4,0),B1=mk(500,6.2,5.9,1),FR=[5,10,20,30,40,50];
+const solve3=(M,b)=>{const m=M.map((q,i)=>[...q,b[i]]);for(let i=0;i<3;i++)for(let k=0;k<3;k++)if(k!==i){const f=m[k][i]/m[i][i];for(let j=i;j<4;j++)m[k][j]-=f*m[i][j]}return m.map((q,i)=>q[3]/q[i])};
+function fit(D,cw){let b=[0,0,0];for(let t=0;t<40;t++){const g=[0,.01*b[1],.01*b[2]],H=[[0,0,0],[0,.01,0],[0,0,.01]];for(const[x,y,c]of D){const v=[1,x-5,y-5],p=1/(1+Math.exp(-(b[0]+b[1]*v[1]+b[2]*v[2]))),w=c?cw:1;for(let i=0;i<3;i++){g[i]+=w*(p-c)*v[i];for(let j=0;j<3;j++)H[i][j]+=w*p*(1-p)*v[i]*v[j]}}const s=solve3(H,g);b=b.map((v,i)=>v-s[i]);if(Math.max(...s.map(Math.abs))<1e-10)break}return b}
+const sc=(b,x,y)=>b[0]+b[1]*(x-5)+b[2]*(y-5);
+const ev=(b,V)=>{let tp=0,fp=0,fn=0;for(const[x,y,c]of V){const h=sc(b,x,y)>0;if(h&&c)tp++;else if(h)fp++;else if(c)fn++}return{tp,fp,fn,re:tp/(tp+fn),pr:tp+fp?tp/(tp+fp):NaN}};
+const p=new Plot('#p1',{w:600,h:400,x:[0,10],y:[0,10],xlabel:'진동 크기',ylabel:'충격 정도',label:'학습자료와 분류 경계'});let k=0,cw=1,bal=false;
+// 경계가 세로에 가까워도 그릴 수 있도록 사각형을 잘라 고장 쪽 영역을 만든다.
+const side=(b,s)=>{const Q=[[0,0],[10,0],[10,10],[0,10]],o=[];Q.forEach((a,i)=>{const c=Q[(i+1)%4],u=s*sc(b,...a),v=s*sc(b,...c);if(u>=0)o.push(a);if(u*v<0){const t=u/(u-v);o.push([a[0]+t*(c[0]-a[0]),a[1]+t*(c[1]-a[1])])}});return o};
+const edge=b=>side(b,1).filter(q=>Math.abs(sc(b,...q))<1e-9);
+function draw(){const n1=2*FR[k],n0=200-n1,D=[...A0.slice(0,n0),...A1.slice(0,n1)],V=[...B0.slice(0,5*n0),...B1.slice(0,5*n1)],b1=fit(D,1),b=fit(D,cw),e1=ev(b1,V),e=ev(b,V);
+ p.clear().axes();const a=side(b,1),z=side(b,-1);if(a.length>2)p.poly(a,{fill:C.orange,'fill-opacity':.12});if(z.length>2)p.poly(z,{fill:C.blue,'fill-opacity':.1});
+ D.forEach(q=>q[2]?p.mark(q[0],q[1],'tri',{s:6}):p.dot(q[0],q[1],{r:5}));if(cw>1)p.line(edge(b1),{stroke:C.ink,'stroke-width':2,'stroke-dasharray':'7 5'});p.line(edge(b),{stroke:C.ink,'stroke-width':4});
+ const row=(n,f)=>`<tr><th>${n}</th><td class="num">${f(e1)}</td><td class="num">${f(e)}</td></tr>`;
+ $('#tb').innerHTML=row('재현율',q=>fmt(q.re,3))+row('정밀도',q=>fmt(q.pr,3))+row('놓친 고장',q=>q.fn+'개')+row('오경보',q=>q.fp+'개');
+ const N=5*n1,x=v=>fmt(v,3);
+ $('#say').textContent=cw===1?`고장 ${N}개 중 ${e.fn}개를 놓쳤다. `+(FR[k]<=20?'고장 자료가 적어 경계가 고장 쪽으로 치우쳐 있다.':FR[k]===50?'정상과 고장의 수가 같아 균형 가중치도 1이다.':'고장 자료가 정상보다 조금 적다.'):e.fn<e1.fn&&e.fp>e1.fp?`${bal?`균형 가중치는 ${n0} ÷ ${n1} = ${rt(n0,n1)}${FR[k]===30?'이다':da(String(n0/n1)).slice(String(n0/n1).length)}. `:''}경계가 정상 쪽으로 옮겨 갔다. 놓친 고장은 ${e1.fn}개에서 ${e.fn}개로 줄고, 오경보는 ${e1.fp}개에서 ${e.fp}개로 늘었다.`:'가중치를 조금만 바꾸어 판정이 거의 달라지지 않았다.';}
+const set=(s,v)=>{s.value=v;s.dispatchEvent(new Event('input'))};
+const s2=slider('#cw',v=>{cw=v;bal=false;draw()},v=>v.toFixed(1)+'배'),s1=slider('#fr',v=>{k=v;set(s2,s2.value)},v=>FR[v]+'%');
+// 슬라이더는 0.1 단위라서, 버튼을 누르면 정확한 비를 따로 넣어 다시 학습한다.
+$('#bal').onclick=()=>{const a=100-FR[k],b=FR[k];set(s2,a/b);cw=a/b;bal=true;s2.parentElement.querySelector('output').textContent=rt(a,b,'배');draw()};$('#reset').onclick=()=>{set(s1,0);set(s2,1)}}
+{ // 예제 2: 충격이 섞인 파형을 실제로 변형하고 특성을 다시 계산한다.
+const n=512,r=rng(12),e=range(n,()=>r.n()),O=range(n,i=>{const t=(i+90)%128;return .25*Math.sin(2*Math.PI*i/64)+2.6*Math.exp(-t/9)*Math.sin(2*Math.PI*t/9)+.12*r.n()});
+const rms=a=>Math.sqrt(mean(a.map(v=>v*v))),ku=a=>{const m=mean(a),v=mean(a.map(x=>(x-m)**2));return mean(a.map(x=>(x-m)**4))/v/v},R=rms(O),K=ku(O);
+const o={w:640,h:170,x:[0,n],y:[-5,5],m:[24,10,26,48]},p=new Plot((()=>{const d=document.createElement('div');$('#p3').append(d);return d})(),{...o,label:'원본 파형'}),q=new Plot((()=>{const d=document.createElement('div');$('#p3').append(d);return d})(),{...o,label:'증강한 파형'});
+const go=()=>{const m=$('#am').value,s=+$('#as').value/100,h=Math.round(s*64),Y=m==='n'?O.map((v,i)=>v+s*R*e[i]):m==='s'?O.map((_,i)=>O[(i-h+2*n)%n]):O.map(v=>v*(1+s)),a=rms(Y),b=ku(Y);
+ $('#as').parentElement.querySelector('output').textContent=m==='n'?`잡음의 설정 표준편차 = 원본 RMS의 ${Math.round(s*100)}%`:m==='s'?`${h}칸 이동`:`${(1+s).toFixed(2)}배`;
+ [[p,O,C.gray,'원본'],[q,Y,C.blue,'증강본']].forEach(([g,v,c,t])=>{g.clear().axes({yt:[-4,0,4]});g.line(v.map((y,i)=>[i,y]),{stroke:c,'stroke-width':1.8});el('text',{x:56,y:17,'font-size':15,'font-weight':700,fill:C.ink,text:t},g.svg)});
+ $('#tb3').innerHTML=`<tr><th>RMS</th><td class="num">${fmt(R)}</td><td class="num">${fmt(a)}</td></tr><tr><th>첨도</th><td class="num">${fmt(K)}</td><td class="num">${fmt(b)}</td></tr>`;
+ $('#say3').textContent=s===0?'원본과 같은 파형이다. 세기를 바꿔 보자.':m==='n'?`첨도가 ${fmt(K)}에서 ${ro(fmt(b))} 바뀌었다. `+(b<.7*K?'충격이 여전히 보이는지, 원래 라벨이 맞는지 확인하자.':'충격은 아직 잘 보인다.'):m==='s'?'충격이 나타나는 위치만 달라졌다. RMS와 첨도는 그대로다.':`RMS는 ${fmt(R)}에서 ${ro(fmt(a))} 커지고 첨도는 그대로다. 진동 크기로 고장을 판정한다면 라벨이 맞지 않게 될 수 있다.`};
+$('#am').onchange=go;$('#as').oninput=go;$('#r3').onclick=()=>{$('#am').value='n';$('#as').value=20;go()};go()}
+{ // 예제 3: 균형 가중치와 재표집
+const s=slider('#nf',f=>{const n=10-f,a=10/(2*n),b=10/(2*f),row=(m,x,y,t)=>`<tr><th>${m}</th><td class="num">${x}</td><td class="num">${y}</td><td>${t}</td></tr>`;
+ $('#tb2').innerHTML=row('처음 개수',n+'개',f+'개','그대로')+row('균형 가중치',fmt(a,3),fmt(b,3),'표본은 그대로 두고 손실에 곱한다')+row('과소표집',f+'개',f+'개','정상을 무작위로 덜어 낸다')+row('과대표집',n+'개',n+'개','고장을 복원추출해 늘린다');
+ $('#say2').textContent=f===5?'처음부터 5개씩으로 같다. 가중치는 둘 다 1이고 재표집도 필요 없다.':`고장의 가중치는 10 ÷ (2 × ${f}) ${/\.\d{4}/.test(String(b))?'≈':'='} ${da(String(+b.toFixed(3)))}. 정상 가중치 ${/\.\d{4}/.test(String(a))?'약 ':''}${+a.toFixed(3)}의 ${rt(n,f,'배')}다. 가중치에 개수를 곱하면 둘 다 5가 된다.`},v=>v+'개');
+$('#r2').onclick=()=>{s.value=2;s.dispatchEvent(new Event('input'))}}
+}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="01_혼동행렬과_F1.html">혼동행렬과 F1</a><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a><a href="06_시간영역_특성.html">시간영역 특성</a><a href="45_과적합과_자료_나누기.html">과적합과 자료 나누기</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

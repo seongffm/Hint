@@ -17,6 +17,8 @@ manufacturing-equipment-health/
 │   │   └── cwru_features.npz            # 실습 2·3·5·6의 입력 특성
 │   └── day-03-prognostics/              # Health Index와 RUL 예지
 │       └── sim_hi.npz                   # 실습 3~6의 입력 HI 데이터
+├── resources/
+│   └── day-03-supplementary/            # 색인과 주제별 HTML 52개로 이루어진 보조자료
 ├── requirements.txt
 └── .gitignore
 ```
@@ -32,6 +34,14 @@ manufacturing-equipment-health/
 - `period-07/`: Feature Table 참고 노트북
 
 두 Period 5 노트북은 주제와 파일명은 같지만 내용이 다른 자료이므로, 출처 기간별 디렉터리에 분리해 보존합니다. 상세한 구분은 [`supplementary/README.md`](notebooks/day-02-signal-processing/supplementary/README.md)에서 확인할 수 있습니다.
+
+## 3일차 인터랙티브 보조자료
+
+[`resources/day-03-supplementary/`](resources/day-03-supplementary/README.md)에는 3일차 학습을 돕는 독립 실행형 HTML 자료를 둡니다. 색인 페이지 1개와 주제별 페이지 52개로 구성되며, 이상탐지·특성 추출·머신러닝·딥러닝·수명예지를 교시별 또는 주제별로 탐색할 수 있습니다.
+
+- 시작점: [`index.html`](resources/day-03-supplementary/index.html)
+- 별도 설치나 외부 라이브러리 없이 브라우저에서 열 수 있습니다.
+- 상세 구성과 이용 방법은 [폴더 README](resources/day-03-supplementary/README.md)에서 확인합니다.
 
 ## 실행 방법
 

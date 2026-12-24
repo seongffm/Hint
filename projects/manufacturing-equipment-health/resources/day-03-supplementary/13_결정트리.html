@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결정트리 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">트리와 앙상블 · 강의노트 p.43~46, Q11</p><h1>결정트리<small>Decision Tree</small></h1>
+<p class="one">예, 아니요로 답하는 질문을 이어 가며 자료를 나누고 정상과 고장을 판정하는 방법이다.</p><p class="analogy"><b>비유</b> 스무고개처럼 질문을 하나씩 던진다. 답을 가장 잘 갈라 주는 질문을 먼저 고른다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상과 고장이 섞인 상자"><rect x="35" y="15" width="130" height="80" rx="8" fill="#f4f6f9" stroke="#8a96a3"/><g fill="#0072B2"><circle cx="60" cy="38" r="8"/><circle cx="100" cy="72" r="8"/><circle cx="140" cy="38" r="8"/></g><path d="M100 28l9 16h-18zM60 62l9 16h-18zM140 62l9 16h-18z" fill="#D55E00"/></svg><p><b class="n">1</b>처음 상자에는 정상과 고장이 섞여 있다. 이 상자를 노드라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="질문으로 두 갈래로 나뉘는 그림"><rect x="40" y="8" width="120" height="30" rx="6" fill="#e8f1f8" stroke="#0072B2"/><text x="100" y="28" font-size="13" text-anchor="middle">진동 &lt; 5.5 ?</text><path d="M80 38L45 72M120 38L155 72" stroke="#1d2733" stroke-width="2"/><g font-size="13" text-anchor="middle"><text x="40" y="56">예</text><text x="168" y="56">아니요</text></g><rect x="15" y="74" width="60" height="28" rx="6" fill="#f4f6f9" stroke="#8a96a3"/><rect x="125" y="74" width="60" height="28" rx="6" fill="#f4f6f9" stroke="#8a96a3"/></svg><p><b class="n">2</b>특성 하나와 자르는 값 하나로 질문을 만든다. 이 값을 임계값이라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="섞인 상자와 한 종류만 있는 상자의 비교"><rect x="10" y="25" width="82" height="50" rx="8" fill="#f4f6f9" stroke="#8a96a3"/><rect x="108" y="25" width="82" height="50" rx="8" fill="#f4f6f9" stroke="#8a96a3"/><circle cx="33" cy="50" r="9" fill="#0072B2"/><path d="M69 39l10 18h-20z" fill="#D55E00"/><circle cx="131" cy="50" r="9" fill="#0072B2"/><circle cx="167" cy="50" r="9" fill="#0072B2"/><g font-size="13" text-anchor="middle"><text x="51" y="95">불순도 큼</text><text x="149" y="95">불순도 0</text></g></svg><p><b class="n">3</b>섞인 정도를 불순도로 잰다. 불순도가 가장 많이 줄어드는 질문을 고른다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="질문이 이어지고 잎에서 판정하는 트리"><g stroke="#1d2733" stroke-width="2"><path d="M100 22L55 46M100 22L145 46M145 58L115 84M145 58L175 84"/></g><g fill="#e8f1f8" stroke="#0072B2"><rect x="70" y="6" width="60" height="22" rx="5"/><rect x="115" y="42" width="60" height="22" rx="5"/></g><g font-size="12" text-anchor="middle"><text x="100" y="21">질문 1</text><text x="145" y="57">질문 2</text></g><circle cx="55" cy="54" r="9" fill="#0072B2"/><circle cx="112" cy="92" r="9" fill="#0072B2"/><path d="M176 82l10 18h-20z" fill="#D55E00"/><text x="55" y="80" font-size="12" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">정상</text></svg><p><b class="n">4</b>나뉜 상자에서 되풀이한다. 질문이 끝난 상자를 잎이라고 하고 여기서 판정한다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 가장 좋은 임계값 찾기</h2>
+<p>임계값을 움직이면 시험한 곳의 감소량이 막대로 남는다. 감소량이 0이면 막대가 보이지 않는다. 감소량이 가장 큰 곳을 찾아보자.</p>
+<div class="ctl"><label>임계값 <input type="range" id="t" min="1.5" max="9.5" step="1" value="3.5"><output></output></label><button class="pri" id="best">최적 임계값 찾기</button><button id="reset">처음부터</button><label>자료 <select id="ds"><option value="0">깨끗이 나뉘는 자료(p.45)</option><option value="1">섞여 있는 자료(Q11)</option></select></label></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div id="p2"></div><div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>고장(세모)</span><span><i style="background:#8a4f9e"></i>Entropy 감소량</span><span><i style="background:#00805c"></i>Gini 감소량</span></div></div>
+<div><p>Entropy(엔트로피)와 Gini(지니)는 불순도를 재는 두 방법이다. 한 종류만 있으면 둘 다 0이다.</p>
+<div class="tw"><table><thead><tr><th>상자</th><th class="num">정상:고장</th><th class="num">Entropy</th><th class="num">Gini</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">가중 평균은 점이 많은 상자를 더 크게 반영한 평균이다. 부모에서 이 값을 빼면 감소량이 된다.</p></div></div>
+<p class="note">p.45에는 임계값 3.5의 Gini 감소량이 0.213으로 적혀 있다. 중간값을 0.41로 먼저 반올림한 결과다. 끝까지 정밀하게 계산하면 0.214다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 상자에 담긴 개수로 계산하기</h2>
+<p>정상 5개와 고장 5개를 두 상자로 나눈다. 왼쪽에 넣을 개수를 바꿔 보자.</p>
+<div class="ctl"><label>왼쪽 정상 <input type="range" id="a" min="0" max="5" value="4"><output></output></label><label>왼쪽 고장 <input type="range" id="b" min="0" max="5" value="1"><output></output></label><button id="r2">처음부터</button></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div id="p3"></div>
+<div class="eq" style="font-family:inherit;font-size:19px">Gini = 1 − (정상 비율² + 고장 비율²)</div>
+<div class="tw"><table><thead><tr><th>상자</th><th>Gini 계산</th><th class="num">Gini</th><th class="num">Entropy</th></tr></thead><tbody id="tb2"></tbody></table></div>
+<p class="note">Entropy는 각 비율 p에 대해 −p × log₂p를 구해 더한 값이다. 비율이 0인 항은 0으로 계산한다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>정상:고장 비율</th><th>상태</th><th class="num">Entropy</th><th class="num">Gini</th></tr></thead><tbody>
+<tr><th>100:0</th><td>한 종류만 있음</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>90:10</th><td>조금 섞임</td><td class="num">0.469</td><td class="num">0.18</td></tr>
+<tr><th>50:50</th><td>반반 섞임</td><td class="num">1.0</td><td class="num">0.5</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>“진동이 기준보다 큰가?”처럼 판정 과정을 질문으로 보여 줄 수 있다.</li><li>임계값은 학습자료에서 정해진다. 다른 설비에서는 다시 확인해야 한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 질문을 많이 할수록 좋은 트리다.<br><span class="right">사실</span> 너무 깊으면 우연한 흔들림까지 규칙으로 만든다. 깊이는 검증자료(설정을 고를 때 쓰는 자료)로 정한다.</li><li><span class="wrong">오해</span> 매번 최선의 질문을 고르면 전체 트리도 최선이다.<br><span class="right">사실</span> 지금 상자에서만 최선이다. 전체 트리가 최선이라는 보장은 없다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="0"><p>정상 5개, 고장 5개를 나누었다. Gini 불순도가 가장 많이 줄어드는 것은?</p><button>왼쪽 5:0, 오른쪽 0:5</button><button>왼쪽 4:1, 오른쪽 1:4</button><button>왼쪽 3:0, 오른쪽 2:5</button><p class="why say">정답은 1번이다. 두 상자의 불순도가 모두 0이 되어 0.5만큼 줄어든다. 2번은 0.180, 3번은 0.214만큼 줄어든다.</p></div></section>
+
+<script>
+{ // 불순도 계산은 두 예제가 함께 쓴다
+const ro=s=>s+(/[036]$/.test(s)?'으로':'로'),da=s=>s+(/[2459]$/.test(s)?'다':'이다');
+const gini=(a,b)=>a+b?1-(a/(a+b))**2-(b/(a+b))**2:0;
+const ent=(a,b)=>-sum([a,b].map(v=>v?v/(a+b)*Math.log2(v/(a+b)):0));
+const calc=(a,b,c,d,f)=>{const n=a+b+c+d,w=(a+b)/n*f(a,b)+(c+d)/n*f(c,d);return{p:f(a+c,b+d),l:f(a,b),r:f(c,d),w,g:f(a+c,b+d)-w}};
+{ // 예제 1: 임계값 탐색. y=0 정상, 1 고장
+const DS=[[0,0,0,0,0,1,1,1,1,1],[0,1,0,0,0,1,1,1,0,1]],T=range(9,i=>i+1.5);
+const p=new Plot('#p1',{w:600,h:170,x:[.4,10.6],y:[0,1],m:[30,16,48,58],xlabel:'진동 크기',label:'진동 크기 순서로 놓은 점과 임계값'});
+const q=new Plot('#p2',{w:600,h:230,x:[.4,10.6],y:[0,1.1],xlabel:'시험한 임계값',ylabel:'불순도 감소량',label:'임계값별 불순도 감소량'});
+let d=0,t=3.5,seen=new Set(),found=false;
+const cnt=t=>{const y=DS[d],k=t-.5,b=sum(y.slice(0,k)),D=sum(y.slice(k));return[k-b,b,10-k-D,D]};
+function draw(){seen.add(t);const c=cnt(t),E=calc(...c,ent),G=calc(...c,gini),mx=Math.max(...T.map(v=>calc(...cnt(v),gini).g)),top=G.g>mx-1e-9;
+ p.clear().axes({xt:range(10,i=>i+1),yt:[]});p.rect(.4,0,t,1,{fill:C.gray,'fill-opacity':.1});p.vline(t,{stroke:C.ink,'stroke-width':3,'stroke-dasharray':null});
+ DS[d].forEach((y,i)=>y?p.mark(i+1,.5,'tri',{s:11}):p.dot(i+1,.5,{r:11}));
+ el('text',{x:p.X(t)-10,y:20,'text-anchor':'end','font-size':15,fill:C.ink,text:'왼쪽'},p.svg);el('text',{x:p.X(t)+10,y:20,'font-size':15,fill:C.ink,text:'오른쪽'},p.svg);
+ q.clear().axes({xt:T});for(const v of seen){const k=cnt(v),e=calc(...k,ent).g,g=calc(...k,gini).g,o=v===t?1:.4;q.rect(v-.3,0,v,e,{fill:C.purple,'fill-opacity':o});q.rect(v,0,v+.3,g,{fill:C.green,'fill-opacity':o});if(v===t)q.text(v+.02,g,fmt(g,3),{dy:-5,'font-size':14,'font-weight':700,'stroke':'#fff','stroke-width':4,'paint-order':'stroke'})}
+ const row=(n,a,b,e,g)=>`<tr><td>${n}</td><td class="num">${a}:${b}</td><td class="num">${fmt(e,3)}</td><td class="num">${fmt(g,3)}</td></tr>`;
+ $('#tb').innerHTML=row('부모(나누기 전)',5,5,E.p,G.p)+row('왼쪽',c[0],c[1],E.l,G.l)+row('오른쪽',c[2],c[3],E.r,G.r)+`<tr><td>가중 평균</td><td></td><td class="num">${fmt(E.w,3)}</td><td class="num">${fmt(G.w,3)}</td></tr><tr><th>감소량</th><th></th><th class="num">${fmt(E.g,3)}</th><th class="num">${fmt(G.g,3)}</th></tr>`;
+ $('#say').textContent=(found?'후보 9개를 모두 계산했다. ':'')+(top?`임계값 ${t}에서 Gini 감소량이 ${ro(fmt(G.g,3))} 가장 크다. `+(G.w<1e-9?'두 상자에 한 종류씩만 남았다.':'그래도 섞인 점이 남아 있어 질문이 더 필요하다.'):`임계값 ${t}의 Gini 감소량은 ${da(fmt(G.g,3))}. `+(G.l<1e-9||G.r<1e-9?`${G.l<1e-9?'왼쪽':'오른쪽'}은 한 종류뿐이지만 ${G.l<1e-9?'오른쪽':'왼쪽'}은 아직 섞여 있다.`:'양쪽 상자에 정상과 고장이 모두 섞여 있다.'))}
+const s=slider('#t',v=>{t=v;found=false;draw()},v=>v.toFixed(1));
+const set=v=>{t=v;s.value=v;s.parentElement.querySelector('output').textContent=v.toFixed(1)};
+$('#best').onclick=()=>{T.forEach(v=>seen.add(v));set(T.reduce((a,v)=>calc(...cnt(v),gini).g>calc(...cnt(a),gini).g+1e-12?v:a));found=true;draw()};
+$('#ds').onchange=e=>{d=+e.target.value;seen.clear();found=false;draw()};
+$('#reset').onclick=()=>{d=0;$('#ds').value='0';seen.clear();found=false;set(3.5);draw()}}
+{ // 예제 2: 강의노트 Q11과 같은 숫자
+const p=new Plot('#p3',{w:700,h:130,x:[0,10],y:[0,1],m:[6,6,6,6],label:'두 상자에 담긴 정상과 고장'});let a=4,b=1;
+function go(){const c=5-a,d=5-b,no=a+b===0||a+b===10,E=calc(a,b,c,d,ent),G=calc(a,b,c,d,gini);p.clear();
+ [[.1,'왼쪽',a,b],[5.1,'오른쪽',c,d]].forEach(([x,n,u,v])=>{p.rect(x,.03,x+4.8,.97,{fill:'#f4f6f9',stroke:C.gray});p.text(x+.15,.76,`${n} ${u}:${v}`);range(u,i=>p.dot(x+1.5+i*.65,.7,{r:11}));range(v,i=>p.mark(x+1.5+i*.65,.28,'tri',{s:11}))});
+ const row=(n,u,v,g,e)=>{const m=u+v;return`<tr><td>${n}</td><td>${m?`1 − ((${u}/${m})² + (${v}/${m})²)`:'빈 상자'}</td><td class="num">${m?fmt(g,3):'–'}</td><td class="num">${m?fmt(e,3):'–'}</td></tr>`};
+ $('#tb2').innerHTML=row('부모(나누기 전)',5,5,G.p,E.p)+row('왼쪽',a,b,G.l,E.l)+row('오른쪽',c,d,G.r,E.r)+`<tr><th>감소량</th><td>${no?'–':`부모 − (${a+b}/10 × 왼쪽 + ${c+d}/10 × 오른쪽)`}</td><th class="num">${no?'–':fmt(G.g,3)}</th><th class="num">${no?'–':fmt(E.g,3)}</th></tr>`;
+ $('#say2').textContent=no?'한쪽 상자가 비어 있다. 양쪽에 점이 있어야 감소량을 계산한다.':a===b?'두 상자의 정상과 고장 비율이 부모와 같다. 이 질문은 도움이 되지 않는다.':G.w<1e-9?'두 상자가 모두 한 종류로 채워졌다. 이 자료에서 감소량이 가장 크다.':`Gini는 ${fmt(G.p,3)}에서 ${ro(fmt(G.w,3))}, Entropy는 ${fmt(E.p,3)}에서 ${ro(fmt(E.w,3))} 줄었다.`}
+const A=slider('#a',v=>{a=v;go()},v=>v+'개'),B=slider('#b',v=>{b=v;go()},v=>v+'개');
+$('#r2').onclick=()=>{A.value=4;B.value=1;[A,B].forEach(s=>s.dispatchEvent(new Event('input')))}}
+}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="14_배깅과_랜덤포레스트.html">배깅과 랜덤포레스트</a><a href="15_AdaBoost.html">AdaBoost</a><a href="11_Isolation_Forest.html">Isolation Forest</a><a href="45_과적합과_자료_나누기.html">과적합과 자료 나누기</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

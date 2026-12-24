@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마할라노비스 거리 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">통계·머신러닝 이상탐지 · 강의노트 p.24, p.71, Q06, Q15</p><h1>마할라노비스 거리<small>Mahalanobis Distance</small></h1>
+<p class="one">변수들이 함께 움직이는 방향까지 고려해, 정상의 중심에서 얼마나 먼지 재는 거리다.</p><p class="analogy"><b>비유</b> 키 180cm도 몸무게 45kg도 따로 보면 있을 수 있는 값이다. 하지만 두 값이 한 사람의 것이라면 드문 조합이다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="오른쪽 위로 기울어져 모인 정상 점"><g fill="#0072B2"><circle cx="52" cy="84" r="5"/><circle cx="68" cy="78" r="5"/><circle cx="76" cy="64" r="5"/><circle cx="92" cy="66" r="5"/><circle cx="98" cy="52" r="5"/><circle cx="114" cy="50" r="5"/><circle cx="122" cy="38" r="5"/><circle cx="138" cy="36" r="5"/><circle cx="150" cy="24" r="5"/></g><path d="M25 8V102H190" fill="none" stroke="#8a96a3"/></svg><p><b class="n">1</b>정상일 때 온도와 압력이 함께 오르내린다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 점을 둘러싼 네모 상자"><rect x="40" y="12" width="122" height="84" fill="none" stroke="#1d2733" stroke-width="2.5" stroke-dasharray="6 4"/><g fill="#0072B2"><circle cx="68" cy="78" r="5"/><circle cx="82" cy="66" r="5"/><circle cx="98" cy="54" r="5"/><circle cx="114" cy="46" r="5"/><circle cx="132" cy="34" r="5"/></g><path d="M142 72l9 16h-18z" fill="#D55E00"/></svg><p><b class="n">2</b>변수를 따로 보면 정상 범위가 네모가 된다. 세모도 정상으로 판정한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="정상 점을 둘러싼 기울어진 타원"><ellipse cx="100" cy="54" rx="72" ry="21" transform="rotate(-34 100 54)" fill="#e8f1f8" stroke="#0072B2" stroke-width="2.5"/><g fill="#0072B2"><circle cx="68" cy="78" r="5"/><circle cx="82" cy="66" r="5"/><circle cx="98" cy="54" r="5"/><circle cx="114" cy="46" r="5"/><circle cx="132" cy="34" r="5"/></g><path d="M142 72l9 16h-18z" fill="#D55E00"/></svg><p><b class="n">3</b>함께 움직이는 방향을 반영하면 범위가 타원이 된다. 세모는 밖에 있다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 네모와 타원의 판정 비교</h2>
+<p>“다음 예시 점”을 누르거나 그래프를 눌러 점을 옮겨 보자. 상관계수도 바꿔 보자. 축별 3시그마는 변수마다 평균 ± 3 × 표준편차를 정상 범위로 보는 방법이다.</p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상 자료(원)</span><span>점선 네모: 축별 3시그마</span><span>파란 타원: 마할라노비스 임계치</span><span>큰 표시: 지금 판정하는 점</span></div></div>
+<div><div class="ctl"><button class="pri" id="next">다음 예시 점</button><button id="reset">처음부터</button></div>
+<div class="ctl"><label>상관계수 ρ <input type="range" id="rho" min="0" max="0.95" step="0.05" value="0.8"><output></output></label></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="stats"><div class="stat">축별 3시그마<b id="bx"></b></div><div class="stat">마할라노비스<b id="mh"></b></div><div class="stat">거리 제곱 D²<b id="d2"></b></div></div>
+<p class="note">상관계수(ρ)는 두 변수가 함께 움직이는 정도다. 0이면 직선 관계가 없고, 1에 가까울수록 함께 커진다.</p></div></div>
+<p class="note">축의 숫자는 평균에서 표준편차의 몇 배만큼 떨어졌는지를 뜻한다. 정상 자료의 평균, 표준편차, 상관계수를 정확히 안다고 단순화했다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 거리 제곱 계산하기</h2>
+<p>두 값이 (3, 4)이고 평균은 (0, 0)이다. 두 변수의 표준편차는 모두 1이다.</p>
+<div class="ctl"><label>첫째 값 x₁ <input type="range" id="x1" min="-5" max="5" step="0.5" value="3"><output></output></label><label>둘째 값 x₂ <input type="range" id="x2" min="-5" max="5" step="0.5" value="4"><output></output></label><button id="q6">(3, 4)로 되돌리기</button></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="eq" id="eq"></div>
+<div class="tw"><table><thead><tr><th>판정 방법</th><th class="num">계산한 값</th><th class="num">임계치</th><th>판정</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p>상관이 0이고 표준편차가 1이면 보통의 거리와 같다. 상관이 있으면 함께 움직이는 방향의 거리는 짧게, 어긋난 방향의 거리는 길게 계산한다.</p>
+<p class="note">임계치 11.829는 정상 자료의 99.73%가 안에 들어오는 값이다. 두 변수가 함께 종 모양으로 흩어진다고(다변량 정규분포) 볼 때 카이제곱분포로 구한다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>축별 3시그마</th><th>마할라노비스 거리</th></tr></thead><tbody>
+<tr><th>보는 방법</th><td>변수를 하나씩 따로</td><td>여러 변수를 한꺼번에</td></tr>
+<tr><th>변수 사이의 상관</th><td>반영하지 않음</td><td>반영함</td></tr>
+<tr><th>정상 범위(변수 2개)</th><td>네모</td><td>타원</td></tr>
+<tr><th>결과</th><td>변수마다 판정 하나</td><td>거리 하나</td></tr>
+<tr><th>임계치 정하기</th><td>평균 ± 3 × 표준편차</td><td>카이제곱분포 또는 정상 자료의 분위수</td></tr></tbody></table></div>
+<p class="note">분위수는 자료를 작은 값부터 세웠을 때 정해진 비율에 놓인 값이다. 강의노트 Q15는 정상 학습자료의 99.7% 분위수를 써서 거리의 임계치 3.28을 얻었다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>온도, 압력, 진동 특성을 묶어 이상 점수 하나로 나타낼 때 쓴다.</li><li>경보가 나면 어떤 변수의 조합이 달라졌는지 따로 조사한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 센서가 모두 3시그마 안이면 설비도 정상이다.<br><span class="right">사실</span> 값의 조합이 평소와 다를 수 있다. 상관이 깨진 상태도 이상 후보다.</li><li><span class="wrong">오해</span> 정상 자료라면 모두 합쳐 타원 하나로 만들면 된다.<br><span class="right">사실</span> 운전 모드가 여러 개면 모드 사이의 빈 곳도 정상으로 판정할 수 있다. 모드별 임계치를 검토한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>온도와 압력은 평소 함께 오른다. 지금은 온도만 높고 압력은 낮다. 두 값 모두 3시그마 안이다. 알맞은 설명은?</p><button>두 값이 모두 범위 안이므로 이상일 수 없다.</button><button>압력이 낮으므로 압력 센서 고장이 확정된다.</button><button>평소와 다른 조합이므로 마할라노비스 거리가 클 수 있다.</button><p class="why say">정답은 3번이다. 마할라노비스 거리는 두 값의 조합을 본다. 다만 거리만으로 고장 원인을 확정하지는 못한다.</p></div></section>
+
+<script>
+{ // 예제 1: 네모와 타원
+const TH=11.829007011944,E=[[2.5,-2],[2.5,2.3],[3.2,3],[3.8,-1]],r=rng(4),Z=range(70,()=>[r.n(),r.n()]);
+const pl=new Plot('#p1',{w:600,h:590,x:[-4.5,4.5],y:[-4.5,4.5],xlabel:'온도(표준편차의 배수)',ylabel:'압력(표준편차의 배수)',label:'축별 3시그마 네모와 마할라노비스 타원을 겹친 산점도'});
+let k=0,p=E[0],rho=.8;
+const T=(a,b)=>[a,rho*a+Math.sqrt(1-rho*rho)*b];
+function draw(){const d=(p[0]**2-2*rho*p[0]*p[1]+p[1]**2)/(1-rho*rho),box=Math.abs(p[0])>3||Math.abs(p[1])>3,m=d>TH,R=Math.sqrt(TH);
+ pl.clear().axes({nx:9,ny:9});pl.poly(range(120,i=>T(R*Math.cos(i*Math.PI/60),R*Math.sin(i*Math.PI/60))),{stroke:C.blue,'stroke-width':3});
+ pl.line([[-3,-3],[3,-3],[3,3],[-3,3],[-3,-3]],{stroke:C.ink,'stroke-dasharray':'8 5'});
+ Z.forEach(z=>pl.dot(...T(...z),{r:4,'fill-opacity':.55}));
+ m||box?pl.mark(...p,'tri',{s:13,stroke:C.ink,'stroke-width':2}):pl.dot(...p,{r:11,stroke:C.ink,'stroke-width':2.5});
+ $('#bx').textContent=box?'이상':'정상';$('#mh').textContent=m?'이상':'정상';$('#d2').textContent=fmt(d,1);
+ $('#say').textContent=(!box&&m?'판정이 엇갈린다. 각 값은 3시그마 안이지만, 이 조합은 타원 밖에 있다.':box&&!m?'판정이 엇갈린다. 적어도 한 축에서 3시그마를 넘었지만, 조합은 타원 안에 있다.':m?'두 방법 모두 이상으로 판정한다. 네모와 타원 밖에 함께 있다.':'두 방법 모두 정상으로 판정한다. 네모와 타원 안에 함께 있다.')+(rho===0?' 상관이 0이라 타원이 원이 되었다.':'')}
+const s=slider('#rho',v=>{rho=v;draw()},v=>fmt(v));
+$('#next').onclick=()=>{k=(k+1)%E.length;p=E[k];draw()};
+$('#reset').onclick=()=>{k=0;p=E[0];s.value=.8;s.dispatchEvent(new Event('input'))};
+pl.click((x,y)=>{p=[x,y];draw()})}
+{ // 예제 2: 강의노트 Q06
+const TH=11.829007011944;let a=3,b=4;
+function go(){const d=a*a+b*b,A=Math.abs(a)>3,B=Math.abs(b)>3,m=d>TH,j=v=>v?'<b class="wrong">이상</b>':'<b class="right">정상</b>',n=v=>v<0?`(${v})`:v;
+ $('#eq').textContent=`D² = ${n(a)}² + ${n(b)}² = ${fmt(a*a)} + ${fmt(b*b)} = ${fmt(d)},  D = ${fmt(Math.sqrt(d))}`;
+ $('#tb').innerHTML=`<tr><td>첫째 값의 3시그마</td><td class="num">${fmt(Math.abs(a),1)}</td><td class="num">3</td><td>${j(A)}</td></tr><tr><td>둘째 값의 3시그마</td><td class="num">${fmt(Math.abs(b),1)}</td><td class="num">3</td><td>${j(B)}</td></tr><tr><td>마할라노비스 거리 제곱 D²</td><td class="num">${fmt(d)}</td><td class="num">11.829</td><td>${j(m)}</td></tr>`;
+ $('#say2').textContent=(m?`D²가 임계치보다 크므로 이상이다.`:`D²가 임계치보다 크지 않으므로 정상이다.`)+(Math.abs(a)===3||Math.abs(b)===3?' 3시그마는 3보다 클 때만 이상이다. 정확히 3이면 정상이다.':m&&!A&&!B?' 두 값 각각은 정상이지만 함께 보면 드문 값이다.':!m&&(A||B)?' 하지만 한 값은 3시그마를 넘었다.':' 축별 판정과 같은 방향의 결과다.')}
+const s1=slider('#x1',v=>{a=v;go()},v=>fmt(v,1)),s2=slider('#x2',v=>{b=v;go()},v=>fmt(v,1));
+$('#q6').onclick=()=>{s1.value=3;s2.value=4;for(const s of[s1,s2])s.dispatchEvent(new Event('input'))}}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="03_3시그마와_중심극한정리.html">3시그마와 중심극한정리</a><a href="09_회귀잔차와_MSET.html">회귀잔차와 MSET</a><a href="10_OC-SVM과_커널.html">OC-SVM과 커널</a><a href="38_표준화와_공분산_수축.html">표준화와 공분산 수축</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

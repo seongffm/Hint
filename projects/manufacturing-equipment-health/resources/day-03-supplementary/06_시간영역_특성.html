@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시간영역 특성 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">특성 추출 · 강의노트 p.17~18, Q03</p><h1>시간영역 특성<small>Time-Domain Features</small></h1>
+<p class="one">긴 진동 파형을 크기, 뾰족함 같은 숫자 몇 개로 요약한 값이다.</p><p class="analogy"><b>비유</b> 노래 한 곡을 평균 음량과 가장 큰 소리로 요약한다. 갑자기 큰 소리가 섞이면 두 숫자의 비율이 달라진다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="구간으로 나눈 진동 파형"><path d="M8 55q8-50 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#0072B2" stroke-width="2.5"/><path d="M8 10V100M69 10V100M130 10V100M191 10V100" stroke="#1d2733" stroke-dasharray="5 4"/><g font-size="13" text-anchor="middle"><text x="38" y="106">구간 1</text><text x="99" y="106">구간 2</text><text x="160" y="106">구간 3</text></g></svg><p><b class="n">1</b>파형을 짧은 구간으로 나눈다. 구간마다 숫자를 계산한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="파형의 RMS 높이"><rect x="10" y="33" width="180" height="44" fill="#0072B2" opacity=".15"/><path d="M10 55q11-62 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0" fill="none" stroke="#0072B2" stroke-width="2.5"/><path d="M10 33H190" stroke="#1d2733" stroke-width="2" stroke-dasharray="6 4"/><text x="186" y="20" font-size="14" text-anchor="end" font-weight="700">RMS</text></svg><p><b class="n">2</b>RMS는 파형 전체의 크기를 나타낸다. 제곱해 평균한 뒤 제곱근을 구한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="충격이 있는 파형의 최댓값과 RMS"><path d="M10 72q6-24 12 0t12 0 12 0 12 0 12 0l5-60 7 78 6-34 5 16q6-24 12 0t12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#0072B2" stroke-width="2.5"/><path d="M10 60H190M90 12H190" stroke="#1d2733" stroke-width="2" stroke-dasharray="6 4"/><g font-size="13" text-anchor="end"><text x="188" y="28">최대절댓값</text><text x="188" y="54">RMS</text></g></svg><p><b class="n">3</b>파고율은 최대절댓값을 RMS로 나눈 값이다. 큰 충격 하나가 최대절댓값만 크게 올리면 커진다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="꼬리가 두꺼운 값의 분포"><path d="M10 92H190" stroke="#1d2733"/><path d="M20 91C70 91 65 25 100 25S130 91 180 91" fill="none" stroke="#8a96a3" stroke-width="3"/><path d="M10 82C75 86 82 10 100 10S125 86 190 82" fill="none" stroke="#D55E00" stroke-width="3"/><g font-size="13"><text x="24" y="20">주황:</text><text x="24" y="36">첨도 큼</text><text x="196" y="20" text-anchor="end">회색:</text><text x="196" y="36" text-anchor="end">첨도 작음</text><text x="100" y="107" text-anchor="middle">진동 값</text><text x="12" y="52" text-anchor="middle" transform="rotate(-90 12 52)">나온 횟수</text></g></svg><p><b class="n">4</b>첨도는 평균에서 아주 먼 값의 영향을 나타낸다. 드물고 큰 충격이 있으면 커질 수 있다.</p></div>
+</div>
+<p>특성은 자료를 요약한 숫자다. 파형에서 바로 계산한 특성을 시간영역 특성이라고 한다.</p>
+<p>RMS는 Root Mean Square(제곱평균제곱근)의 약자다. 최대절댓값은 부호를 뗀 값 중 가장 큰 값이다.</p></section>
+
+<section class="card try"><h2>직접 해보기: 충격이 커지면 어떤 숫자가 크게 변할까</h2>
+<p>회전 진동에 짧은 충격이 4번 섞인 신호다. 충격과 잡음의 크기를 바꿔 보자.</p>
+<div class="ctl"><label>충격 크기 <input type="range" id="im" min="0" max="10" step="0.5" value="4"><output></output></label><label>잡음 크기 <input type="range" id="no" min="0" max="2" step="0.1" value="0.3"><output></output></label><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div id="p1"></div>
+<div class="legend"><span>파란 선: 진동 신호</span><span>검은 점선: ±RMS</span><span><i style="background:#D55E00"></i>절댓값이 가장 큰 곳(세모)</span></div>
+<div class="row"><div class="tw"><table><thead><tr><th>특성</th><th>계산</th><th class="num">충격 0일 때</th><th class="num">지금</th></tr></thead><tbody id="tb"></tbody></table></div><div><h3>충격 0일 때의 몇 배인가</h3><div id="p2"></div></div></div>
+<p class="note">0.5초 동안 초당 2,000번 잰 모의 신호다. 피어슨 첨도는 정규분포에서 3이고, 초과첨도는 여기서 3을 뺀 값이다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 값 네 개로 계산하기</h2>
+<p>강의노트 Q03의 숫자 [1, 2, 3, 4]다. 마지막 값을 키워 보자.</p>
+<div class="ctl"><label>마지막 값 <input type="range" id="v" min="4" max="20" value="4"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>특성</th><th>계산</th><th class="num">값</th></tr></thead><tbody id="t2"></tbody></table></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>특성</th><th>뜻</th><th>단위</th><th>신호가 2배로 커지면</th></tr></thead><tbody>
+<tr><th>RMS</th><td>전체적인 진동 크기</td><td>신호와 같음</td><td>2배</td></tr>
+<tr><th>첨도(Kurtosis)</th><td>극단값의 영향</td><td>없음</td><td>그대로</td></tr>
+<tr><th>파고율(Crest factor)</th><td>최대절댓값 ÷ RMS</td><td>없음</td><td>그대로</td></tr>
+<tr><th>충격계수(Impulse factor)</th><td>최대절댓값 ÷ 평균절댓값</td><td>없음</td><td>그대로</td></tr>
+<tr><th>파형계수(Shape factor)</th><td>RMS ÷ 평균절댓값</td><td>없음</td><td>그대로</td></tr></tbody></table></div>
+<p class="note">평균절댓값은 부호를 뗀 값의 평균이다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>베어링 표면에 작은 흠이 생기면 짧은 충격이 반복될 수 있다. 첨도와 파고율로 이를 살핀다.</li><li>크기를 보는 RMS와 뾰족함을 보는 첨도를 함께 기록한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 첨도는 어느 프로그램에서나 정규분포일 때 3이다.<br><span class="right">사실</span> 초과첨도를 쓰는 프로그램에서는 0이다. 어떤 정의인지 먼저 확인한다.</li><li><span class="wrong">오해</span> 평균의 절댓값과 평균절댓값은 같다.<br><span class="right">사실</span> [−1, 1]에서 평균의 절댓값은 0이고 평균절댓값은 1이다. 이 화면은 평균절댓값을 쓴다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>같은 자료를 두 프로그램에 넣었다. 첨도가 하나는 3.0, 다른 하나는 0.0으로 나왔다. 가장 그럴듯한 이유는?</p><button>한쪽 자료에 충격이 섞였다.</button><button>피어슨 첨도와 초과첨도로 정의가 다르다.</button><button>신호의 단위가 다르다.</button><p class="why say">정답은 2번이다. 초과첨도는 피어슨 첨도에서 3을 뺀 값이다. 단위를 바꾸어도 첨도는 그대로다.</p></div></section>
+
+<script>
+{const feat=x=>{const n=x.length,m=mean(x),m2=sum(x.map(v=>(v-m)**2))/n,m4=sum(x.map(v=>(v-m)**4))/n,rms=Math.sqrt(sum(x.map(v=>v*v))/n),A=sum(x.map(Math.abs))/n,mx=Math.max(...x.map(Math.abs));return{rms,k:m4/m2/m2,ex:m4/m2/m2-3,cf:mx/rms,imp:mx/A,sf:rms/A,A,mx,m,m2,m4}};
+{ // 예제 1: 30 Hz 사인파 + 잡음 + 감쇠하는 충격 4번
+const FS=2000,N=1000,HIT=[.06,.185,.31,.435],r=rng(5),Z=range(N,()=>r.n());
+const make=(a,s)=>range(N,i=>{const t=i/FS;let v=Math.sin(2*Math.PI*30*t)+s*Z[i];for(const h of HIT)if(t>=h)v+=a*Math.exp(-(t-h)/.003)*Math.cos(2*Math.PI*400*(t-h));return v});
+const p1=new Plot('#p1',{w:960,h:290,x:[0,.5],xlabel:'시간 (s)',ylabel:'진동 (m/s²)',label:'충격이 섞인 진동 신호'}),p2=new Plot('#p2',{w:420,h:290,x:[0,5],m:[24,8,36,42],label:'특성별 배율 막대그래프'});
+function go(){const a=+$('#im').value,s=+$('#no').value,x=make(a,s),f=feat(x),b=feat(make(0,s)),Y=Math.max(3,Math.ceil(f.mx*1.1));
+ p1.y=[-Y,Y];p1.clear().axes({nx:10});p1.line(x.map((v,i)=>[i/FS,v]),{'stroke-width':1.6});for(const q of[-1,1])p1.hline(q*f.rms,{stroke:C.ink,'stroke-width':2});const j=x.findIndex(v=>Math.abs(v)===f.mx);p1.mark(j/FS,x[j],'tri',{s:8});
+ const R=[['RMS','제곱 평균의 제곱근','rms'],['피어슨 첨도','편차를 4제곱한 값의 평균 ÷ 분산²','k'],['초과첨도','피어슨 첨도 − 3','ex'],['파고율','최대절댓값 ÷ RMS','cf'],['충격계수','최대절댓값 ÷ 평균절댓값','imp'],['파형계수','RMS ÷ 평균절댓값','sf']];
+ $('#tb').innerHTML=R.map(q=>`<tr><th>${q[0]}</th><td>${q[1]}</td><td class="num">${fmt(b[q[2]])}</td><td class="num"><b>${fmt(f[q[2]])}</b></td></tr>`).join('');
+ const B=[['RMS','rms'],['첨도','k'],['파고율','cf'],['충격계수','imp'],['파형계수','sf']].map(q=>[q[0],f[q[1]]/b[q[1]]]);p2.y=[0,Math.max(2,...B.map(q=>q[1]))*1.18];p2.clear().axes({xt:B.map((q,i)=>[i+.5,q[0]])});B.forEach((q,i)=>{p2.rect(i+.2,0,i+.8,q[1],{fill:i===0?C.gray:C.blue});p2.text(i+.5,q[1],fmt(q[1])+'배',{dy:-5,'text-anchor':'middle','font-weight':700})});p2.hline(1,{stroke:C.ink,'stroke-width':1.5});
+ const kr=B[1][1],rr=B[0][1];
+ $('#say').textContent=a===0?`충격이 없다. 피어슨 첨도는 ${fmt(f.k)}이다. `+(s===0?'순수한 사인파의 값인 1.5와 같다.':'잡음이 회전 진동보다 훨씬 크면 정규분포의 값인 3 근처가 된다.'):kr>=1.15&&kr>rr?`충격 때문에 RMS는 ${fmt(rr)}배, 첨도는 ${fmt(kr)}배가 되었다. 짧은 충격은 전체 크기보다 첨도에 더 크게 나타난다.`:`피어슨 첨도는 충격이 없을 때의 ${fmt(kr)}배다. 파고율은 ${fmt(b.cf)}이었고 지금은 ${fmt(f.cf)}이다.`}
+slider('#im',go,v=>v.toFixed(1));slider('#no',go,v=>v.toFixed(1));$('#reset').onclick=()=>{$('#im').value=4;$('#no').value=.3;for(const q of['#im','#no'])$(q).dispatchEvent(new Event('input'))}}
+{ // 예제 2: 강의노트 Q03. 분모는 N이다.
+slider('#v',v=>{const x=[1,2,3,v],f=feat(x),g=q=>+q.toFixed(4);
+ $('#t2').innerHTML=[['RMS',`√((1² + 2² + 3² + ${v}²) ÷ 4) = √${g(sum(x.map(q=>q*q))/4)}`,f.rms],['피어슨 첨도',`편차를 4제곱한 값의 평균 ${g(f.m4)} ÷ 분산² ${g(f.m2**2)}`,f.k],['초과첨도',`${fmt(f.k,3)} − 3`,f.ex],['파고율',`${v} ÷ ${fmt(f.rms,3)}`,f.cf],['충격계수',`${v} ÷ 평균절댓값 ${g(f.A)}`,f.imp],['파형계수',`${fmt(f.rms,3)} ÷ ${g(f.A)}`,f.sf]].map(q=>`<tr><th>${q[0]}</th><td>${q[1]}</td><td class="num"><b>${fmt(q[2],3)}</b></td></tr>`).join('');
+ $('#say2').textContent=v===4?'강의노트 Q03과 같은 결과다. 편차는 각 값에서 평균 2.5를 뺀 값이다.':`마지막 값이 ${v}가 되자 파고율은 1.461에서 ${fmt(f.cf,3)}로 커졌다. 값이 4개뿐이면 피어슨 첨도는 약 2.333을 넘지 못한다. 짧은 구간의 첨도는 조심해서 읽는다.`})}}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="04_EWMA와_CUSUM.html">EWMA와 CUSUM</a><a href="07_주파수와_포락선_특성.html">주파수와 포락선 특성</a><a href="30_건전성지수_HI와_품질지표.html">건전성 지수(HI)와 품질지표</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

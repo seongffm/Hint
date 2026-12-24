@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커널 밀도 추정(KDE) | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">통계·머신러닝 이상탐지 · 강의노트 p.13</p><h1>커널 밀도 추정(KDE)<small>Kernel Density Estimation</small></h1>
+<p class="one">자료마다 작은 종 모양을 하나씩 얹고 높이를 평균해, 값이 어디에 많이 모이는지 곡선으로 나타내는 방법이다.</p><p class="analogy"><b>비유</b> 점마다 모래를 한 줌씩 떨어뜨린다. 점이 모인 곳에는 모래가 높이 쌓이고, 점이 없는 곳은 낮게 남는다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="가로축 위에 놓인 점"><path d="M10 88H190" stroke="#8a96a3" stroke-width="2"/><g fill="#0072B2"><circle cx="50" cy="88" r="6"/><circle cx="66" cy="88" r="6"/><circle cx="84" cy="88" r="6"/><circle cx="150" cy="88" r="6"/></g></svg><p><b class="n">1</b>정상 자료의 값을 가로축에 점으로 놓는다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="점마다 얹은 작은 종 모양"><path d="M10 88H190" stroke="#8a96a3" stroke-width="2"/><g fill="#0072B2" fill-opacity=".15" stroke="#0072B2" stroke-width="2"><path d="M20 88C36 88 40 58 50 58S64 88 80 88"/><path d="M36 88C52 88 56 58 66 58S80 88 96 88"/><path d="M54 88C70 88 74 58 84 58S98 88 114 88"/><path d="M120 88C136 88 140 58 150 58S164 88 180 88"/></g><g fill="#0072B2"><circle cx="50" cy="88" r="5"/><circle cx="66" cy="88" r="5"/><circle cx="84" cy="88" r="5"/><circle cx="150" cy="88" r="5"/></g></svg><p><b class="n">2</b>점마다 같은 크기의 종 모양을 얹는다. 여기서는 이 종 모양을 커널로 쓴다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="종 높이를 평균한 곡선. 세로를 늘려 그렸다"><path d="M10 88H190" stroke="#8a96a3" stroke-width="2"/><path d="M18 88C36 86 44 24 67 22S96 84 116 86S138 58 150 58S166 87 182 88" fill="#e8f1f8" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="50" cy="88" r="5"/><circle cx="66" cy="88" r="5"/><circle cx="84" cy="88" r="5"/><circle cx="150" cy="88" r="5"/></g><text x="100" y="107" font-size="13" text-anchor="middle">세로를 늘려 그렸다</text></svg><p><b class="n">3</b>종 높이를 모두 더해 점의 수로 나눈 값이 밀도다. 점이 모인 곳일수록 곡선이 높다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="밀도가 임계치보다 낮은 곳의 새 점"><path d="M10 88H190" stroke="#8a96a3" stroke-width="2"/><path d="M18 88C36 86 44 24 67 22S96 84 116 86S138 58 150 58S166 87 182 88" fill="#e8f1f8" stroke="#1d2733" stroke-width="3"/><path d="M10 72H190" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M116 76l9 16h-18z" fill="#D55E00"/><text x="190" y="50" font-size="13" text-anchor="end">임계치</text></svg><p><b class="n">4</b>새 값의 밀도가 임계치보다 낮으면 이상 후보로 본다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 종 모양을 더해 밀도 만들기</h2>
+<p>대역폭 h를 바꾸며 곡선의 모양과 판정을 보자. 그래프를 누르면 그 자리에 정상 점이 하나 늘어난다.</p>
+<div class="ctl"><label>대역폭 h <input type="range" id="h" min="0.1" max="2" step="0.1" value="0.4"><output></output></label><label>새 값 <input type="range" id="x" min="0" max="8" step="0.1" value="3.7"><output></output></label><button class="pri" id="add">정상 점 추가</button><button id="r1">처음부터</button></div>
+<p class="note">대역폭 h는 종 모양의 폭이다. 단위는 진동과 같은 mm/s다.</p>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상 점(원)과 종 모양</span><span>검은 곡선: 밀도</span><span>주황 점선: 임계치</span><span>큰 표시: 새 값</span></div></div>
+<div><div class="stats"><div class="stat">새 값의 밀도<b id="de"></b></div><div class="stat">임계치<b id="th"></b></div></div>
+<div class="tw"><table><thead><tr><th>판정 방법</th><th>새 값의 판정</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">3시그마는 평균 ± 3 × 표준편차 안을 정상으로 보는 방법이다.</p>
+<p class="note">임계치는 정상 점들에서 구한 밀도 중 가장 낮은 값으로 정했다. 이해를 돕기 위한 단순한 기준이다.</p>
+<p class="note">h를 바꾸면 정상 점의 밀도도 바뀐다. 그래서 임계치도 함께 움직인다.</p></div></div>
+<p class="note">종 모양은 점의 수로 나눈 높이로 그렸다. 그대로 더하면 검은 곡선이 된다.</p>
+<p class="note">RMS는 값을 제곱해 평균한 뒤 제곱근을 구한 것이다. 진동의 크기를 나타낸다.</p>
+<p class="note">진동이 낮은 운전 조건과 높은 운전 조건에서 6개씩 얻은 모의 자료다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 한 곳의 밀도 계산하기</h2>
+<p>정상 점은 2, 3, 6이고 h는 1이다. 밀도를 구할 위치를 움직여 보자.</p>
+<div class="eq">밀도 = 종 높이의 평균</div>
+<p class="note">종 높이는 점에서 멀수록 작아진다. 점선은 점마다 얹은 종이고, 검은 곡선은 평균이다.</p>
+<div class="ctl"><label>위치 <input type="range" id="q" min="0" max="8" step="0.5" value="3"><output></output></label></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="row"><div id="p2"></div><div class="tw"><table><thead><tr><th>정상 점</th><th class="num">거리</th><th class="num">종 높이</th></tr></thead><tbody id="t2"></tbody></table></div></div>
+<details><summary>더 보기: 종 높이의 식</summary>
+<div class="eq">종 높이 = exp(−(거리 ÷ h)² ÷ 2) ÷ (h × √(2π))</div>
+<p class="note">exp(x)는 eˣ을 뜻한다(e는 약 2.718). 예를 들어 exp(−1)은 1/e로 약 0.37이다.</p>
+<p class="note">h가 1이면 종의 가운데 높이는 1 ÷ √(2π)로 약 0.399다.</p></details>
+<details id="hist"><summary>더 보기: 히스토그램과 비교하기</summary>
+<p>히스토그램은 칸마다 점의 수를 세어 막대로 그린다. 칸의 시작 위치를 바꿔 보자. 위의 정상 점 12개를 쓴다.</p>
+<div class="ctl"><label>칸의 시작 위치 <input type="range" id="b0" min="0" max="0.9" step="0.1" value="0"><output></output></label></div>
+<p class="say" id="say3" aria-live="polite"></p><div id="p3"></div>
+<p class="note">칸의 폭은 1, 대역폭 h는 0.4다. 막대는 넓이의 합이 1이 되도록 높이를 맞췄다.</p></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><p>OC-SVM은 정상 자료를 감싸는 경계를 찾는 방법이다. KDE와 OC-SVM은 모두 커널을 쓰지만 목적이 다르다.</p><div class="tw"><table><thead><tr><th>구분</th><th>KDE</th><th>OC-SVM</th></tr></thead><tbody>
+<tr><th>커널이 하는 일</th><td>점마다 얹는 종 모양</td><td>두 점의 닮은 정도</td></tr>
+<tr><th>얻는 것</th><td>값마다의 밀도</td><td>정상 영역의 경계</td></tr>
+<tr><th>폭을 정하는 값</th><td>h가 크면 종이 넓어짐</td><td>γ(감마)가 크면 닮은 정도가 거리에 따라 더 빨리 줄어듦</td></tr></tbody></table></div><p class="note">KDE는 종 모양(가우스) 커널, OC-SVM은 RBF 커널을 쓴 경우다. 다른 커널을 쓰면 내용이 달라질 수 있다.</p></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>운전 조건이 여러 개라 정상 값이 여러 곳에 모일 때 쓸 수 있다.</li><li>정규분포 같은 분포 모양을 미리 정하지 않는다. 대신 h를 정해야 한다.</li><li>특성이 많아지면 밀도를 안정적으로 구하기 어렵다. 표본 수를 함께 확인한다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 밀도 0.4는 그 값이 나올 확률이 40%라는 뜻이다.<br><span class="right">사실</span> 확률은 곡선 아래의 넓이다. 밀도는 높이이므로 1보다 클 수도 있다.</li><li><span class="wrong">오해</span> 밀도가 낮으면 고장이다.<br><span class="right">사실</span> 자료를 모으지 못한 정상 조건일 수도 있다. 이상 후보로 두고 원인을 확인한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="0"><p>같은 자료에서 대역폭 h를 아주 크게 하면 곡선은 어떻게 될까?</p><button>넓고 매끄러워져 무리 사이의 빈 곳이 잘 드러나지 않는다.</button><button>점마다 뾰족한 봉우리가 생긴다.</button><button>정상 점의 수가 늘어난다.</button><p class="why say">정답은 1번이다. 종 모양이 넓어져 서로 겹친다. 반대로 h가 아주 작으면 봉우리가 여러 개로 갈라진다.</p></div></section>
+
+<script>
+{
+const S2=Math.sqrt(2*Math.PI),bell=(d,h)=>Math.exp(-((d/h)**2)/2)/(h*S2),kde=(A,h,x)=>mean(A.map(a=>bell(x-a,h)));
+const ida=s=>s+(/[2459]$/.test(s)?'다':'이다'); // 숫자 끝소리에 맞는 서술어
+const A0=[1.8,2,2.1,2.3,2.4,2.6,5,5.2,5.3,5.5,5.6,5.9],MORE=[3.7,3.5,3.9,2.2,5.4,3.6,3.8];
+// 봉우리 수: 도함수가 +에서 −로 바뀌는 곳을 센다. 얕은 봉우리를 놓치지 않도록 이계도함수가 0인 곳에서도 부호를 본다.
+function peaks(A,h){const D=x=>{let p=0,q=0;for(const a of A){const t=(x-a)/h,e=Math.exp(-t*t/2);p-=t*e;q+=(t*t-1)*e}return[p,q]};
+ let x0=-.005,a=D(x0),up=a[0]>0,n=0;const see=p=>{if(up&&p<0){n++;up=false}else if(p>0)up=true};
+ for(let i=1;i<=801;i++){const x1=x0+.01,b=D(x1);if(a[1]*b[1]<0){let l=x0,r=x1;for(let k=0;k<40;k++){const m=(l+r)/2;D(m)[1]*a[1]>0?l=m:r=m}see(D(l)[0])}see(b[0]);x0=x1;a=b}return n}
+{ // 예제 1: 밀도와 판정
+const pl=new Plot('#p1',{w:600,h:430,x:[-.3,8.3],y:[0,1],xlabel:'진동 RMS(mm/s)',ylabel:'밀도',label:'종 모양과 이를 더한 밀도 곡선'});
+let A=[...A0],h=.4,x=3.7,k=0;
+function draw(msg=''){const G=range(431,i=>[-.3+i/50,kde(A,h,-.3+i/50)]),top=Math.max(...G.map(g=>g[1])),d=kde(A,h,x),th=Math.min(...A.map(a=>kde(A,h,a))),bad=d<th-1e-12,m=mean(A),s=Math.sqrt(mean(A.map(a=>(a-m)**2))),out=Math.abs(x-m)>3*s;
+ const pk=peaks(A,h);
+ pl.y=[-.05*top,1.12*top];pl.clear().axes({xt:[0,2,4,6,8],yt:pl.ticks([0,1.1*top],5)});
+ for(const a of A)pl.area(range(81,i=>{const t=a-4*h+i*h/10;return[t,bell(t-a,h)/A.length]}),{base:0,'fill-opacity':.12,stroke:C.blue,'stroke-width':1});
+ pl.line(G,{stroke:C.ink,'stroke-width':3.5});pl.hline(th);A.forEach(a=>pl.dot(a,0,{r:6}));
+ pl.line([[x,0],[x,d]],{stroke:C.ink,'stroke-width':1.5});bad?pl.mark(x,d,'tri',{s:11,stroke:C.ink,'stroke-width':2}):pl.dot(x,d,{r:10,stroke:C.ink,'stroke-width':2.5});
+ let q=3;while(q<8&&d!==th&&Math.abs(d-th)>1e-12&&fmt(d,q)===fmt(th,q))q++;
+ $('#de').textContent=fmt(d,q);$('#th').textContent=fmt(th,q);
+ const j=v=>v?'<b class="wrong">이상 후보</b>':'<b class="right">정상</b>';$('#tb').innerHTML=`<tr><td>밀도(KDE)</td><td>${j(bad)}</td></tr><tr><td>3시그마</td><td>${j(out)}</td></tr>`;
+ $('#say').textContent=msg+`곡선의 봉우리는 ${pk}개다. 새 값 ${fmt(x,1)}의 밀도는 임계치보다 ${bad?'낮아 이상 후보다.':'낮지 않아 정상으로 본다.'}`+(bad&&!out?' 3시그마는 이 값을 정상으로 본다.':'');
+ $('#add').disabled=A.length>=40}
+const push=v=>{if(A.length>=40)return;A.push(v);draw(`${fmt(v,1)}에 정상 점을 더했다. `)};
+let on=false;const s1=slider('#h',v=>{h=v;if(on)draw()},v=>fmt(v,1)),s2=slider('#x',v=>{x=v;if(on)draw()},v=>fmt(v,1));on=true;draw();
+$('#add').onclick=()=>push(MORE[k++%MORE.length]);pl.click(v=>push(clamp(Math.round(v*10)/10,0,8)));
+$('#r1').onclick=()=>{A=[...A0];k=0;s1.value=.4;s2.value=3.7;for(const s of[s1,s2])s.dispatchEvent(new Event('input'))}}
+{ // 예제 2: 점 2, 3, 6과 h=1
+const A=[2,3,6],pl=new Plot('#p2',{w:560,h:300,x:[-.3,8.3],y:[0,.44],xlabel:'값',ylabel:'높이',label:'종 세 개와 평균 높이'});
+slider('#q',x=>{const b=A.map(a=>bell(x-a,1)),d=mean(b);pl.clear().axes({xt:[0,2,4,6,8]});for(const a of A)pl.line(range(173,i=>[-.3+i/20,bell(-.3+i/20-a,1)]),{'stroke-width':1.5,'stroke-dasharray':'5 4'});
+ pl.line(range(173,i=>[-.3+i/20,kde(A,1,-.3+i/20)]),{stroke:C.ink,'stroke-width':3.5});pl.vline(x,{stroke:C.gray});b.forEach(v=>pl.dot(x,v,{r:5}));pl.dot(x,d,{r:8,fill:C.ink});
+ $('#t2').innerHTML=A.map((a,i)=>`<tr><td>${a}</td><td class="num">${fmt(Math.abs(x-a),1)}</td><td class="num">${fmt(b[i],4)}</td></tr>`).join('')+`<tr><th colspan="2">밀도(평균)</th><td class="num"><b>${fmt(d,4)}</b></td></tr>`;
+ $('#say2').textContent=`(${b.map(v=>fmt(v,4)).join(' + ')}) ÷ 3 ≈ ${ida(fmt(d,4))}. 가까운 점일수록 종 높이가 크다.`},v=>fmt(v,1))}
+{ // 예제 3: 칸의 시작 위치
+const pl=new Plot('#p3',{w:760,h:300,x:[-1,9],y:[0,.56],xlabel:'진동 RMS(mm/s)',ylabel:'밀도',label:'히스토그램과 밀도 곡선'});
+slider('#b0',o=>{const st=Math.round(o*10),c=Array(11).fill(0);A0.forEach(a=>c[Math.floor((Math.round(a*10)-st+10)/10)]++);pl.clear().axes({nx:10});
+ c.forEach((v,i)=>{if(v){const l=st/10-1+i;pl.rect(l,0,l+1,v/12,{fill:C.gray,'fill-opacity':.55,stroke:'#fff'});pl.text(l+.5,v/12,v+'개',{dy:-6,'text-anchor':'middle'})}});
+ pl.line(range(501,i=>[-1+i/50,kde(A0,.4,-1+i/50)]),{stroke:C.ink,'stroke-width':3.5});A0.forEach(a=>pl.dot(a,0,{r:5}));
+ $('#say3').textContent=`칸이 ${fmt(o,1)}에서 시작하면 막대의 점 수는 왼쪽부터 ${c.filter(v=>v).join(', ')}개다. 검은 KDE 곡선은 칸을 쓰지 않아 그대로다.`},v=>fmt(v,1))}
+}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="10_OC-SVM과_커널.html">OC-SVM과 커널</a><a href="03_3시그마와_중심극한정리.html">3시그마와 중심극한정리</a><a href="12_DBSCAN.html">DBSCAN</a><a href="08_마할라노비스_거리.html">마할라노비스 거리</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

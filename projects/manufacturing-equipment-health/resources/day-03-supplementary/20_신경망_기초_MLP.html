@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신경망 기초(MLP) | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">딥러닝 · 강의노트 p.36, p.52~53</p><h1>신경망 기초(MLP)<small>Multi-Layer Perceptron, 다층 퍼셉트론</small></h1>
+<p class="one">곱하고 더하는 작은 계산을 여러 층으로 이어, 직선 하나로 못 나누는 자료도 나누는 모델이다.</p><p class="analogy"><b>비유</b> 여러 사람이 각자 간단한 질문 하나에 답한다. 마지막 사람이 그 답을 모아 결론을 낸다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="두 입력에 가중치를 곱해 더하는 뉴런"><g stroke="#1d2733"><path d="M42 28L98 50" stroke-width="5"/><path d="M42 82L98 60" stroke-width="2"/><path d="M130 55H166" stroke-width="2"/></g><g fill="#e8f1f8" stroke="#0072B2" stroke-width="2"><circle cx="26" cy="25" r="17"/><circle cx="26" cy="85" r="17"/></g><circle cx="114" cy="55" r="18" fill="#fdf3dc" stroke="#1d2733" stroke-width="2"/><g font-size="15" text-anchor="middle"><text x="26" y="30">x₁</text><text x="26" y="90">x₂</text><text x="114" y="61" font-size="20">Σ</text><text x="72" y="26">w₁</text><text x="72" y="92">w₂</text><text x="180" y="60">z</text></g></svg><p><b class="n">1</b>뉴런은 입력에 가중치를 곱해 더한다. 가중치는 입력의 영향을 정하는 숫자다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="합을 0과 1 사이 값으로 바꾸는 S자 곡선"><path d="M20 92H186M100 10V92" stroke="#8a96a3"/><path d="M20 90C76 88 84 80 100 52S124 16 186 14" fill="none" stroke="#0072B2" stroke-width="4"/><g font-size="14"><text x="106" y="107">0</text><text x="160" y="107">합 z</text><text x="82" y="20">1</text></g></svg><p><b class="n">2</b>합을 활성화 함수에 넣는다. 활성화 함수는 합을 정해진 곡선에 따라 다른 값으로 바꾼다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="대각선으로 놓인 두 집단을 나누지 못하는 직선"><path d="M20 94L180 16" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="45" cy="84" r="7"/><circle cx="62" cy="96" r="7"/><circle cx="140" cy="20" r="7"/><circle cx="158" cy="36" r="7"/></g><path d="M45 14l8 14h-16zM64 30l8 14h-16zM142 72l8 14h-16zM160 86l8 14h-16z" fill="#D55E00"/></svg><p><b class="n">3</b>대각선으로 엇갈린 자료가 있다. 직선 하나로는 모두 나눌 수 없다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="입력층, 은닉층, 출력층으로 이어진 신경망"><g stroke="#8a96a3"><path d="M28 36L98 16M28 36L98 46M28 36L98 76M28 64L98 16M28 64L98 46M28 64L98 76M98 16L170 48M98 46L170 48M98 76L170 48"/></g><g fill="#e8f1f8" stroke="#0072B2" stroke-width="2"><circle cx="28" cy="36" r="10"/><circle cx="28" cy="64" r="10"/></g><g fill="#fdf3dc" stroke="#1d2733" stroke-width="2"><circle cx="98" cy="16" r="10"/><circle cx="98" cy="46" r="10"/><circle cx="98" cy="76" r="10"/></g><circle cx="170" cy="48" r="11" fill="#e6f4ef" stroke="#00805c" stroke-width="2"/><g font-size="14" text-anchor="middle"><text x="28" y="105">입력층</text><text x="98" y="105">은닉층</text><text x="170" y="105">출력층</text></g></svg><p><b class="n">4</b>중간에 은닉층을 둔다. 여러 뉴런의 결과를 섞으면 굽은 경계도 만들 수 있다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 신경망을 학습시키기</h2>
+<p>회전속도와 진동 크기가 서로 어울리지 않으면 이상인 자료다. “50번 학습”을 여러 번 눌러 보자.</p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>정상(원)</span><span><i style="background:#D55E00"></i>이상(세모)</span><span>× 표시: 틀린 점</span><span>점선: 은닉 뉴런의 가중합이 0인 곳</span></div></div>
+<div><div class="ctl"><button class="pri" id="train">50번 학습</button><button id="reset">처음부터</button><label>은닉 뉴런 <select id="hid"><option value="0">없음(직선 하나)</option><option value="2">2개</option><option value="4" selected>4개</option></select></label></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="stats"><div class="stat">학습 횟수<b id="ep"></b></div><div class="stat">손실<b id="ls"></b></div><div class="stat">맞힌 점<b id="ac"></b></div></div>
+<div id="p2"></div></div></div>
+<p class="note">손실은 예측이 정답과 얼마나 다른지 나타낸 숫자다. 배경색은 모델의 현재 판정이다. 은닉 뉴런은 활성화 함수로 tanh(탄젠트 하이퍼볼릭)를 쓴다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 뉴런 하나 계산하기</h2>
+<p>가중치는 w₁ = 2, w₂ = 1이고 편향은 b = −2다. 편향은 입력과 관계없이 합에 더하는 값이다.</p>
+<p>출력이 0.5보다 크면 이상, 작으면 정상으로 본다.</p>
+<div class="eq">z = 2·x₁ + 1·x₂ − 2, &nbsp; 출력 = 1 / (1 + e<sup>−z</sup>)</div>
+<div class="row"><div id="p3"></div><div><div class="ctl"><label>진동 x₁ <input type="range" id="x1" min="0" max="3" step="0.1" value="1"><output></output></label><label>온도 x₂ <input type="range" id="x2" min="0" max="3" step="0.1" value="0.5"><output></output></label></div>
+<p class="say" id="say3" aria-live="polite"></p><p id="calc"></p></div></div>
+<p class="note">가중치와 편향은 보통 학습으로 정한다. 여기서는 고정했다.</p><p class="note">e는 약 2.718인 수다. 출력 계산에 쓴 S자 함수의 이름은 시그모이드(sigmoid)다.</p></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>뉴런 하나</th><th>MLP</th><th>CNN</th></tr></thead><tbody>
+<tr><th>구조</th><td>입력과 출력만 있다</td><td>사이에 은닉층이 있다</td><td>짧은 필터를 옮기는 층이 있다</td></tr>
+<tr><th>만드는 경계</th><td>직선(입력이 2개일 때)</td><td>꺾이거나 굽은 경계</td><td>꺾이거나 굽은 경계</td></tr>
+<tr><th>입력을 보는 방법</th><td>전체를 한 번에</td><td>전체를 한 번에</td><td>가까운 구간을 차례로</td></tr>
+<tr><th>대표 입력</th><td>특성 몇 개</td><td>특성 묶음, 스펙트럼</td><td>신호, 시간-주파수 그림</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>RMS(진동값을 제곱해 평균한 뒤 제곱근을 구한 값), 첨도(뾰족한 충격의 정도), 온도 같은 특성을 넣어 상태를 나눌 수 있다.</li><li>같은 진동 크기도 회전속도에 따라 뜻이 다를 수 있다. MLP는 이런 관계를 함께 다룬다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 손실이 0에 가까우면 좋은 모델이다.<br><span class="right">사실</span> 학습자료만 외웠을 수도 있다. 학습에 쓰지 않은 자료로 확인한다.</li><li><span class="wrong">오해</span> 층만 늘리면 굽은 경계가 생긴다.<br><span class="right">사실</span> 활성화 함수가 없으면 층을 늘려도 직선 경계만 나온다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>대각선으로 엇갈린 자료를 나누려고 은닉층을 넣었다. 은닉층은 무슨 일을 할까?</p><button>틀린 점을 자료에서 지운다.</button><button>가중합을 활성화 함수로 바꿔 다음 층에 넘긴다.</button><button>모든 점을 정상으로 바꾼다.</button><p class="why say">정답은 2번이다. 출력층이 이 값들을 섞으면 굽은 경계를 만들 수 있다.</p></div></section>
+
+<script>
+{ // 예제 1: 2-H-1 신경망(tanh, 시그모이드 출력), 교차엔트로피 손실, 전체 자료 Adam
+const r=rng(11),P=[];[[2.5,2.5,0],[7.5,7.5,0],[2.5,7.5,1],[7.5,2.5,1]].forEach(([a,b,y])=>{for(let i=0;i<7;i++)P.push([clamp(a+.9*r.n(),.4,9.6),clamp(b+.9*r.n(),.4,9.6),y])});
+const pl=new Plot('#p1',{w:600,h:470,x:[0,10],y:[0,10],xlabel:'회전속도(상대값)',ylabel:'진동 크기(상대값)',label:'신경망의 판정 영역과 자료'}),lp=new Plot('#p2',{w:420,h:235,x:[0,300],y:[0,.8],xlabel:'학습 횟수',ylabel:'손실',label:'학습 횟수에 따른 손실 곡선'});
+const MAX=600;let H,W,m1,m2,ep,L;const u=v=>(v-5)/2.5,sg=z=>1/(1+Math.exp(-z));
+// W: 은닉 뉴런마다 [w1,w2,b,출력가중치], 끝에 출력 편향. H=0이면 [w1,w2,b]
+const f=(x,y)=>{if(!H)return[sg(W[0]*x+W[1]*y+W[2]),[]];const h=range(H,k=>Math.tanh(W[4*k]*x+W[4*k+1]*y+W[4*k+2]));return[sg(sum(h.map((v,k)=>v*W[4*k+3]))+W[4*H]),h]};
+const loss=()=>mean(P.map(p=>{const q=clamp(f(u(p[0]),u(p[1]))[0],1e-12,1-1e-12);return-(p[2]?Math.log(q):Math.log(1-q))}));
+function step(){const g=W.map(()=>0);for(const p of P){const x=u(p[0]),y=u(p[1]),[q,h]=f(x,y),d=(q-p[2])/P.length;if(!H){g[0]+=d*x;g[1]+=d*y;g[2]+=d;continue}h.forEach((v,k)=>{const e=d*W[4*k+3]*(1-v*v);g[4*k]+=e*x;g[4*k+1]+=e*y;g[4*k+2]+=e;g[4*k+3]+=d*v});g[4*H]+=d}
+ ep++;W=W.map((w,i)=>{m1[i]=.9*m1[i]+.1*g[i];m2[i]=.999*m2[i]+.001*g[i]**2;return w-.03*(m1[i]/(1-.9**ep))/(Math.sqrt(m2[i]/(1-.999**ep))+1e-8)});L.push([ep,loss()])}
+function draw(){pl.clear().axes();for(let i=0;i<50;i++)for(let j=0;j<50;j++)pl.rect(i/5,j/5,i/5+.2,j/5+.2,{fill:f(u(i/5+.1),u(j/5+.1))[0]<.5?C.blue:C.orange,'fill-opacity':.17});
+ for(let k=0;k<H;k++){const[a,b,c]=W.slice(4*k),q=Math.abs(b)>Math.abs(a)?[-9,9].map(x=>[x,-(a*x+c)/b]):[-9,9].map(y=>[-(b*y+c)/a,y]);pl.line(q.map(([x,y])=>[x*2.5+5,y*2.5+5]),{stroke:C.ink,'stroke-width':1.8,'stroke-dasharray':'7 5'})}
+ let ok=0;P.forEach(p=>{const good=(f(u(p[0]),u(p[1]))[0]>=.5)===!!p[2];ok+=good;p[2]?pl.mark(p[0],p[1],'tri',{s:8}):pl.dot(p[0],p[1],{r:7.5});if(!good)pl.mark(p[0],p[1],'x',{s:7,stroke:C.ink})});
+ lp.x=[0,Math.max(300,ep)*1.03];lp.y=[0,Math.max(.8,L[0][1]*1.08)];lp.clear().axes({nx:4,ny:4});if(L.length>1)lp.line(L.map(q=>q));lp.dot(ep,L.at(-1)[1]);
+ const n=P.length,l=L.at(-1)[1];$('#ep').textContent=ep+'번';$('#ls').textContent=fmt(l,3);$('#ac').textContent=`${ok}/${n}`;$('#train').disabled=ep>=MAX;
+ $('#say').textContent=!ep?`아직 학습하지 않았다. 가중치가 무작위 값이라 ${n}개 중 ${n-ok}개를 틀린다.`:`손실이 ${fmt(L[0][1],3)}에서 ${fmt(l,3)}${'036'.includes(fmt(l,3).at(-1))?'으로':'로'} ${l<L[0][1]?'줄었다':'바뀌었다'}. `+(ok===n?'학습에 쓴 점을 모두 맞혔다. 은닉 뉴런의 결과를 섞어 굽은 경계를 만들었다.':H?`아직 ${n-ok}개를 틀렸다. ${ep<MAX?'더 학습하며 경계의 변화를 살펴보자.':'이 구조와 시작값으로는 여기서 멈췄다.'}`:`${n-ok}개를 틀렸다. 직선 하나로는 더 학습해도 모두 맞힐 수 없다.`)}
+function reset(){H=+$('#hid').value;const q=rng(3);W=range(H?4*H+1:3,()=>.8*q.n());m1=W.map(()=>0);m2=W.map(()=>0);ep=0;L=[[0,loss()]];draw()}
+$('#train').onclick=()=>{for(let i=0;i<50&&ep<MAX;i++)step();draw()};$('#reset').onclick=()=>{$('#hid').value=4;reset()};$('#hid').addEventListener('change',reset);reset()}
+{ // 예제 2: 뉴런 하나
+const pl=new Plot('#p3',{w:600,h:300,x:[-3,7.5],y:[0,1.05],xlabel:'가중합 z',ylabel:'출력',label:'시그모이드 곡선과 현재 값'}),s=z=>1/(1+Math.exp(-z)),m=(v,d)=>(v<0?'−':'')+Math.abs(v).toFixed(d);let a=1,b=.5;
+function go(){const z=Math.round((2*a+b-2)*10)/10,o=s(z);pl.clear().axes();pl.hline(.5,{stroke:C.gray});pl.line(range(106,i=>[-3+i/10,s(-3+i/10)]));pl.vline(z,{stroke:C.yellow});pl.dot(z,o,{r:9,fill:C.yellow,stroke:C.ink});pl.text(z,o,fmt(o,3),{dx:z>5?-14:14,dy:22,'font-weight':700,'text-anchor':z>5?'end':'start'});
+ $('#calc').innerHTML=`z = 2×${a.toFixed(1)} + 1×${b.toFixed(1)} − 2 = <b>${m(z,1)}</b><br>출력 = <b>${fmt(o,3)}</b>`;
+ $('#say3').textContent=z===0?'합이 0이다. 출력이 0.5라서 어느 쪽도 아니다.':z>0?'합이 0보다 크다. 출력이 0.5를 넘어 이상 쪽으로 판정한다.':'합이 0보다 작다. 출력이 0.5보다 작아 정상 쪽으로 판정한다.'}
+slider('#x1',v=>{a=v;go()},v=>v.toFixed(1));slider('#x2',v=>{b=v;go()},v=>v.toFixed(1))}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="21_1D-CNN.html">1D-CNN</a><a href="22_2D-CNN.html">2D-CNN</a><a href="25_오토인코더.html">오토인코더</a><a href="45_과적합과_자료_나누기.html">과적합과 자료 나누기</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

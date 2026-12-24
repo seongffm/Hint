@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과적합과 자료 나누기 | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">학습과 일반화 · 강의노트 제4교시 핵심용어(자료 역할), p.46, p.48, 누수 방지 계약</p><h1>과적합과 자료 나누기<small>Overfitting &amp; Data Splitting</small></h1>
+<p class="one">학습자료에는 잘 맞지만 새 자료에는 잘 맞지 않는 상태를 과적합이라고 한다. 자료를 나누어 두면 과적합을 찾을 수 있다.</p><p class="analogy"><b>비유</b> 연습 문제의 답만 외운 학생은 연습 문제는 다 맞힌다. 처음 보는 문제로 시험하면 실력이 드러난다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="굽은 자료에 직선을 그은 그림"><path d="M14 70L186 34" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="24" cy="92" r="6"/><circle cx="58" cy="52" r="6"/><circle cx="92" cy="28" r="6"/><circle cx="126" cy="34" r="6"/><circle cx="156" cy="58" r="6"/><circle cx="180" cy="72" r="6"/></g></svg><p><b class="n">1</b>모델이 너무 단순하면 학습자료의 흐름도 따라가지 못한다. 이를 과소적합이라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="모든 학습 점을 지나는 구불구불한 선과 벗어난 새 점"><path d="M24 78C34 20 48 20 58 52S78 96 92 40S112 14 126 48S146 96 156 60S172 30 180 72" fill="none" stroke="#1d2733" stroke-width="3"/><g fill="#0072B2"><circle cx="24" cy="78" r="6"/><circle cx="58" cy="52" r="6"/><circle cx="92" cy="40" r="6"/><circle cx="126" cy="48" r="6"/><circle cx="156" cy="60" r="6"/><circle cx="180" cy="72" r="6"/></g><g fill="#fff" stroke="#8a4f9e" stroke-width="3"><rect x="34" y="58" width="11" height="11"/><rect x="103" y="42" width="11" height="11"/></g></svg><p><b class="n">2</b>너무 복잡하면 학습자료의 흔들림까지 따라간다. 새 점(네모)에서는 벗어난다. 이것이 과적합이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="학습, 검증, 시험으로 나눈 자료 막대"><rect x="10" y="26" width="104" height="34" fill="#0072B2"/><rect x="118" y="26" width="34" height="34" fill="#8a4f9e"/><rect x="156" y="26" width="34" height="34" fill="#8a96a3"/><g font-size="13" text-anchor="middle"><text x="62" y="82">학습</text><text x="135" y="82">검증</text><text x="173" y="82">시험</text></g></svg><p><b class="n">3</b>자료를 셋으로 나눈다. 학습자료로 모델을 맞추고 검증자료로 설정을 고른다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="학습 오차는 줄고 검증 오차는 줄다가 커지는 곡선"><path d="M20 8V88H190" fill="none" stroke="#8a96a3"/><path d="M26 24C60 62 110 74 184 80" fill="none" stroke="#0072B2" stroke-width="3"/><path d="M26 16C60 62 90 66 110 62S160 40 184 14" fill="none" stroke="#8a4f9e" stroke-width="3" stroke-dasharray="7 4"/><circle cx="96" cy="63" r="6" fill="#8a4f9e"/><g font-size="13"><text x="126" y="32" text-anchor="end">검증 오차</text><text x="126" y="105" text-anchor="middle">모델의 복잡도</text><text x="34" y="80">학습 오차</text></g></svg><p><b class="n">4</b>검증 오차가 작은 설정을 고른다. 시험자료는 마지막에 성능을 확인할 때만 쓴다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 곡선을 점점 복잡하게</h2>
+<p>차수를 올리며 학습 오차와 검증 오차가 어떻게 달라지는지 보자. 차수는 곡선이 얼마나 구부러질 수 있는지를 정하는 수다. 1차는 직선이고, 차수가 클수록 더 많이 구부러질 수 있다.</p>
+<div class="ctl"><label>차수 <input type="range" id="d" min="0" max="9" step="1" value="1"><output></output></label><button class="pri" id="best">검증 오차로 고르고 시험하기</button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>학습자료(원)</span><span><i style="background:#8a4f9e;border-radius:0"></i>검증자료(네모)</span><span>검은 선: 학습자료에 맞춘 곡선</span></div></div>
+<div><div class="stats"><div class="stat">학습 오차<b id="et"></b></div><div class="stat">검증 오차<b id="ev"></b></div><div class="stat">시험 오차<b id="es"></b></div></div>
+<div id="p2"></div>
+<p class="note">오차는 (예측 − 정답)을 제곱해 평균하고 제곱근을 구한 값이다. 학습, 검증, 시험자료는 12개씩이다.</p></div></div></section>
+
+<section class="card"><h2>작은 숫자 예제: 돌아가며 검증하기</h2>
+<p>자료가 적으면 묶음을 바꿔 가며 여러 번 검증한다. 이를 교차검증이라고 하고, 묶음 하나를 폴드(fold)라고 한다.</p>
+<p>설비 3대에서 진동 크기를 두 번씩 쟀다. 두 대의 평균으로 나머지 한 대의 값을 예측한다. 버튼을 눌러 검증할 설비를 바꾸고 검증 오차를 비교해 보자.</p>
+<div class="ctl"><button class="pri" id="nf">다음 묶음</button><button id="r2">처음부터</button></div>
+<p class="say" id="say2" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>회차</th><th>설비 A</th><th>설비 B</th><th>설비 C</th><th class="num">학습 평균(예측)</th><th class="num">검증 오차(차이 절댓값의 평균)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">여기서는 예측과 실제 값의 차이에 절댓값을 취해 평균한다. 위 예제의 오차와 계산법이 다르다. 같은 설비의 값은 한 묶음에 함께 둔다.</p>
+<details><summary>더 보기: 조기 종료</summary>
+<p>모델을 조금씩 고치며 학습할 때는 반복이 길어지면서 과적합이 생길 수 있다. 검증 오차가 정한 횟수 동안 나아지지 않으면 학습을 멈춘다. 이를 조기 종료라고 한다.</p>
+<div class="ctl"><label>기다릴 횟수 <input type="range" id="pt" min="10" max="300" step="10" value="50"><output></output></label></div>
+<p class="say" id="say3" aria-live="polite"></p><div id="p3"></div>
+<div class="legend"><span><i style="background:#0072B2"></i>학습 오차(실선)</span><span><i style="background:#8a4f9e"></i>검증 오차(점선)</span><span>큰 점: 검증 오차가 가장 작은 곳</span></div>
+<p class="note">위와 같은 자료에 9차 곡선을 쓰고, 계수를 조금씩 고치며 학습한 실제 계산이다. 오차는 직접 해보기와 같은 방법으로 구했다.</p>
+<p class="note">세로선 뒤의 흐린 선은 멈추지 않고 계속 학습했을 때의 오차다. 0~3번째 오차는 2보다 커서 그림에서 뺐다.</p></details></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>구분</th><th>학습자료</th><th>검증자료</th><th>시험자료</th></tr></thead><tbody>
+<tr><th>하는 일</th><td>모델과 전처리 값을 맞춘다</td><td>설정과 임계치를 고른다</td><td>최종 성능을 확인한다</td></tr>
+<tr><th>예</th><td>곡선의 계수, 표준화의 평균</td><td>차수, 트리 깊이, 멈출 시점</td><td>고른 모델의 오차</td></tr>
+<tr><th>쓰는 때</th><td>학습할 때</td><td>설정을 비교할 때</td><td>모든 선택이 끝난 뒤</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>트리 깊이, 학습률, 반복 횟수를 검증자료로 정한다.</li><li>검증자료와 시험자료도 설비별로 나눈다. 나누는 방법은 05번에서 다룬다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 학습 오차가 작을수록 좋은 모델이다.<br><span class="right">사실</span> 새 자료의 오차는 더 클 수 있다. 검증 오차를 함께 본다.</li><li><span class="wrong">오해</span> 시험 오차를 보고 설정을 다시 골라도 된다.<br><span class="right">사실</span> 그러면 시험자료가 검증자료가 된다. 최종 성능을 확인할 자료가 남지 않는다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="1"><p>트리 깊이를 정하려고 한다. 어느 자료의 오차를 비교해야 할까?</p><button>학습자료</button><button>검증자료</button><button>시험자료</button><p class="why say">정답은 2번이다. 학습 오차로 고르면 과적합된 모델을 고르기 쉽다. 시험자료는 모든 선택이 끝난 뒤에 쓴다.</p></div></section>
+
+<script>
+{ // 숫자 뒤 조사
+const ro=s=>s+(/[036]$/.test(s)?'으로':'로'),da=s=>s+(/[2459]$/.test(s)?'다':'이다');
+// 연립방정식 풀이와 르장드르 다항식 기저(차수가 같으면 보통 다항식과 같은 곡선이다)
+const solve=(A,b)=>{const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[p][i]))p=k;[M[i],M[p]]=[M[p],M[i]];for(let k=i+1;k<n;k++){const f=M[k][i]/M[i][i];for(let j=i;j<=n;j++)M[k][j]-=f*M[i][j]}}const x=Array(n).fill(0);for(let i=n-1;i>=0;i--)x[i]=(M[i][n]-sum(range(n-i-1,j=>M[i][i+1+j]*x[i+1+j])))/M[i][i];return x};
+const basis=(x,d)=>{const t=x/5-1,p=[1,t];for(let k=2;k<=d;k++)p.push(((2*k-1)*t*p[k-1]-(k-1)*p[k-2])/k);return p.slice(0,d+1)};
+const fit=(D,d)=>{const X=D.map(q=>basis(q[0],d)),n=d+1;return solve(range(n,i=>range(n,j=>sum(X.map(r=>r[i]*r[j])))),range(n,i=>sum(X.map((r,k)=>r[i]*D[k][1]))))};
+const pred=(w,x)=>{const b=basis(x,w.length-1);return sum(b.map((v,i)=>v*w[i]))},rmse=(w,D)=>Math.sqrt(mean(D.map(q=>(pred(w,q[0])-q[1])**2)));
+const r=rng(9),f=x=>2+.5*x+1.6*Math.sin(x*.75);
+const T=range(12,i=>{const x=.3+i*9.4/11;return[x,f(x)+.7*r.n()]}),V=range(12,i=>{const x=.6+i*8.8/11+.2*r()-.1;return[x,f(x)+.7*r.n()]}),S=range(12,i=>{const x=.5+i*9/11;return[x,f(x)+.7*r.n()]});
+{ // 예제 1: 차수별 최소제곱 적합
+const W=range(10,d=>fit(T,d)),et=W.map(w=>rmse(w,T)),ev=W.map(w=>rmse(w,V)),B=ev.indexOf(Math.min(...ev));
+const p=new Plot('#p1',{w:600,h:380,x:[0,10],y:[0,10],xlabel:'운전 시간(백 시간)',ylabel:'진동 크기',label:'학습자료, 검증자료와 적합 곡선'}),q=new Plot('#p2',{w:440,h:260,x:[-.4,9.4],y:[0,2],xlabel:'차수',ylabel:'오차',label:'차수별 학습 오차와 검증 오차'});
+let d=1,open=false;
+function draw(){p.clear().axes();p.line(range(201,i=>{const x=.3+i*9.4/200;return[x,pred(W[d],x)]}),{stroke:C.ink,'stroke-width':3.5});T.forEach(v=>p.dot(v[0],v[1],{r:7}));V.forEach(v=>p.mark(v[0],v[1],'sq',{s:6,fill:C.purple}));
+ q.clear().axes({xt:range(10)});q.vline(d,{stroke:C.gray});q.line(et.map((v,i)=>[i,v]));q.line(ev.map((v,i)=>[i,v]),{stroke:C.purple,'stroke-dasharray':'7 4'});et.forEach((v,i)=>q.dot(i,v,{r:i===d?7:4}));ev.forEach((v,i)=>q.mark(i,v,'sq',{s:i===d?7:4,fill:C.purple}));
+ q.text(6.5,.2,'학습 오차',{'text-anchor':'middle'});q.text(6.4,ev[7]+.25,'검증 오차',{'text-anchor':'middle'});
+ $('#et').textContent=fmt(et[d],3);$('#ev').textContent=fmt(ev[d],3);$('#es').textContent=open?fmt(rmse(W[d],S),3):'아직 안 봄';
+ const a=x=>fmt(x,3);
+ $('#say').textContent=open?`검증 오차가 가장 작은 ${d}차를 골랐다. 선택을 마친 뒤 시험자료로 확인한 오차는 ${da(a(rmse(W[d],S)))}.`:d===0?'0차는 가로선이다. 학습 오차와 검증 오차가 모두 크다. 과소적합이다.':`${d-1}차에서 ${d}차로 올리자 학습 오차는 ${a(et[d-1])===a(et[d])?ro(a(et[d]))+' 거의 그대로이고':a(et[d-1])+'에서 '+ro(a(et[d]))}, 검증 오차는 ${a(ev[d-1])}에서 ${ro(a(ev[d]))} 바뀌었다. `+(d>B&&ev[d]>ev[B]*1.1?'학습 오차는 줄었는데 검증 오차는 가장 작을 때보다 커졌다. 과적합의 신호다.':d<B&&ev[d]>ev[B]*1.1?'아직 둘 다 줄어드는 중이다.':'검증 오차가 가장 작은 값에 가깝다.')}
+const s=slider('#d',v=>{d=v;open=false;draw()},v=>v+'차'),set=v=>{s.value=v;s.dispatchEvent(new Event('input'))};
+$('#best').onclick=()=>{set(B);open=true;draw()};$('#reset').onclick=()=>set(1)}
+{ // 예제 2: 설비별 3-fold 교차검증, 예측은 학습값의 평균
+const G=[[4,6],[5,9],[7,11]],N=['A','B','C'];let k=1;
+const R=G.map((v,i)=>{const m=mean(G.filter((_,j)=>j!==i).flat());return{m,e:mean(v.map(x=>Math.abs(x-m)))}});
+function go(){$('#tb').innerHTML=R.slice(0,k).map((q,i)=>`<tr><td>${i+1}</td>${G.map((v,j)=>`<td style="background:${j===i?'#f0e6f4':'#e8f1f8'}"><b>${j===i?'검증':'학습'}</b> ${v.join(', ')}</td>`).join('')}<td class="num">${fmt(q.m)}</td><td class="num">${fmt(q.e)}</td></tr>`).join('')+(k===3?`<tr><th colspan="5">세 검증 오차의 평균</th><th class="num">${fmt(mean(R.map(q=>q.e)))}</th></tr>`:'');
+ const v=G[k-1],q=R[k-1];$('#say2').textContent=k<3?`${k}회차는 설비 ${N[k-1]}로 검증한다. 나머지 네 값의 평균은 ${q.m}이고, 검증값 ${v[0]}, ${v[1]}에서 평균 ${q.e}만큼 벗어났다.`:`세 설비가 한 번씩 검증에 쓰였다. 오차 ${R.map(q=>q.e).join(', ')}의 평균은 약 ${da(fmt(mean(R.map(q=>q.e))))}. 이 평균으로 설정을 비교한다.`;$('#nf').disabled=k===3}
+$('#nf').onclick=()=>{k=Math.min(3,k+1);go()};$('#r2').onclick=()=>{k=1;go()};go()}
+{ // 더 보기: 경사하강 학습과 조기 종료
+const M=600,X=T.map(v=>basis(v[0],9)),O=[];let w=Array(10).fill(0);
+for(let e=0;e<=M;e++){O.push([rmse(w,T),rmse(w,V)]);const g=X.map((x,k)=>sum(x.map((v,i)=>v*w[i]))-T[k][1]);w=w.map((v,i)=>v-.3*mean(X.map((x,k)=>x[i]*g[k])))}
+const p=new Plot('#p3',{w:700,h:280,x:[0,M],y:[0,2],xlabel:'반복 횟수',ylabel:'오차',label:'반복 횟수별 학습 오차와 검증 오차'});
+slider('#pt',n=>{let b=0,stop=M,hit=false;for(let i=1;i<=M;i++){if(O[i][1]<O[b][1])b=i;else if(i-b>=n){stop=i;hit=true;break}}
+ p.clear().axes();const L=k=>O.map((v,i)=>[i,v[k]]).filter(v=>v[1]<=2);[[0,C.blue,null],[1,C.purple,'7 4']].forEach(([k,c,h])=>{const a=L(k),o={stroke:c,'stroke-dasharray':h};p.line(a.filter(v=>v[0]>=stop),{...o,'stroke-opacity':.3});p.line(a.filter(v=>v[0]<=stop),o)});p.vline(stop,{stroke:C.ink,'stroke-dasharray':null});p.dot(b,O[b][1],{fill:C.purple,r:8});p.text(stop,1.85,'멈춤',{dx:6});
+ $('#say3').textContent=`검증 오차는 ${b}번째에 ${ro(fmt(O[b][1],3))} 가장 작았다. 그 뒤 ${n}번 동안 나아지지 않아 ${stop}번째에 멈췄다. ${b}번째의 모델을 쓴다.`},v=>v+'번')}
+}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="05_데이터누수와_그룹분할.html">데이터 누수와 그룹 분할</a><a href="13_결정트리.html">결정트리</a><a href="16_Gradient_Boosting.html">Gradient Boosting</a><a href="42_클래스_불균형과_증강.html">클래스 불균형과 증강</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>

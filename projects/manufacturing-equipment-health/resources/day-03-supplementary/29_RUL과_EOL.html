@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUL과 EOL | 3일차 보조자료</title><link rel="icon" href="data:,"><style>
+:root{--ink:#1d2733;--sub:#556270;--line:#d9e0e7;--bg:#f4f6f9;--card:#fff;--blue:#0072B2;--orange:#D55E00;--green:#00805c;--purple:#8a4f9e;--yellow:#E69F00;--gray:#8a96a3;--soft:#e8f1f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header.top>div,footer>div{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 20px}
+header.top a.home,footer a{color:var(--blue)}
+header.top a.home{font-size:15px;text-decoration:none}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+h1{font-size:36px;line-height:1.25;margin:6px 0 2px}
+h1 small{font-size:19px;color:var(--sub);font-weight:500;margin-left:8px}
+.one{font-size:23px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.analogy{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px;line-height:1.35}
+h3{font-size:19px;margin:16px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px}
+.step svg{display:block;width:100%;height:auto}
+.step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--blue);color:#fff;text-align:center;font-size:15px;margin-right:6px}
+.step p{font-size:16px;margin:6px 0 0}
+.try{border:2px solid var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.one{font-size:20px}.card{padding:14px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}
+input[type=range]{width:200px;max-width:100%;accent-color:var(--blue)}
+select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--gray);border-radius:6px;background:#fff}
+button{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--blue);border-radius:7px;background:#fff;color:var(--blue);cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;min-height:52px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stat b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f6}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Cambria,"Times New Roman","Malgun Gothic",serif;font-size:21px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--sub);margin:6px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:15px;color:var(--sub)}
+.wrong{color:#a63f00;font-weight:700}.right{color:var(--green);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;color:var(--ink);border-color:var(--line)}
+.quiz button.ok{border:2px solid var(--green);background:#e6f4ef}.quiz button.no{border:2px solid var(--orange);background:#fdeee5}
+.quiz .why{display:none}.quiz.done .why{display:block}
+svg.plot{display:block;width:100%;height:auto;touch-action:manipulation;background:#fff}
+svg text{font-family:inherit}
+footer{padding:6px 0 40px;font-size:15px;color:var(--sub)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;text-decoration:none}
+@media print{.card{break-inside:avoid}}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+</style></head><body>
+<header class="top"><div><a class="home" href="index.html">← 용어 목록</a>
+<p class="meta">수명예지 · 강의노트 p.79~80, p.88, Q19</p><h1>RUL과 EOL<small>Remaining Useful Life · End of Life</small></h1>
+<p class="one">EOL은 설비의 수명이 끝나는 시점이고, RUL은 지금부터 그때까지 남은 시간이다.</p><p class="analogy"><b>비유</b> 우유의 유통기한이 EOL이라면, 오늘부터 유통기한까지 남은 날수가 RUL이다. 날이 지나면 남은 날수가 줄어든다.</p></div></header>
+<script>
+// 공통 도구. 외부 라이브러리를 쓰지 않는다.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0072B2',orange:'#D55E00',green:'#00805c',purple:'#8a4f9e',yellow:'#E69F00',gray:'#8a96a3',ink:'#1d2733',line:'#d9e0e7',soft:'#e8f1f8'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((s,v)=>s+v,0), mean=a=>sum(a)/a.length;
+const fmt=(v,d=2)=>Number.isFinite(v)?(Math.abs(v)<.5*10**-d?0:v).toFixed(d):'–';
+const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i));
+// 난수: const r=rng(7); r() 균등 0~1, r.n() 표준정규
+function rng(seed){let a=seed>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};f.n=()=>Math.sqrt(-2*Math.log(1-f()))*Math.cos(2*Math.PI*f());return f}
+function el(tag,at={},parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)if(k==='text')e.textContent=at[k];else if(at[k]!=null)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+// 그래프: const p=new Plot('#id',{w:600,h:360,x:[0,10],y:[0,1],xlabel:'시간',ylabel:'진폭',label:'그림 설명'});
+// 그릴 때마다 p.clear() 후 p.axes(); p.line([[x,y],...]); p.dot(x,y) ... 좌표는 모두 데이터 단위다.
+class Plot{
+ constructor(sel,o={}){Object.assign(this,{w:600,h:360,x:[0,1],y:[0,1],m:[16,16,48,58],xlabel:'',ylabel:'',label:''},o);
+  const host=typeof sel==='string'?$(sel):sel;this.svg=el('svg',{viewBox:`0 0 ${this.w} ${this.h}`,class:'plot',role:'img','aria-label':this.label||this.ylabel||'그림'},host);this.id='c'+Math.random().toString(36).slice(2,8);this.clear()}
+ clear(){this.svg.replaceChildren();const[t,r,b,l]=this.m;const cp=el('clipPath',{id:this.id},el('defs',{},this.svg));el('rect',{x:l,y:t,width:this.w-l-r,height:this.h-t-b},cp);this.g=el('g',{'clip-path':`url(#${this.id})`},this.svg);return this}
+ X(v){const[,r,,l]=this.m;return l+(v-this.x[0])/(this.x[1]-this.x[0])*(this.w-l-r)}
+ Y(v){const[t,,b]=this.m;return this.h-b-(v-this.y[0])/(this.y[1]-this.y[0])*(this.h-t-b)}
+ invX(p){const[,r,,l]=this.m;return this.x[0]+(p-l)/(this.w-l-r)*(this.x[1]-this.x[0])}
+ invY(p){const[t,,b]=this.m;return this.y[0]+(this.h-b-p)/(this.h-t-b)*(this.y[1]-this.y[0])}
+ ticks([a,b],n){const s0=(b-a)/n,p=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(k=>k*p>=s0*.999)*p,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(+v.toFixed(10));return o}
+ axes({nx=6,ny=5,grid=true,xt,yt}={}){const[t,r,b,l]=this.m,g=el('g',{});this.svg.insertBefore(g,this.g);
+  for(const v of xt||this.ticks(this.x,nx)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:this.X(a),x2:this.X(a),y1:t,y2:this.h-b,stroke:'#eef1f4'},g);el('text',{x:this.X(a),y:this.h-b+18,'text-anchor':'middle','font-size':14,fill:'#556270',text:s},g)}
+  for(const v of yt||this.ticks(this.y,ny)){const[a,s]=Array.isArray(v)?v:[v,v];if(grid)el('line',{x1:l,x2:this.w-r,y1:this.Y(a),y2:this.Y(a),stroke:'#eef1f4'},g);el('text',{x:l-7,y:this.Y(a)+5,'text-anchor':'end','font-size':14,fill:'#556270',text:s},g)}
+  el('path',{d:`M${l},${t}V${this.h-b}H${this.w-r}`,fill:'none',stroke:'#8a96a3'},g);
+  if(this.xlabel)el('text',{x:(l+this.w-r)/2,y:this.h-8,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.xlabel},g);
+  if(this.ylabel)el('text',{x:15,y:(t+this.h-b)/2,transform:`rotate(-90 15 ${(t+this.h-b)/2})`,'text-anchor':'middle','font-size':15,fill:C.ink,text:this.ylabel},g);return this}
+ line(pts,o={}){return el('path',{d:pts.map((p,i)=>(i?'L':'M')+this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(''),fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-linejoin':'round',...o},this.g)}
+ area(pts,o={}){const q=[...pts,[pts.at(-1)[0],o.base??this.y[0]],[pts[0][0],o.base??this.y[0]]];const{base,...a}=o;return this.poly(q,a)}
+ poly(pts,o={}){return el('polygon',{points:pts.map(p=>this.X(p[0]).toFixed(2)+','+this.Y(p[1]).toFixed(2)).join(' '),fill:C.blue,'fill-opacity':.15,...o},this.g)}
+ dot(x,y,o={}){return el('circle',{cx:this.X(x),cy:this.Y(y),r:6,fill:C.blue,stroke:'#fff','stroke-width':1.5,...o},this.g)}
+ // 색만으로 구분하지 않도록 두 번째 집단은 mark(…,'tri'|'sq'|'x')를 쓴다. s는 화면 반지름
+ mark(x,y,shape='tri',o={}){const{s=7,...a}=o,X=this.X(x),Y=this.Y(y),d=shape==='sq'?`M${X-s},${Y-s}h${2*s}v${2*s}h${-2*s}Z`:shape==='x'?`M${X-s},${Y-s}L${X+s},${Y+s}M${X-s},${Y+s}L${X+s},${Y-s}`:`M${X},${Y-s*1.15}L${X+s*1.1},${Y+s*.8}H${X-s*1.1}Z`;return el('path',{d,fill:shape==='x'?'none':C.orange,stroke:shape==='x'?C.orange:'#fff','stroke-width':shape==='x'?3:1.5,...a},this.g)}
+ rect(x0,y0,x1,y1,o={}){const a=this.X(Math.min(x0,x1)),b=this.X(Math.max(x0,x1)),c=this.Y(Math.max(y0,y1)),d=this.Y(Math.min(y0,y1));return el('rect',{x:a,y:c,width:b-a,height:d-c,fill:C.blue,...o},this.g)}
+ vline(x,o={}){return this.line([[x,this.y[0]],[x,this.y[1]]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ hline(y,o={}){return this.line([[this.x[0],y],[this.x[1],y]],{stroke:C.orange,'stroke-dasharray':'6 5',...o})}
+ text(x,y,s,o={}){const{dx=0,dy=0,...a}=o;return el('text',{x:this.X(x)+dx,y:this.Y(y)+dy,'font-size':15,fill:C.ink,text:s,...a},this.g)}
+ // 클릭 위치를 데이터 좌표로 받는다: p.click((x,y)=>{...})
+ click(f){this.svg.style.cursor='crosshair';this.svg.addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(this.svg.getScreenCTM().inverse());const x=this.invX(q.x),y=this.invY(q.y);if(x>=this.x[0]&&x<=this.x[1]&&y>=this.y[0]&&y<=this.y[1])f(x,y)})}
+}
+// 슬라이더: slider('#id',v=>..., v=>표시문자열). 옆의 <output>을 갱신하고 처음에 한 번 실행한다.
+function slider(sel,f,show=v=>v){const s=$(sel),o=s.parentElement.querySelector('output'),run=()=>{if(o)o.textContent=show(+s.value);f(+s.value)};s.addEventListener('input',run);run();return s}
+document.addEventListener('DOMContentLoaded',()=>$$('.quiz').forEach(q=>{const a=+q.dataset.answer,b=[...q.querySelectorAll('button')];q.querySelector('.why')?.setAttribute('aria-live','polite');b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.classList.toggle('ok',j===a);y.classList.toggle('no',j===i&&i!==a)});q.classList.add('done')})}));
+</script><main>
+<section class="card"><h2>그림으로 보는 원리</h2><div class="steps">
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="시간에 따라 올라가는 열화 곡선"><path d="M20 8V95H192" fill="none" stroke="#8a96a3" stroke-width="2"/><path d="M22 90C90 86 130 70 175 16" fill="none" stroke="#0072B2" stroke-width="4"/><text x="28" y="24" font-size="13">나쁨 정도</text><text x="188" y="108" font-size="13" text-anchor="end">시간</text></svg><p><b class="n">1</b>설비를 오래 쓰면 상태가 나빠진다. 이 변화를 열화라고 한다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="임계치 선과 곡선이 만나는 고장 시점"><path d="M20 8V95H192" fill="none" stroke="#8a96a3" stroke-width="2"/><path d="M22 90C90 86 130 70 175 16" fill="none" stroke="#0072B2" stroke-width="4"/><path d="M20 38H192M159 38V95" stroke="#D55E00" stroke-width="2" stroke-dasharray="5 4"/><path d="M159 29l9 16h-18z" fill="#D55E00"/><text x="28" y="32" font-size="13">임계치</text><text x="159" y="108" font-size="13" text-anchor="middle" font-weight="700">EOL</text></svg><p><b class="n">2</b>쓸 수 없다고 정한 값이 임계치다. 곡선이 임계치에 닿는 시점이 EOL이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="현재 시점부터 고장 시점까지의 간격"><path d="M15 60H190" stroke="#8a96a3" stroke-width="2"/><path d="M70 60H159" stroke="#0072B2" stroke-width="9"/><circle cx="70" cy="60" r="8" fill="#0072B2"/><path d="M159 49l10 18h-20z" fill="#D55E00"/><g font-size="13" text-anchor="middle"><text x="114" y="42" font-weight="700">RUL</text><text x="70" y="88">현재</text><text x="159" y="88">EOL</text></g></svg><p><b class="n">3</b>EOL에서 현재 시점을 뺀다. 그 차이가 RUL이다.</p></div>
+<div class="step"><svg viewBox="0 0 200 110" role="img" aria-label="고장 전에 관측이 끝난 그림"><rect x="120" y="22" width="70" height="60" fill="#eef1f4"/><path d="M15 60H120" stroke="#8a96a3" stroke-width="2"/><path d="M60 60H120" stroke="#0072B2" stroke-width="9"/><path d="M120 60H180" stroke="#0072B2" stroke-width="3" stroke-dasharray="4 5"/><circle cx="60" cy="60" r="8" fill="#0072B2"/><path d="M120 22V82" stroke="#1d2733" stroke-width="2"/><g font-size="13" text-anchor="middle"><text x="60" y="100">현재</text><text x="120" y="100">관측 끝</text><text x="156" y="45">모름</text></g></svg><p><b class="n">4</b>고장 전에 관측이 끝나면 EOL을 모른다. RUL이 “적어도 얼마”인지만 안다. 이 상태를 우측 중도절단이라고 한다.</p></div>
+</div></section>
+
+<section class="card try"><h2>직접 해보기: 현재 시점과 임계치를 옮겨 보기</h2>
+<p>고장까지 기록한 설비 한 대의 곡선이다. HI(Health Index, 건전성 지수)는 클수록 상태가 나쁘다.</p>
+<div class="ctl"><label>현재 시점 <input type="range" id="now" min="0" max="140" step="1" value="85"><output></output></label><label>임계치 <input type="range" id="th" min="4" max="9" step="0.5" value="6"><output></output></label><button class="pri" id="cut"></button><button id="reset">처음부터</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><div><div id="p1"></div><div class="legend"><span><i style="background:#0072B2"></i>RUL(파란 띠)</span><span><i style="background:#00805c"></i>P-F 구간(초록 띠)</span><span><i style="background:#D55E00"></i>EOL(세모)</span></div></div>
+<div><div class="stats"><div class="stat">EOL<b id="sE"></b></div><div class="stat">RUL<b id="sR"></b></div><div class="stat">P-F 구간<b id="sP"></b></div></div>
+<p>P(Potential failure)는 고장 징후가 처음 잡히는 시점이다. 여기서는 HI가 1에 닿는 때로 정했다.</p>
+<p>F(Functional failure)는 기능을 잃는 시점이다. 여기서는 EOL과 같게 두었다.</p></div></div>
+<p class="note">곡선은 간단한 지수식으로 만들었다. 실제 운전 중에는 미래 곡선을 모르므로 모델로 추정한다.</p></section>
+
+<section class="card"><h2>작은 숫자 예제: 세 가지 경우의 RUL</h2>
+<p>강의노트 Q19의 숫자다. “고장 전에 관측이 끝남”을 눌러 차이를 보자. h는 시간을 뜻한다.</p>
+<div class="ctl" id="cs"></div><p class="say" id="say2" aria-live="polite"></p><div id="p2"></div><div class="eq" id="eq"></div></section>
+
+<section class="card"><h2>한눈에 비교</h2><div class="tw"><table><thead><tr><th>용어</th><th>뜻</th><th>형태</th><th>현재 시점이 지나면</th></tr></thead><tbody>
+<tr><th>EOL</th><td>임계치에 닿는 시점</td><td>시각(예: 120 h)</td><td>실제 EOL은 그대로다. 예측한 EOL은 바뀔 수 있다</td></tr>
+<tr><th>RUL</th><td>현재부터 EOL까지</td><td>남은 시간(예: 35 h)</td><td>EOL이 같으면 지난 만큼 줄어든다</td></tr>
+<tr><th>P-F 구간</th><td>징후 감지부터 기능 상실까지</td><td>시간 길이</td><td>현재 시점과 관계없다</td></tr>
+<tr><th>우측 중도절단</th><td>고장 전에 관측이 끝난 상태</td><td>RUL의 하한(예: 적어도 15 h)</td><td>하한도 지난 만큼 줄어든다</td></tr></tbody></table></div></section>
+
+<section class="card"><h2>설비 진단에서는</h2><ul><li>RUL과 부품 조달 기간을 비교해 정비 날짜를 잡는다.</li><li>P-F 구간이 길면 정비를 준비할 시간이 늘어난다. 이 길이는 감지 기준과 고장 기준에 따라 달라진다.</li></ul>
+<h3>자주 하는 오해</h3><ul><li><span class="wrong">오해</span> 관측이 끝난 시점을 EOL로 쓰면 된다.<br><span class="right">사실</span> 고장을 보지 못했다면 EOL은 모르는 값이다. RUL이 적어도 얼마인지만 적는다.</li><li><span class="wrong">오해</span> EOL은 설비마다 정해진 값이다.<br><span class="right">사실</span> 임계치를 바꾸면 같은 곡선에서도 EOL이 바뀐다. 기준을 함께 적어야 한다.</li></ul></section>
+
+<section class="card"><h2>확인 퀴즈</h2><div class="quiz" data-answer="2"><p>현재는 50 h다. 고장 없이 80 h에서 관측이 끝났다. RUL에 대해 맞는 말은?</p><button>RUL은 정확히 30 h다.</button><button>RUL은 0 h다.</button><button>RUL은 30 h 이상이다.</button><p class="why say">정답은 3번이다. 80 h까지는 고장이 없었다. 그 뒤 언제 고장 나는지는 모르므로 80−50=30 h는 하한이다.</p></div></section>
+
+<script>
+{ // 예제 1: HI(t)=6(e^(t/40)-1)/(e^3-1). 임계치 6에서 EOL이 120 h가 된다
+const K=Math.exp(3)-1,hi=t=>6*(Math.exp(t/40)-1)/K,inv=h=>+(40*Math.log(1+h*K/6)).toFixed(6),CUT=100,tP=inv(1);
+const pl=new Plot('#p1',{w:600,h:430,x:[0,160],y:[0,12.5],xlabel:'운전 시간(h)',ylabel:'HI(클수록 나쁨)',label:'열화 곡선과 임계치, 현재 시점, RUL 띠'});
+const halo={'paint-order':'stroke',stroke:'#fff','stroke-width':5},tx=(x,y,s,o)=>pl.text(x,y,s,{...halo,...o});
+let now=85,th=6,cut=false;
+function draw(){const E=inv(th),R=E-now,tiny=R>1e-6&&R<.05,eT=fmt(E,tiny?3:1),rT=tiny?'0.05 h 미만':fmt(R,1)+' h',bad=cut?now>CUT:R<0,end=cut?CUT:E;pl.clear().axes({nx:8});
+ if(cut){pl.rect(CUT,0,160,12.5,{fill:'#e9edf1'});tx(130,3.4,'관측 없음',{'text-anchor':'middle',stroke:'#e9edf1'});tx(130,2.6,'EOL을 모름',{'text-anchor':'middle',stroke:'#e9edf1'})}
+ const c=(a,b,o)=>b>a&&pl.line(range(81,i=>{const t=a+(b-a)*i/80;return[t,hi(t)]}),o),L=cut?CUT:160;
+ c(0,Math.min(now,L),{'stroke-width':4});c(Math.min(now,L),L,{'stroke-dasharray':'3 6','stroke-width':3});
+ pl.hline(th);tx(now<26?now+2:2,th,'임계치 '+fmt(th,1),{dy:19,fill:'#a63f00'});
+ pl.line([[now,0],[now,Math.max(th+.7,hi(now))]],{stroke:C.ink,'stroke-width':2});
+ tx(now,0,'현재',{dx:now<15?6:-6,dy:-8,'text-anchor':now<15?'start':'end'});
+ if(!bad){pl.line([[now,th+.7],[end,th+.7]],{'stroke-width':9});tx((now+end)/2,th+.7,cut?`RUL ≥ ${fmt(CUT-now,1)} h`:`RUL ${rT}`,{dy:-9,'text-anchor':'middle','font-weight':700})}
+ pl.dot(tP,1,{fill:C.green,r:7});tx(tP,1,'P',{dx:-6,dy:-10,'text-anchor':'end','font-weight':700,fill:C.green});
+ if(!cut){pl.line([[tP,11.2],[E,11.2]],{stroke:C.green,'stroke-width':7});tx((tP+E)/2,11.2,`P-F 구간 ${fmt(E-tP,1)} h`,{dy:-9,'text-anchor':'middle',fill:C.green,'font-weight':700});
+  pl.line([[E,0],[E,th]],{stroke:C.orange,'stroke-dasharray':'6 5'});tx(E,0,'EOL = F',{dx:6,dy:-8,fill:'#a63f00','font-weight':700});pl.mark(E,th,'tri',{s:10})}
+ $('#sE').textContent=cut?'모름':eT+' h';$('#sR').textContent=bad?'계산 안 함':cut?`≥ ${fmt(CUT-now,1)} h`:rT;$('#sP').textContent=cut?'모름':fmt(E-tP,1)+' h';
+ $('#cut').textContent=cut?'고장까지 모두 보기':'관측을 100 h에서 끊기';
+ $('#say').textContent=cut?(bad?`현재 시점 ${now} h는 관측이 끝난 100 h보다 늦다. 기록이 없는 시점이라 하한도 계산하지 않는다.`:`100 h까지 임계치에 닿지 않았다. EOL을 모르므로 RUL은 100−${now}=${100-now} h 이상이라고만 말한다.`)
+  :bad?`현재 시점이 EOL ${eT} h를 이미 지났다. RUL을 음수로 적지 않고 시점을 다시 확인한다.`
+  :R<1e-6?'현재 시점과 EOL이 같다. RUL은 0 h다.'
+  :tiny?`EOL ${eT} h가 현재 시점 ${now} h 바로 뒤에 있다. RUL은 0보다 크지만 0.05 h보다 짧다.`
+  :`RUL은 ${eT}−${now}=${rT}다. ${now<tP?'아직 징후 시점 P 전이다.':'징후 시점 P가 지났다. 정비를 준비할 구간이다.'}`}
+const a=slider('#now',v=>{now=v;draw()},v=>v+' h'),b=slider('#th',v=>{th=v;draw()},v=>v.toFixed(1));
+$('#cut').onclick=()=>{cut=!cut;draw()};
+$('#reset').onclick=()=>{cut=false;a.value=85;b.value=6;for(const s of[a,b])s.dispatchEvent(new Event('input'))}}
+{ // 예제 2: 강의노트 Q19
+const Q=[{n:'고장을 관측함',now:85,e:120},{n:'두 시점이 같음',now:85,e:85},{n:'고장 전에 관측이 끝남',now:85,c:100}];
+const pl=new Plot('#p2',{w:800,h:170,x:[70,130],y:[0,2],m:[10,20,46,20],xlabel:'운전 시간(h)',label:'현재 시점과 EOL 또는 관측 종료 시점의 수직선 그림'});
+const bs=Q.map((q,i)=>{const b=document.createElement('button');b.textContent=q.n;b.onclick=()=>go(i);$('#cs').append(b);return b});
+function go(k){const q=Q[k],end=q.e??q.c,d=end-q.now,mid={'text-anchor':'middle'};bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));pl.clear().axes({yt:[]});
+ if(q.c)pl.rect(q.c,0,130,2,{fill:'#e9edf1'});
+ if(d)pl.line([[q.now,.7],[end,.7]],{'stroke-width':10});
+ if(q.c){pl.line([[q.c,0],[q.c,1.2]],{stroke:C.ink});pl.line([[q.c,.7],[128,.7]],{'stroke-dasharray':'5 7'});pl.text(q.c,1.4,'관측 종료 100 h',mid);pl.text(119,1.1,'고장 시점 모름',mid)}
+ else pl.mark(end,.7,'tri',{s:12});
+ if(d)pl.dot(q.now,.7,{r:9});pl.text(q.now,1.4,d?'현재 85 h':'현재 85 h = EOL 85 h',mid);if(q.e&&d)pl.text(end,1.4,'EOL 120 h',mid);
+ $('#eq').textContent=q.c?`RUL ≥ ${q.c} − ${q.now} = ${d} h`:`RUL = EOL − 현재 = ${q.e} − ${q.now} = ${d} h`;
+ $('#say2').textContent=['고장 시점을 알고 있다. 두 시각을 빼면 RUL이 35 h로 정해진다.','지금이 바로 EOL이다. RUL 0 h는 오류가 아니라 올바른 값이다.','고장을 보지 못했다. RUL은 적어도 15 h다. 이런 값을 하한이라고 한다.'][k]}
+go(0)}
+</script>
+</main><footer><div><p>함께 보면 좋은 용어</p><div class="rel"><a href="30_건전성지수_HI와_품질지표.html">건전성 지수(HI)와 품질지표</a><a href="32_외삽_예측.html">외삽 예측</a><a href="36_RA와_PH.html">RA와 PH</a><a href="49_와이블_분포와_생존분석.html">와이블 분포와 생존분석</a></div>
+<p>이 자료의 예제 데이터는 이해를 돕기 위해 만든 교육용 모의 데이터입니다.</p></div></footer></body></html>
