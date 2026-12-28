@@ -1,0 +1,27 @@
+.mdl canvas{display:block;width:100%;height:auto;max-width:800px;margin:5px auto;cursor:crosshair;touch-action:pan-y}
+.mdl .mlegend{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:.88em;align-items:center;justify-content:center}
+.mlegend i{display:inline-block;margin-right:4px;font:normal 18px sans-serif}
+.mdl .mfoot{font-size:.9em;color:#475b6c;margin-top:8px}
+.mdl .mread{font-size:.9em;background:#f3f6f9;padding:9px 12px;border-radius:7px;margin:8px 0}
+.mdl .mread a{color:#065b8e}
+.mdl .mstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.mdl .mstat>div{border:1px solid #d9e0e7;border-radius:8px;padding:9px 11px}
+.mdl .mstat strong{display:block;color:#005886;font-size:1.3em;line-height:1.35}
+.mdl .mstat small{display:block;font-size:.82em;color:#4b6170}
+.mdl .mbar{height:10px;display:block;border-radius:4px;background:#e9eef4;min-width:68px;margin:5px 0}
+.mdl .mbar i{display:block;height:100%;border-radius:4px}
+.mdl .mbranch{margin:14px 0;display:grid;gap:16px}
+.mdl .mbranch>div{border-left:4px solid #0072b2;background:#f2f7fb;border-radius:5px;padding:8px 12px;position:relative}
+.mdl .mbranch>div+div:before{content:"↓";position:absolute;top:-21px;left:16px;color:#0072b2}
+.mdl .mbranch span{font-size:.9em;color:#475b6c;margin-left:6px}
+.mdl .mbranch .mout{border-color:#00805c;background:#e6f5ef}
+.mdl .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mdl .mrank{display:grid;grid-template-columns:1fr 2fr 3.2em;gap:8px;align-items:center;font-size:.89em}
+.mdl .mcoeff{display:block;position:relative;height:11px;background:#eff3f8}
+.mdl .mcoeff i{position:absolute;top:0;bottom:0}
+.mdl .mcoeff:after{position:absolute;content:"";left:50%;top:-2px;bottom:-2px;border-left:1px solid #5f6677}
+.mdl input[type=number]{width:5.5em;font:inherit;border:1px solid #7a909f;padding:4px;border-radius:6px}
+.mdl select{max-width:100%}
+.mdl td,.mdl th{font-variant-numeric:tabular-nums}
+.mdl .mhi td{background:#e9f6ff}
+@media(max-width:700px){.mdl .mgrid{grid-template-columns:1fr}.mdl .mstat strong{font-size:1.15em}.mdl .mrank{font-size:.86em}}

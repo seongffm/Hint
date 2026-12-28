@@ -7,6 +7,7 @@
 | AI 기반 제조 데이터 분석 | 5 | [`curriculum/ai-manufacturing-data/`](./curriculum/ai-manufacturing-data/) |
 | 품질관리·신뢰성 | 9 | [`curriculum/quality-management/`](./curriculum/quality-management/) |
 | 제조 장비 건전성 관리(PHM) | 3 | [`curriculum/manufacturing-equipment-health/`](./curriculum/manufacturing-equipment-health/) |
+| 제조 장비 건전성 관리 시스템 구축·운영 | 2 | [`curriculum/equipment-health-system-operations/`](./curriculum/equipment-health-system-operations/) |
 | 스마트 제조 | 4 | [`curriculum/smart-manufacturing/`](./curriculum/smart-manufacturing/) |
 
 ## 관리 원칙

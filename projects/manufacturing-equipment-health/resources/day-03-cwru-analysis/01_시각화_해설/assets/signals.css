@@ -1,0 +1,20 @@
+.sg .sg-chart{display:block;width:100%;height:auto;margin:6px auto 12px;overflow:visible;font:13px/1.2 "Malgun Gothic",sans-serif;fill:#455d72}
+.sg-chart [data-row]{cursor:pointer}
+.sg-chart [data-row]:hover{stroke:#142735;stroke-width:2;opacity:1}
+.sg [hidden]{display:none!important}
+.sg-table{font-variant-numeric:tabular-nums}
+.sg .sg-table td,.sg .sg-table th{text-align:right;white-space:nowrap}
+.sg .sg-table td:first-child,.sg .sg-table th:first-child{text-align:left}
+.sg .sg-table .sg-hl td{background:#e8f3fc;font-weight:700}
+.sg-strip{display:flex;gap:1px;height:29px;margin:18px 0 6px}
+.sg-label{font-size:16px;overflow-wrap:anywhere;margin:14px 0;border-top:1px solid #dfE6eb;padding-top:12px}
+.sg-jump{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #d9e0e7;margin-top:16px;padding-top:12px}
+.sg-jump small{color:#566776}
+.sg-jump a{color:#0072b2;font-weight:700}
+.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.sg-grid>div{padding:12px;border:1px solid #d9e0e7;border-radius:8px;min-width:0}
+.sg-grid .sg-chart{font-size:20px}
+.sg .sg-num{font-variant-numeric:tabular-nums}
+.sg .ctl select{max-width:100%}
+.sg .ctl label{max-width:100%}
+@media(max-width:760px){.sg-grid{grid-template-columns:1fr}.sg-grid .sg-chart{font-size:14px}.sg .sg-chart{font-size:13px}}

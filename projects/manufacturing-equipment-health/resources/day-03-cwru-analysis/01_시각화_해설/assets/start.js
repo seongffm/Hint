@@ -1,0 +1,6 @@
+window.paths=["index.html","01_베어링_데이터_이해.html","02_진동신호와_결함주파수.html","03_특성인자_추출.html","04_분위수_이상탐지.html","05_머신러닝_이상탐지.html","06_머신러닝_상태진단.html","07_오분류_사례분석.html","08_특성공간_시각화.html","09_일반화_성능검증.html","10_MSET_확장사례.html"];window.linkTo=(n,r)=>paths[n]+(r==null?'':'?row='+r);window.page=Number(document.body.dataset.page);
+(()=>{let q=document.querySelector('.quiz');if(q)q.querySelectorAll('button').forEach((bt,i)=>bt.onclick=()=>{let ok=i===+q.dataset.answer;q.querySelectorAll('button').forEach(b=>b.className='');bt.className=ok?'correct':'wrong';q.querySelector('output').innerText=(ok?'정답입니다. ':'다시 살펴보세요. ')+q.dataset.why});
+let deck=document.querySelector('.deck');if(!deck)return;
+let buttons=document.querySelectorAll('[data-mode]'),input=document.querySelector('#q'),cards=[...deck.children];
+function refresh(){let k=0;cards.forEach(a=>{a.hidden=!((a.textContent+a.dataset.key).toLowerCase().replaceAll(' ','').includes(input.value.trim().toLowerCase().replaceAll(' ','')));if(!a.hidden)k++});document.querySelector('#count').textContent=k?k+'개 화면':'검색 결과가 없습니다. 다른 단어로 찾아보세요.'}
+buttons.forEach((b,j)=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));(j?[1,2,3,4,5,10,6,7,8,9]:[1,2,3,4,5,6,7,8,9,10]).forEach(i=>deck.append(cards[i-1]))});input.oninput=refresh;refresh()})();

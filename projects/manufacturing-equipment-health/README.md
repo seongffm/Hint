@@ -18,7 +18,8 @@ manufacturing-equipment-health/
 │   └── day-03-prognostics/              # Health Index와 RUL 예지
 │       └── sim_hi.npz                   # 실습 3~6의 입력 HI 데이터
 ├── resources/
-│   └── day-03-supplementary/            # 색인과 주제별 HTML 52개로 이루어진 보조자료
+│   ├── day-03-supplementary/            # 색인과 주제별 HTML 52개로 이루어진 보조자료
+│   └── day-03-cwru-analysis/             # CWRU 분석 보고서와 대화형 시각화 10개
 ├── requirements.txt
 └── .gitignore
 ```
@@ -43,6 +44,12 @@ manufacturing-equipment-health/
 - 별도 설치나 외부 라이브러리 없이 브라우저에서 열 수 있습니다.
 - 상세 구성과 이용 방법은 [폴더 README](resources/day-03-supplementary/README.md)에서 확인합니다.
 
+## CWRU 분석 지도와 종합보고서
+
+[`resources/day-03-cwru-analysis/`](resources/day-03-cwru-analysis/README.md)는 P1~P6 실습 결과를 한데 연결한 보조자료입니다. 브라우저에서 [분석 지도](resources/day-03-cwru-analysis/01_시각화_해설/index.html)를 열면 파형·특성·이상탐지·상태진단·오분류·일반화 검증을 순서대로 탐색할 수 있습니다. 별도 서버나 외부 라이브러리 없이 실행되며, 상세 해석과 재현 조건은 [종합보고서](resources/day-03-cwru-analysis/02_종합보고서/CWRU_베어링_이상탐지_및_상태진단_분석보고서.md)에서 확인합니다.
+
+보고서의 성능 수치는 교육용 CWRU 데이터와 명시된 분할 조건에서 얻은 결과입니다. 실제 설비 적용 전에는 설비·부하·센서·고장 이력이 분리된 현장 데이터로 별도 검증해야 합니다.
+
 ## 실행 방법
 
 프로젝트 폴더에서 필요한 라이브러리를 설치한 후 JupyterLab을 실행합니다.
@@ -61,7 +68,8 @@ jupyter lab
 3. Sampling/FFT/Filtering → Envelope/STFT → 가변속 Order → Feature Table → 공개 데이터 통합 → 심화 Recipe 순으로 실행합니다.
 4. 추가 예제 또는 원본 참고 자료가 필요하면 `notebooks/day-02-signal-processing/supplementary/`를 확인합니다.
 5. `notebooks/day-03-condition-diagnosis/`에서 P1부터 P6까지 실행해 특성 생성, 임계치·One-Class 모델·MSET 이상탐지, 지도학습 진단, 특성공간 시각화를 학습합니다.
-6. `notebooks/day-03-prognostics/`에서 Q1부터 Q6까지 실행해 물리 모델, Health Index 품질, 외삽·유사도·시계열 기반 RUL 예지를 비교합니다.
+6. CWRU 결과를 종합하려면 `resources/day-03-cwru-analysis/01_시각화_해설/index.html`을 열어 P1~P6 결과와 부하별 검증을 함께 살펴봅니다.
+7. `notebooks/day-03-prognostics/`에서 Q1부터 Q6까지 실행해 물리 모델, Health Index 품질, 외삽·유사도·시계열 기반 RUL 예지를 비교합니다.
 
 `cwru_features.npz`와 `sim_hi.npz`는 후속 실습이 바로 실행되도록 제공됩니다. P1과 Q2는 각각 해당 파일을 다시 만들 수 있습니다. P1 및 2일차의 공개데이터 통합 실습은 외부 공개 데이터를 사용할 수 있으며, 2일차 패키지는 검증된 로컬 데이터·공식 URL·합성 데이터 순으로 동작합니다.
 
