@@ -5,6 +5,6 @@
 | 일차 | 공개용 안내 | 연결 실습 |
 | --- | --- | --- |
 | 15일차 | [상태 모니터링·경보·정비 연계](./day-15/README.md) | [`projects/equipment-health-system-operations/`](../../../projects/equipment-health-system-operations/README.md) |
-| 16일차 | [원본 교재 확인 안내](./day-16/README.md) | 과정 제공 자료 참조 |
+| 16일차 | [공정·설비 이상 감지](./day-16/README.md) | [`day-16-anomaly-detection`](../../../projects/equipment-health-system-operations/practice-kits/day-16-anomaly-detection/README.md) |
 
 원문 PDF를 공개 저장소에 추가하려면 저작권자 또는 과정 운영 주체의 재배포 허가를 먼저 확인해야 합니다.

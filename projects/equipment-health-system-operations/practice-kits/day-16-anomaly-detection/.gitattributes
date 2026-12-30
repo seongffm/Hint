@@ -1,0 +1,6 @@
+# Keep redistributed raw datasets byte-for-byte intact.
+데이터/TEP/*.dat -text
+데이터/HAI/*.gz -text
+
+# Preserve the upstream license notice verbatim, including its original spacing.
+데이터/TEP/LICENSE -text whitespace=-trailing-space

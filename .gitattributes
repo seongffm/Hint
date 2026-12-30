@@ -3,4 +3,5 @@
 *.md text eol=lf
 *.js text eol=lf
 *.json text eol=lf
+*.ipynb text eol=lf
 *.txt text eol=lf

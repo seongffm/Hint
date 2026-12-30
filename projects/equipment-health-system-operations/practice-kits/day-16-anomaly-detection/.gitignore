@@ -1,0 +1,8 @@
+# Learner-specific prompts, plans, and analysis results
+작업문서/
+내결과/
+
+# Notebook and Python runtime artifacts
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]

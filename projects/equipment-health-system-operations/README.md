@@ -1,10 +1,10 @@
 # 제조 장비 건전성 관리 시스템 구축·운영
 
-설비 상태 모니터링 결과를 경보와 정비요청으로 연결하는 교육용 실습입니다. 15일차 오후 노트북은 외부 데이터 없이 생성한 3라인 컨베이어 감속기 5대의 진동 RMS 시계열을 사용하므로, 설치 후 바로 실행할 수 있습니다.
+설비 상태 모니터링 결과를 경보·정비요청으로 연결하고, 공정·설비 이상을 탐지하는 교육용 실습입니다. 15일차 오후 노트북은 외부 데이터 없이 생성한 3라인 컨베이어 감속기 5대의 진동 RMS 시계열을 사용하므로, 설치 후 바로 실행할 수 있습니다. 16일차 패키지는 공개 조건을 명시한 TEP·HAI 자료를 사용합니다.
 
 ## 포함 자료와 원본 교재 정책
 
-- 포함: 15일차 오후 `설비상태모니터링과_경보정비연계` Jupyter Notebook
+- 포함: 15일차 오후 `설비상태모니터링과_경보정비연계` Jupyter Notebook과 16일차 학생용 이상 감지 실습 패키지
 - 안내: 15·16일차 교재의 범위와 원문 접근 방법은 [`docs/curriculum/equipment-health-system-operations/`](../../docs/curriculum/equipment-health-system-operations/README.md)에 정리했습니다.
 - 제외: 원본 교육 교재 PDF는 재배포 조건이 확인되지 않아 저장소에 포함하지 않습니다.
 
@@ -15,6 +15,8 @@ equipment-health-system-operations/
 ├── notebooks/
 │   └── day-15-monitoring-maintenance/
 │       └── 15일차_오후_실습_설비상태모니터링과_경보정비연계.ipynb
+├── practice-kits/
+│   └── day-16-anomaly-detection/    # TEP·HAI 학생용 실습, 데이터·출처 포함
 ├── requirements.txt
 └── .gitignore
 ```
@@ -26,6 +28,20 @@ equipment-health-system-operations/
 3. 주의·경보·트립의 세 임계값을 직접 정하고 상태를 판정합니다.
 4. 경보·트립을 정비요청으로 만들되, 같은 설비의 중복 경보를 시간 창으로 묶습니다.
 5. 현재 상태, 최초 이상, 정비요청 수를 대시보드 형태로 정리하고 임계값별 조기발견 시간과 오탐 건수를 비교합니다.
+
+## 16일차 이상 감지 패키지
+
+[`practice-kits/day-16-anomaly-detection/`](./practice-kits/day-16-anomaly-detection/README.md)는 학생용 실습만 담습니다. TEP 화학공정과 HAI 보일러 제어 설비 자료로 관리도, Isolation Forest, 회귀, Random Forest, LSTM을 비교합니다. 강사용 정답·완성 프롬프트·원본 교재 PDF는 포함하지 않습니다.
+
+실습 패키지 폴더에서 별도의 의존성을 설치한 뒤 노트북을 엽니다.
+
+```powershell
+cd projects/equipment-health-system-operations/practice-kits/day-16-anomaly-detection
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+TEP 데이터는 같은 폴더의 `데이터/TEP/LICENSE`를 보존해야 하며, HAI 원본·파생 자료에는 [`데이터/HAI/출처와_라이선스.md`](./practice-kits/day-16-anomaly-detection/데이터/HAI/출처와_라이선스.md)의 출처 및 CC BY-SA 4.0 조건이 적용됩니다. 학습자가 만드는 `작업문서/`, `내결과/`는 추적하지 않습니다.
 
 학습자가 채우는 값은 임계값 3개와 중복 경보 병합 시간입니다. 나머지 셀은 위에서부터 실행하도록 설계되어 있습니다.
 
