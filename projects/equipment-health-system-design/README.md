@@ -13,8 +13,22 @@ equipment-health-system-design/
 │       ├── 17일차_오전_노트북3_정상이상_분류와_평가.ipynb
 │       ├── 17일차_오후_노트북4_고장예측_데이터준비.ipynb
 │       └── 17일차_오후_노트북5_RUL예측모델과_성능해석.ipynb
+├── practice-kits/
+│   └── day-17-rul-maintenance/      17개 학생용 확장 실습 노트북
 ├── requirements.txt
 └── .gitignore
+```
+
+## 17일차 확장 학생용 실습 패키지
+
+[`practice-kits/day-17-rul-maintenance/`](practice-kits/day-17-rul-maintenance/README.md)는 기존의 간결한 5개 C-MAPSS PHM 설계 노트북과 별도로 제공하는 학생용 확장 키트입니다. C-MAPSS·리튬이온 배터리·절삭 공구 자료를 사용해 RUL/용량/마모 예측과 정비·교체 시점 결정을 00–12 및 추가 실습에서 다룹니다.
+
+강사용 정답과 원본 교육 교재 PDF는 포함하지 않습니다. 원본 데이터와 원본 참고 문서도 재배포 조건을 확인하지 않아 제외했으므로, 실행 전 [데이터 배치 안내](practice-kits/day-17-rul-maintenance/데이터/README.md)를 따라 공식 출처에서 직접 받아야 합니다.
+
+```powershell
+cd projects/equipment-health-system-design/practice-kits/day-17-rul-maintenance
+python -m pip install -r requirements.txt
+jupyter lab .
 ```
 
 ## 학습 흐름

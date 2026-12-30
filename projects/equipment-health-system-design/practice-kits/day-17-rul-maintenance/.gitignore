@@ -1,0 +1,16 @@
+# Downloaded source data and source-side reference files
+데이터/CMAPSS/*.txt
+데이터/배터리/*.mat
+데이터/배터리/README.txt
+데이터/공구/*.mat
+데이터/공구/*.pdf
+
+# Learner-created documents and results
+분석_Persona/
+작업문서/
+내결과/
+
+# Notebook and Python runtime artifacts
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
