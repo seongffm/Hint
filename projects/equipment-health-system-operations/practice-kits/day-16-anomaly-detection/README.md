@@ -85,7 +85,7 @@ day-16-anomaly-detection/
 ## 3. 준비와 실행
 
 1. 이 실습 폴더를 **통째로 내 PC에 복사**합니다. 압축 파일로 받았다면 먼저 모두 풉니다. 공유 폴더에서 바로 열면 여러 사람의 결과가 섞입니다.
-2. 처음 한 번만 필요한 패키지를 설치합니다. Python 3.10 이상을 권장합니다.
+2. 처음 한 번만 필요한 패키지를 설치합니다. Python 3.10 이상을 권장하며, TensorFlow를 포함한 전체 흐름은 Python 3.14에서 확인했습니다.
 
    ```powershell
    cd projects/equipment-health-system-operations/practice-kits/day-16-anomaly-detection
@@ -101,6 +101,7 @@ day-16-anomaly-detection/
 - **AI에게는 허락한 자료만 줍니다.** 이 폴더의 자료는 공개된 것이라 괜찮지만, 회사 자료는 회사의 규정을 먼저 확인하세요.
 - **AI의 답은 사람마다, 보낼 때마다 다릅니다.** 코드 모양은 달라도 됩니다. 숫자가 기준값과 비슷한지, 조건을 지켰는지 확인하세요.
 - TensorFlow가 없으면 노트북의 딥러닝 칸만 건너뜁니다.
+- Windows의 Jupyter 환경 호환을 위해 Random Forest는 단일 프로세스(`n_jobs=1`)로 실행합니다. 병렬 실행보다 느릴 수 있지만, 일부 환경의 joblib 권한 오류를 피합니다.
 
 ## 4. 쓰는 방법과 학습 자료
 

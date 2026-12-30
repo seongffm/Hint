@@ -35,6 +35,8 @@ jupyter lab notebooks/day-17-phm-design
 
 노트북은 `CMAPSSData/train_FD001.txt`를 찾습니다. 없으면 첫 준비 셀이 기존 수업 자료에 설정된 공개 GitHub 미러에서 내려받기를 시도합니다. 네트워크를 사용하지 않으려면 직접 받은 `train_FD001.txt`를 해당 경로에 넣은 뒤 실행하십시오.
 
+Windows의 Jupyter 환경에서 안정적으로 실행되도록 Random Forest는 `n_jobs=1`로 설정했습니다. 병렬 실행보다 느릴 수 있지만, 일부 환경에서 발생하는 joblib 프로세스 권한 오류를 피합니다.
+
 ## 데이터 출처와 관리
 
 - 데이터: [NASA C-MAPSS Aircraft Engine Simulator Data](https://data.nasa.gov/dataset/c-mapss-aircraft-engine-simulator-data), NASA PCoE Turbofan Engine Degradation Simulation (FD001).

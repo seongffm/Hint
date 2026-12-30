@@ -306,7 +306,7 @@ def my_rf(faults, tags, length):
     """내 RandomForest를 만들어 학습·검증 정확도와, 나중에 시험 자료로 채점할 함수를 돌려준다"""
     (X, y), (X_va, y_va), (X_te, y_te) = my_data(faults, tags, length)
     flat  = lambda W: W.reshape(len(W), -1)                                   # 길이 × 변수를 한 줄로 편다
-    model = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1).fit(flat(X), y)
+    model = RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=1).fit(flat(X), y)
     return {"학습 정확도": model.score(flat(X), y), "검증 정확도": model.score(flat(X_va), y_va)}, lambda: (y_te, model.predict(flat(X_te)))
 
 # ═════════ 개인 실습의 기록표와 입력 확인 (실습 5, 6) ═════════
